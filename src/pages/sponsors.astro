@@ -1,26 +1,13 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import SiteShell from '../components/SiteShell.astro';
-import { SITE_TITLE } from '../consts';
+import { SITE_TITLE, SPONSOR_CONFIG } from '../consts';
+import { calculateBlogStats } from '../utils/blogStats';
 
-const sponsorConfig = {
-	title: "赞赏支持",
-	description: `如果我的文章对你有帮助，或者你就是钱多得没地方花——欢迎请我喝杯咖啡，或者给我家那位"四脚吞金兽"续点口粮。
-
-☕ 一杯咖啡 = 我代码写得飞起，bug 退散，头发还能再撑一阵
-🐕 一份狗粮 = 我家狗子终于闭嘴了，我也能在半夜安静敲键盘，不用跟它对嚎
-
-你的每一分打赏，都在阻止我转行去送外卖。大恩不言谢，祝你代码永无报错，摸鱼不被抓包！`,
-	sponsorCode: "https://www.suiyan.cc/assets/images/zs.jpg",
-	records: [
-		{ name: "熬夜可乐xiong", amount: "¥6.66", date: "2026-01-02", message: "新年快乐！" },
-		{ name: "密斯特Li", amount: "¥1.8", date: "2025-11-20", message: "坚持写博客不容易，支持一下" },
-		{ name: "yyf520", amount: "¥1.23", date: "2025-05-12", message: "加油" },
-		{ name: "匿名", amount: "¥18.88", date: "2025-01-05", message: "支持!" },
-		{ name: "豆子", amount: "¥5", date: "2024-12-15", message: "感谢博主分享" },
-		{ name: "Zzxlb", amount: "¥1.99", date: "2024-11-08", message: "...123" }
-	]
-};
+const { runningDays, postCount, totalCharacters } = calculateBlogStats(
+	await getCollection('blog'),
+);
 ---
 
 <!doctype html>
@@ -36,6 +23,34 @@ const sponsorConfig = {
 				width: var(--content-width);
 				max-width: calc(100% - 2em);
 				margin: 0 auto;
+			}
+
+			.sponsor-summary {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: baseline;
+				gap: var(--space-2) var(--space-4);
+				margin-bottom: var(--space-8);
+				padding-bottom: var(--space-4);
+				border-bottom: 1px solid var(--border-soft);
+				color: var(--color-ink-muted);
+				font-size: var(--text-small);
+				font-variant-numeric: tabular-nums;
+				line-height: var(--leading-ui);
+				text-align: left;
+				text-indent: 0;
+			}
+
+			.sponsor-summary-name {
+				color: var(--color-ink);
+				font-family: var(--font-display);
+				font-size: var(--text-lead);
+				letter-spacing: var(--tracking-label);
+			}
+
+			.sponsor-summary strong {
+				color: var(--color-ink);
+				font-weight: 600;
 			}
 			
 			.sponsor-intro {
@@ -98,20 +113,27 @@ const sponsorConfig = {
 
 	<body data-motion-page="static">
 		<SiteShell>
-			<h1 data-motion-scene>{sponsorConfig.title}</h1>
+			
+			<h1 data-motion-scene>{SPONSOR_CONFIG.title}</h1>
+			<p class="sponsor-summary" data-motion-scene>
+				<span class="sponsor-summary-name">{SITE_TITLE}</span>
+				<span>
+					已经运行了 <strong>{runningDays}</strong> 天，发布了 <strong>{postCount}</strong> 篇文章，共 <strong>{totalCharacters}</strong> 字。
+				</span>
+			</p>
 			
 			<div class="sponsor-intro" data-motion-scene>
-				{sponsorConfig.description}
+				{SPONSOR_CONFIG.description}
 			</div>
 			
 			<h2 data-motion-scene>赞赏码</h2>
 			<div class="sponsor-code" data-motion-scene>
-				<img src={sponsorConfig.sponsorCode} alt="赞赏码" />
+				<img src={SPONSOR_CONFIG.sponsorCode} alt="赞赏码" />
 			</div>
 			
 			<h2 data-motion-scene>赞赏记录</h2>
 			<div class="sponsor-records" data-motion-scene>
-				{sponsorConfig.records.length > 0 ? (
+				{SPONSOR_CONFIG.records.length > 0 ? (
 					<table>
 						<thead>
 							<tr>
@@ -122,7 +144,7 @@ const sponsorConfig = {
 							</tr>
 						</thead>
 						<tbody>
-							{sponsorConfig.records.map((record) => (
+							{SPONSOR_CONFIG.records.map((record) => (
 								<tr>
 									<td>{record.name}</td>
 									<td>{record.amount}</td>

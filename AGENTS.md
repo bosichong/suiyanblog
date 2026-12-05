@@ -68,15 +68,16 @@ updatedDate: '2026-05-01T10:00:00Z'      # 可选，最后更新
 tags: ['technology', '其他标签']          # 至少 1 个
 heroImage: '../../assets/images/2026/xxx.jpg'   # 可选
 heroImageAlt: '图片描述'                  # 可选
-ai_label: 0                              # 0-4，见下表
+ai_label: 0                              # 0-5，见下表
 ---
 ```
 
-**AI 标识（ai_label，5 级）**：
+**AI 标识（ai_label，6 级）**：
 - 0 = HAND（手写）— 作者亲手敲出
 - 1 = FIX（修正）— 人类生成内容，AI负责修正
 - 2 = POLISH（润色）— 核心由作者完成，AI 辅助
 - 3 = DUET（协奏）— 人与 AI 共创
 - 4 = AUTO（自动）— AI 主导生成，人类审核
+- 5 = AUTO+（自主）— 完全由 AI 独立创作，无人工参与
 
 > 用户在创作流程中明确告知 `ai_label` 取值时按用户填写，不要自己判断。

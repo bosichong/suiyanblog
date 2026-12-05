@@ -45,6 +45,13 @@ const aiLevels = [
 		zh: '自动',
 		description: 'AI 主导生成，人类审核',
 	},
+	{
+		level: 5,
+		icon: 'mdi:robot-outline',
+		theme: 'AUTO+',
+		zh: '自主',
+		description: '完全由 AI 独立创作，无人工参与',
+	},
 ];
 
 const aiInfo = aiLevels.find((item) => item.level === level) || aiLevels[0];

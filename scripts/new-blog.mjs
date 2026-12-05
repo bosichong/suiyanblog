@@ -87,8 +87,9 @@ async function main() {
   console.log('  2. POLISH - 润色·核心由作者完成，AI辅助');
   console.log('  3. DUET - 协奏·人与AI共创，互相启发');
   console.log('  4. AUTO - 自动·AI主导生成，人类审核');
-  const aiChoice = await question('请选择 [0-4，默认 0]: ');
-  const ai = ['0', '1', '2', '3', '4'].includes(aiChoice) ? parseInt(aiChoice) : 0;
+  console.log('  5. AUTO+ - 自主·完全由AI独立创作，无人工参与');
+  const aiChoice = await question('请选择 [0-5，默认 0]: ');
+  const ai = ['0', '1', '2', '3', '4', '5'].includes(aiChoice) ? parseInt(aiChoice) : 0;
 
   // 5. 封面图
   console.log('\n封面图设置:');

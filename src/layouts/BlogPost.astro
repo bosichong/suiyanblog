@@ -199,6 +199,8 @@ const { title, description, time, updatedDate, heroImage, heroImageAlt, tags, ai
 			.iine-wrapper {
 				display: flex;
 				justify-content: center;
+				align-items: center;
+				gap: var(--space-2);
 				margin: 1.5rem 0;
 			}
 			.iine-button {
@@ -209,17 +211,33 @@ const { title, description, time, updatedDate, heroImage, heroImageAlt, tags, ai
 				min-height: var(--touch-target);
 				justify-content: center;
 				background: transparent;
-				border: 1px solid var(--border);
-				border-radius: var(--radius-pill);
-				padding: var(--space-2) var(--space-4);
+				border: 0;
+				padding: 0;
 				cursor: pointer;
-				transition:
-					border-color var(--duration-fast) ease,
-					background-color var(--duration-fast) ease;
+				transition: opacity var(--duration-fast) ease;
 			}
 			.iine-button:hover {
-				border-color: var(--accent);
-				background: var(--accent-soft);
+				opacity: 0.72;
+			}
+			.iine-button:focus-visible,
+			.coffee-link:focus-visible {
+				outline: var(--focus-ring);
+				outline-offset: 2px;
+			}
+			.coffee-link {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: var(--touch-target);
+				height: var(--touch-target);
+				color: var(--accent);
+				transition:
+					color var(--duration-fast) ease,
+					opacity var(--duration-fast) ease;
+			}
+			.coffee-link:hover {
+				color: var(--accent-dark);
+				opacity: 0.72;
 			}
 			@media (max-width: 720px) {
 				.title {
@@ -241,7 +259,16 @@ const { title, description, time, updatedDate, heroImage, heroImageAlt, tags, ai
 			color: var(--color-like);
 		}
 		.iine-button .icon svg {
+			display: block;
+			width: 20px;
+			height: 20px;
 			color: var(--color-like);
+		}
+		.iine-button .counter {
+			color: var(--color-ink-muted);
+			font-size: var(--text-small);
+			font-variant-numeric: tabular-nums;
+			line-height: 1;
 		}
 	</style>
 
@@ -300,6 +327,9 @@ const { title, description, time, updatedDate, heroImage, heroImageAlt, tags, ai
 							data-label="点赞"
 							aria-hidden="true">
 						</button>
+						<a class="coffee-link" href="/sponsors" aria-label="赞赏支持" title="赞赏支持">
+							<Icon name="mdi:coffee" width={20} height={20} aria-hidden="true" />
+						</a>
 					</div>
 					<hr aria-hidden="true" />
 

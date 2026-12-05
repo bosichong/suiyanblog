@@ -964,7 +964,6 @@ async function initialiseMotion(currentPage: MotionPage) {
 			}
 		} else if (currentPage === 'about') {
 			const title = document.querySelector<HTMLElement>('[data-motion-page-title]');
-			const intro = document.querySelector<HTMLElement>('[data-motion-intro]');
 			const sections = document.querySelectorAll<HTMLElement>('[data-motion-section]');
 
 			if (title) {
@@ -977,7 +976,7 @@ async function initialiseMotion(currentPage: MotionPage) {
 				});
 			}
 
-			sections.forEach((section, sectionIndex) => {
+			sections.forEach((section) => {
 				scenes.push({
 					element: section,
 					reveal: () => {
@@ -992,13 +991,11 @@ async function initialiseMotion(currentPage: MotionPage) {
 								distance: 5,
 							});
 						});
-						const heading = section.querySelector<HTMLElement>(
-							'h2 [data-typewriter]',
-						);
-						if (heading) scheduleTypewriter(heading, 0.14, 30);
-						if (sectionIndex === 0 && intro) {
-							scheduleTypewriter(intro, 0.24, 30);
-						}
+						section
+							.querySelectorAll<HTMLElement>('[data-typewriter]')
+							.forEach((text, index) => {
+								scheduleTypewriter(text, 0.14 + index * 0.08, index === 0 ? 30 : 26);
+							});
 					},
 				});
 			});

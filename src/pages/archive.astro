@@ -4,12 +4,11 @@ import BaseHead from '../components/BaseHead.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import SiteShell from '../components/SiteShell.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { calculateBlogStats } from '../utils/blogStats';
 import { formatDateMedium } from '../utils/date';
 
-// 获取所有博客文章
-const allPosts = (await getCollection('blog')).sort(
-	(a, b) => new Date(b.data.time).valueOf() - new Date(a.data.time).valueOf(),
-);
+const stats = calculateBlogStats(await getCollection('blog'));
+const allPosts = stats.publishedPosts.slice().reverse();
 
 // 提取最小化的文章信息
 const minimalPosts = allPosts.map(post => ({
@@ -34,8 +33,7 @@ minimalPosts.forEach((post) => {
 // 按年月降序排序
 const sortedMonths = Object.keys(postsByMonth).sort((a, b) => b.localeCompare(a));
 
-const totalPosts = allPosts.length;
-const lastUpdated = allPosts[0]?.data.time ? new Date(allPosts[0].data.time) : new Date();
+const lastUpdated = stats.latestPostDate ?? new Date();
 ---
 
 <!doctype html>
@@ -67,10 +65,47 @@ const lastUpdated = allPosts[0]?.data.time ? new Date(allPosts[0].data.time) : n
 			
 			.archive-header .stats {
 				color: var(--footer-text);
-				font-size: var(--text-base);
+				font-size: var(--text-small);
 				line-height: var(--leading-ui);
 				text-align: center;
 				text-indent: 0;
+			}
+
+			.archive-summary {
+				margin-bottom: var(--space-3);
+			}
+
+			.archive-dates {
+				margin-bottom: var(--space-6);
+			}
+
+			.archive-metrics {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: var(--space-3);
+				margin: 0;
+			}
+
+			.archive-metric {
+				padding: var(--space-3);
+				background: var(--color-paper);
+				border: 1px solid var(--border-soft);
+			}
+
+			.archive-metric dt {
+				margin-bottom: var(--space-1);
+				color: var(--color-ink-muted);
+				font-size: var(--text-caption);
+				line-height: var(--leading-ui);
+			}
+
+			.archive-metric dd {
+				margin: 0;
+				color: var(--color-ink);
+				font-family: var(--font-display);
+				font-size: var(--text-lead);
+				font-variant-numeric: tabular-nums;
+				line-height: var(--leading-tight);
 			}
 			
 			details {
@@ -235,6 +270,10 @@ const lastUpdated = allPosts[0]?.data.time ? new Date(allPosts[0].data.time) : n
 				.archive-header .stats {
 					font-size: 1rem;
 				}
+
+				.archive-metrics {
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+				}
 				
 				summary {
 					font-size: var(--text-lead);
@@ -269,9 +308,43 @@ const lastUpdated = allPosts[0]?.data.time ? new Date(allPosts[0].data.time) : n
 			<section>
 				<div class="archive-header" data-motion-archive-header data-motion-frame>
 					<h1>文章归档</h1>
-					<p class="stats">
-						共有文章：{totalPosts} 篇，最后更新于 <FormattedDate date={lastUpdated} />
+					<p class="stats archive-summary">
+						<strong>{SITE_TITLE}</strong> 已经运行了 {stats.runningDays} 天，发布了 {stats.postCount} 篇文章，共 {stats.totalCharacters} 字。
 					</p>
+					<p class="stats archive-dates">
+						{stats.firstPostDate && (
+							<span>
+								最早发布于 <FormattedDate date={stats.firstPostDate} />，
+							</span>
+						)}
+						最近更新于 <FormattedDate date={lastUpdated} />
+					</p>
+					<dl class="stats archive-metrics">
+						<div class="archive-metric">
+							<dt>平均每篇</dt>
+							<dd>{stats.averageCharacters} 字</dd>
+						</div>
+						<div class="archive-metric">
+							<dt>月均发布</dt>
+							<dd>{stats.averagePostsPerMonth} 篇</dd>
+						</div>
+						<div class="archive-metric">
+							<dt>时间跨度</dt>
+							<dd>{stats.yearCount} 年</dd>
+						</div>
+						<div class="archive-metric">
+							<dt>有效月份</dt>
+							<dd>{stats.activeMonthCount} 个月</dd>
+						</div>
+						<div class="archive-metric">
+							<dt>标签数量</dt>
+							<dd>{stats.tagCount} 个</dd>
+						</div>
+						<div class="archive-metric">
+							<dt>累计字数</dt>
+							<dd>{stats.totalCharacters} 字</dd>
+						</div>
+					</dl>
 				</div>
 				
 				{sortedMonths.map((month, index) => (
