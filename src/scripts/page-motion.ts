@@ -1186,6 +1186,39 @@ async function initialiseMotion(currentPage: MotionPage) {
 			})),
 		]);
 		resourceAbortController.abort();
+		const loader = document.querySelector<HTMLElement>('[data-page-loader]');
+		const minimumVisibleDuration = Number(
+			loader?.dataset.minimumVisibleDuration ?? 0,
+		);
+		const loaderStartedAt = Number(loader?.dataset.startedAt);
+		if (
+			loader &&
+			minimumVisibleDuration > 0 &&
+			!Number.isFinite(Number(loader.dataset.visibleAt))
+		) {
+			await Promise.race([
+				new Promise<void>((resolve) =>
+					window.requestAnimationFrame(() =>
+						window.requestAnimationFrame(() => resolve()),
+					),
+				),
+				sleep(100),
+			]);
+		}
+		const loaderVisibleAt = Number(
+			loader?.dataset.visibleAt ?? loaderStartedAt,
+		);
+		if (
+			Number.isFinite(minimumVisibleDuration) &&
+			minimumVisibleDuration > 0 &&
+			Number.isFinite(loaderVisibleAt)
+		) {
+			const remaining =
+				minimumVisibleDuration - (performance.now() - loaderVisibleAt);
+			if (remaining > 0) await sleep(remaining);
+		}
+		if (stopped) return false;
+
 		window.__suiyanCoreResourcesReady = state;
 		window.dispatchEvent(
 			new CustomEvent<CoreResourcesState>('suiyan:core-resources-ready', {

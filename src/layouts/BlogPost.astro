@@ -196,30 +196,13 @@ const { title, description, time, updatedDate, heroImage, heroImageAlt, tags, ai
 				font-weight: inherit;
 				color: inherit;
 			}
-			.iine-wrapper {
+			.article-actions {
 				display: flex;
 				justify-content: center;
 				align-items: center;
 				gap: var(--space-2);
 				margin: 1.5rem 0;
 			}
-			.iine-button {
-				display: inline-flex;
-				align-items: center;
-				gap: var(--space-1);
-				min-width: var(--touch-target);
-				min-height: var(--touch-target);
-				justify-content: center;
-				background: transparent;
-				border: 0;
-				padding: 0;
-				cursor: pointer;
-				transition: opacity var(--duration-fast) ease;
-			}
-			.iine-button:hover {
-				opacity: 0.72;
-			}
-			.iine-button:focus-visible,
 			.coffee-link:focus-visible {
 				outline: var(--focus-ring);
 				outline-offset: 2px;
@@ -253,24 +236,6 @@ const { title, description, time, updatedDate, heroImage, heroImageAlt, tags, ai
 			}
 		</style>
 	</head>
-
-	<style is:global>
-		.iine-button .icon {
-			color: var(--color-like);
-		}
-		.iine-button .icon svg {
-			display: block;
-			width: 20px;
-			height: 20px;
-			color: var(--color-like);
-		}
-		.iine-button .counter {
-			color: var(--color-ink-muted);
-			font-size: var(--text-small);
-			font-variant-numeric: tabular-nums;
-			line-height: 1;
-		}
-	</style>
 
 	<body data-motion-page="article">
 		<SiteShell typewriter>
@@ -320,13 +285,7 @@ const { title, description, time, updatedDate, heroImage, heroImageAlt, tags, ai
 					<div class="article-body" data-motion-scene="article-body">
 						<slot />
 					</div>
-					<div class="iine-wrapper" data-motion-scene="article-feedback">
-						<button
-							class="iine-button"
-							data-icon="heart"
-							data-label="点赞"
-							aria-hidden="true">
-						</button>
+					<div class="article-actions" data-motion-scene="article-feedback">
 						<a class="coffee-link" href="/sponsors" aria-label="赞赏支持" title="赞赏支持">
 							<Icon name="mdi:coffee" width={20} height={20} aria-hidden="true" />
 						</a>
@@ -344,11 +303,5 @@ const { title, description, time, updatedDate, heroImage, heroImageAlt, tags, ai
 		<script>
 			import '../scripts/page-motion';
 		</script>
-		<!--
-			iine 只在 DOMContentLoaded 时初始化：
-			defer 保证脚本在事件触发前执行完（async 可能晚于事件触发，导致按钮一直空白）；
-			自托管 public/js/iine.mini.js，避免 CDN 不可达时拖慢 DOMContentLoaded。
-		-->
-		<script is:inline defer src="/js/iine.mini.js"></script>
 	</body>
 </html>
