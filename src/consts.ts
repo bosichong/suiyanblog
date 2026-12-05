@@ -93,6 +93,7 @@ export const LINKS = [
   { site_name: '允赫先森', site_url: 'https://www.3v.hk/' },
   { site_name: '刘郎阁', site_url: 'https://liuz.cn/' },
   { site_name: '土木坛子', site_url: 'https://tumutanzi.com/' },
+  { site_name: 'François Baldassari', site_url: 'https://blog.baldassari.me/' },
 ];
 
 // 博客聚合平台
