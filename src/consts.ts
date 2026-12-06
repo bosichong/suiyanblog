@@ -111,6 +111,10 @@ export const BLOG_AGGREGATIONS = [
   { site_name: '博客汇', site_url: 'https://bloghui.com/' },
   { site_name: '中文博客琅琊榜', site_url: 'https://github.com/qianguyihao/blog-list' },
   { site_name: '博客雷达', site_url: 'https://rss.nooj.cn/welcome' },
+  { site_name: 'Ye Olde Blogroll', site_url: 'https://blogroll.org/' },
+  { site_name: 'Blogosphere', site_url: 'https://blogosphere.app/' },
+  { site_name: 'PersonalSit.es', site_url: 'https://personalsit.es/' },
+  { site_name: 'Bear Blog', site_url: 'https://bearblog.dev/discover/' },
 ];
 
 // 开源项目列表
