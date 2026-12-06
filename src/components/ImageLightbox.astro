@@ -1,0 +1,453 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<dialog
+	class="image-lightbox"
+	data-image-lightbox
+	aria-labelledby="image-lightbox-title"
+>
+	<h2 id="image-lightbox-title" class="sr-only">图片预览</h2>
+
+	<button
+		class="image-lightbox__control image-lightbox__close"
+		type="button"
+		data-image-lightbox-close
+		aria-label="关闭图片预览"
+	>
+		<Icon name="mdi:close" width={24} height={24} aria-hidden="true" />
+	</button>
+
+	<div class="image-lightbox__stage" data-image-lightbox-stage>
+		<button
+			class="image-lightbox__control image-lightbox__previous"
+			type="button"
+			data-image-lightbox-previous
+			aria-label="查看上一张图片"
+		>
+			<Icon name="mdi:chevron-left" width={28} height={28} aria-hidden="true" />
+		</button>
+
+		<figure class="image-lightbox__figure">
+			<img data-image-lightbox-image alt="" decoding="async" />
+			<figcaption data-image-lightbox-caption></figcaption>
+		</figure>
+
+		<button
+			class="image-lightbox__control image-lightbox__next"
+			type="button"
+			data-image-lightbox-next
+			aria-label="查看下一张图片"
+		>
+			<Icon name="mdi:chevron-right" width={28} height={28} aria-hidden="true" />
+		</button>
+	</div>
+
+	<p class="image-lightbox__counter" data-image-lightbox-counter aria-live="polite"></p>
+</dialog>
+
+<style>
+	:global(html.image-lightbox-open) {
+		overflow: hidden;
+		padding-right: var(--image-lightbox-scrollbar-gap, 0);
+	}
+
+	:global(.article-body img[data-lightbox-image]),
+	:global(.hero-image img[data-lightbox-image]) {
+		cursor: zoom-in;
+		transition:
+			border-color var(--duration-fast) ease,
+			filter var(--duration-fast) ease;
+	}
+
+	:global(.article-body img[data-lightbox-image]:hover),
+	:global(.hero-image img[data-lightbox-image]:hover) {
+		border-color: color-mix(in srgb, var(--accent) 55%, var(--border-soft));
+		filter: brightness(0.98);
+	}
+
+	:global(.article-body [data-lightbox-trigger]:focus-visible),
+	:global(.hero-image [data-lightbox-trigger]:focus-visible),
+	:global(.article-body img[data-lightbox-image]:focus-visible),
+	:global(.hero-image img[data-lightbox-image]:focus-visible) {
+		outline: var(--focus-ring);
+		outline-offset: 4px;
+	}
+
+	.image-lightbox {
+		position: fixed;
+		inset: 0;
+		box-sizing: border-box;
+		width: 100%;
+		max-width: none;
+		height: 100%;
+		max-height: none;
+		margin: 0;
+		padding: clamp(3.5rem, 6vw, 4.5rem) clamp(3rem, 7vw, 6rem);
+		border: 0;
+		background: transparent;
+		color: var(--color-paper);
+		overflow: hidden;
+	}
+
+	.image-lightbox[open] {
+		display: grid;
+		place-items: center;
+		animation: image-lightbox-enter var(--duration-base) var(--ease-standard);
+	}
+
+	.image-lightbox::backdrop {
+		background: rgba(24, 24, 21, 0.9);
+		-webkit-backdrop-filter: blur(10px);
+		backdrop-filter: blur(10px);
+		animation: image-lightbox-backdrop-enter var(--duration-base) ease;
+	}
+
+	.image-lightbox__stage {
+		position: relative;
+		display: grid;
+		place-items: center;
+		width: 100%;
+		height: 100%;
+	}
+
+	.image-lightbox__figure {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--space-3);
+		width: fit-content;
+		max-width: min(100%, 1400px);
+		max-height: 100%;
+		margin: 0;
+	}
+
+	.image-lightbox__figure img {
+		display: block;
+		width: auto;
+		max-width: 100%;
+		height: auto;
+		max-height: calc(100dvh - 12rem);
+		margin: 0;
+		border: 1px solid rgba(255, 253, 248, 0.18);
+		border-radius: var(--radius-square);
+		background: var(--color-paper-muted);
+		box-shadow: 0 24px 80px rgba(0, 0, 0, 0.34);
+		object-fit: contain;
+	}
+
+	.image-lightbox__figure img.is-loading {
+		opacity: 0.45;
+	}
+
+	.image-lightbox__figure figcaption {
+		max-width: 72ch;
+		color: rgba(255, 253, 248, 0.76);
+		font-size: var(--text-small);
+		line-height: var(--leading-ui);
+		text-align: center;
+		text-wrap: pretty;
+	}
+
+	.image-lightbox__figure figcaption:empty {
+		display: none;
+	}
+
+	.image-lightbox__control {
+		position: absolute;
+		z-index: 1;
+		display: grid;
+		place-items: center;
+		width: var(--touch-target);
+		height: var(--touch-target);
+		padding: 0;
+		border: 1px solid rgba(255, 253, 248, 0.2);
+		border-radius: var(--radius-square);
+		background: rgba(31, 30, 26, 0.54);
+		color: var(--color-paper);
+		cursor: pointer;
+		-webkit-backdrop-filter: blur(8px);
+		backdrop-filter: blur(8px);
+		transition:
+			background-color var(--duration-fast) ease,
+			border-color var(--duration-fast) ease,
+			opacity var(--duration-fast) ease;
+	}
+
+	.image-lightbox__control:hover:not(:disabled) {
+		border-color: rgba(255, 253, 248, 0.42);
+		background: rgba(31, 30, 26, 0.8);
+	}
+
+	.image-lightbox__control:focus-visible {
+		outline: 2px solid var(--color-paper);
+		outline-offset: 3px;
+	}
+
+	.image-lightbox__control:disabled {
+		opacity: 0.28;
+		cursor: default;
+	}
+
+	.image-lightbox__control[hidden] {
+		display: none;
+	}
+
+	.image-lightbox__close {
+		position: fixed;
+		top: var(--space-4);
+		right: var(--space-4);
+	}
+
+	.image-lightbox__previous {
+		left: 0;
+		top: 50%;
+		transform: translateY(-50%);
+	}
+
+	.image-lightbox__next {
+		right: 0;
+		top: 50%;
+		transform: translateY(-50%);
+	}
+
+	.image-lightbox__counter {
+		position: fixed;
+		bottom: var(--space-4);
+		left: 50%;
+		margin: 0;
+		padding: 0;
+		color: rgba(255, 253, 248, 0.56);
+		font-size: var(--text-caption);
+		font-variant-numeric: tabular-nums;
+		letter-spacing: var(--tracking-label);
+		text-align: center;
+		text-indent: 0;
+		transform: translateX(-50%);
+	}
+
+	.image-lightbox__counter:empty {
+		display: none;
+	}
+
+	@keyframes image-lightbox-enter {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+
+	@keyframes image-lightbox-backdrop-enter {
+		from {
+			background: rgba(24, 24, 21, 0);
+			backdrop-filter: blur(0);
+		}
+	}
+
+	@media (max-width: 720px) {
+		.image-lightbox {
+			padding: 4.25rem 0.75rem 3.25rem;
+		}
+
+		.image-lightbox__figure img {
+			max-height: calc(100dvh - 10rem);
+		}
+
+		.image-lightbox__previous,
+		.image-lightbox__next {
+			top: auto;
+			bottom: -0.25rem;
+			transform: none;
+		}
+
+		.image-lightbox__previous {
+			left: calc(50% - 3.25rem);
+		}
+
+		.image-lightbox__next {
+			right: calc(50% - 3.25rem);
+		}
+
+		.image-lightbox__counter {
+			bottom: 1.15rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.image-lightbox[open],
+		.image-lightbox::backdrop {
+			animation: none;
+		}
+
+		:global(.article-body img[data-lightbox-image]),
+		:global(.hero-image img[data-lightbox-image]) {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	type LightboxItem = {
+		image: HTMLImageElement;
+		trigger: HTMLElement;
+	};
+
+	const dialog = document.querySelector<HTMLDialogElement>('[data-image-lightbox]');
+	const stage = dialog?.querySelector<HTMLElement>('[data-image-lightbox-stage]');
+	const previewImage = dialog?.querySelector<HTMLImageElement>('[data-image-lightbox-image]');
+	const caption = dialog?.querySelector<HTMLElement>('[data-image-lightbox-caption]');
+	const counter = dialog?.querySelector<HTMLElement>('[data-image-lightbox-counter]');
+	const closeButton = dialog?.querySelector<HTMLButtonElement>('[data-image-lightbox-close]');
+	const previousButton = dialog?.querySelector<HTMLButtonElement>('[data-image-lightbox-previous]');
+	const nextButton = dialog?.querySelector<HTMLButtonElement>('[data-image-lightbox-next]');
+
+	if (dialog && stage && previewImage && caption && counter && closeButton && previousButton && nextButton) {
+		const images = Array.from(
+			document.querySelectorAll<HTMLImageElement>('.article-body img, .hero-image img'),
+		).filter((image) => !image.closest('[data-image-lightbox]'));
+
+		const items: LightboxItem[] = images.map((image) => {
+			const link = image.closest<HTMLAnchorElement>('a');
+			const trigger = link ?? image;
+			const label = image.alt.trim() ? `查看大图：${image.alt.trim()}` : '查看图片大图';
+
+			image.dataset.lightboxImage = '';
+			trigger.dataset.lightboxTrigger = '';
+
+			if (link) {
+				if (!link.hasAttribute('aria-label')) {
+					link.setAttribute('aria-label', label);
+				}
+			} else {
+				image.tabIndex = 0;
+				image.setAttribute('role', 'button');
+				image.setAttribute('aria-label', label);
+			}
+
+			trigger.setAttribute('aria-haspopup', 'dialog');
+
+			return { image, trigger };
+		});
+
+		let activeIndex = 0;
+		let previousFocus: HTMLElement | null = null;
+
+		const getImageSource = (image: HTMLImageElement) =>
+			image.dataset.lightboxSrc?.trim() || image.src || image.currentSrc;
+
+		const updateControls = () => {
+			const hasMultipleImages = items.length > 1;
+
+			previousButton.hidden = !hasMultipleImages;
+			nextButton.hidden = !hasMultipleImages;
+			previousButton.disabled = activeIndex === 0;
+			nextButton.disabled = activeIndex === items.length - 1;
+			counter.textContent = hasMultipleImages ? `${activeIndex + 1} / ${items.length}` : '';
+		};
+
+		const showImage = (index: number) => {
+			const item = items[index];
+			if (!item) return;
+
+			activeIndex = index;
+			const alt = item.image.alt.trim();
+
+			previewImage.classList.add('is-loading');
+			previewImage.src = getImageSource(item.image);
+			previewImage.alt = alt;
+			caption.textContent = alt;
+			updateControls();
+
+			const finishLoading = () => previewImage.classList.remove('is-loading');
+			if (previewImage.complete) {
+				finishLoading();
+			} else {
+				previewImage.addEventListener('load', finishLoading, { once: true });
+				previewImage.addEventListener('error', finishLoading, { once: true });
+			}
+		};
+
+		const lockPageScroll = () => {
+			const scrollbarGap = `${Math.max(0, window.innerWidth - document.documentElement.clientWidth)}px`;
+			document.documentElement.style.setProperty('--image-lightbox-scrollbar-gap', scrollbarGap);
+			document.documentElement.classList.add('image-lightbox-open');
+		};
+
+		const unlockPageScroll = () => {
+			document.documentElement.classList.remove('image-lightbox-open');
+			document.documentElement.style.removeProperty('--image-lightbox-scrollbar-gap');
+		};
+
+		const openLightbox = (index: number, trigger: HTMLElement) => {
+			previousFocus = trigger;
+			showImage(index);
+			lockPageScroll();
+			dialog.showModal();
+			closeButton.focus({ preventScroll: true });
+		};
+
+		const closeLightbox = () => {
+			if (dialog.open) dialog.close();
+		};
+
+		const showPreviousImage = () => {
+			if (activeIndex > 0) showImage(activeIndex - 1);
+		};
+
+		const showNextImage = () => {
+			if (activeIndex < items.length - 1) showImage(activeIndex + 1);
+		};
+
+		items.forEach(({ image, trigger }, index) => {
+			trigger.addEventListener('click', (event) => {
+				event.preventDefault();
+				event.stopPropagation();
+				openLightbox(index, trigger);
+			});
+
+			if (trigger === image) {
+				trigger.addEventListener('keydown', (event) => {
+					if (event.key !== 'Enter' && event.key !== ' ') return;
+					event.preventDefault();
+					openLightbox(index, trigger);
+				});
+			}
+		});
+
+		closeButton.addEventListener('click', closeLightbox);
+		previousButton.addEventListener('click', showPreviousImage);
+		nextButton.addEventListener('click', showNextImage);
+
+		stage.addEventListener('click', (event) => {
+			if (event.target === stage) closeLightbox();
+		});
+
+		dialog.addEventListener('click', (event) => {
+			if (event.target === dialog) closeLightbox();
+		});
+
+		dialog.addEventListener('keydown', (event) => {
+			if (event.key === 'ArrowLeft') {
+				event.preventDefault();
+				showPreviousImage();
+			}
+
+			if (event.key === 'ArrowRight') {
+				event.preventDefault();
+				showNextImage();
+			}
+		});
+
+		dialog.addEventListener('close', () => {
+			unlockPageScroll();
+			previewImage.removeAttribute('src');
+			previewImage.alt = '';
+			caption.textContent = '';
+			counter.textContent = '';
+			previousFocus?.focus({ preventScroll: true });
+			previousFocus = null;
+		});
+	}
+</script>

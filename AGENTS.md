@@ -16,7 +16,7 @@
 - MDX（`@astrojs/mdx`）— 文章支持 `.md` 与 `.mdx`
 - 集成：Sitemap、RSS、Iconify 图标、FlexSearch 站内搜索
 - 字体：本地 Atkinson Hyperlegible Next / Mono
-- 评论：Giscus（GitHub Discussions）+ Twikoo（Netlify Functions）
+- 评论：Twikoo（Netlify Functions）
 - 部署：Vercel（`vercel.json`）
 
 ## 项目结构

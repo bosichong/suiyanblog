@@ -48,7 +48,7 @@ npm run preview
 - 🏷️ 标签分类
 - 🌙 深色模式
 - 🔍 站内搜索
-- 💬 评论系统（Giscus/Twikoo）
+- 💬 评论系统（Twikoo）
 - 📡 RSS 订阅
 - 🗺️ Sitemap
 

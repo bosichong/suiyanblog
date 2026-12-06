@@ -9,6 +9,7 @@ import PostActions from '../components/PostActions.astro';
 import { SITE_AUTHOR } from '../consts';
 import { Icon } from 'astro-icon/components';
 import AILabelBadge from '../components/AILabelBadge.astro';
+import ImageLightbox from '../components/ImageLightbox.astro';
 
 type Props = CollectionEntry<'blog'>['data'] & {
 	postId?: string;
@@ -300,6 +301,7 @@ const { title, description, time, updatedDate, heroImage, heroImageAlt, tags, ai
 				</div>
 			</article>
 		</SiteShell>
+		<ImageLightbox />
 		<script>
 			import '../scripts/page-motion';
 		</script>
