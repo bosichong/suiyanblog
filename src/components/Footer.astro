@@ -25,10 +25,6 @@ const today = new Date();
 				data-typewriter={typewriter || undefined}
 				data-typewriter-reserve={typewriter || undefined}
 			>&copy; 2017-{today.getFullYear()} {SITE_TITLE_EN}</span>
-			<span class="divider">|</span>
-			<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer">
-				<span data-typewriter={typewriter || undefined} data-typewriter-reserve={typewriter || undefined}>CC BY-NC-SA 4.0</span>
-			</a>
 		</p>
 	</div>
 	<script data-goatcounter="https://suiyan.goatcounter.com/count"
@@ -36,7 +32,7 @@ const today = new Date();
 </footer>
 <style>
 	footer {
-		padding: var(--space-) var(--space-4);
+		padding: var(--space-10) var(--space-4) var(--space-16);
 		background: transparent;
 		color: var(--color-ink-muted);
 		text-align: center;
@@ -77,9 +73,6 @@ const today = new Date();
 		text-align: center;
 		text-indent: 0;
 		letter-spacing: 0.02em;
-	}
-	.divider {
-		margin: 0 0.75rem;
 	}
 	.footer-text a {
 		text-decoration: none;
