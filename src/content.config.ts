@@ -18,6 +18,8 @@ const blog = defineCollection({
 			tags: z.array(z.string()).min(1, "At least one tag is required"),
 			// AI创作标识等级 (0-5)，对应 HAND, FIX, POLISH, DUET, AUTO, AUTO+
 			ai_label: z.number().min(0).max(5).optional().default(0),
+			// 草稿文章仅在本地内容集合中存在，不会生成页面或进入站点索引
+			draft: z.boolean().optional().default(false),
 		}),
 });
 

@@ -1,13 +1,13 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseHead from '../../components/BaseHead.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import SiteShell from '../../components/SiteShell.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import { getPublishedBlogPosts } from '../../utils/posts';
 import { slugify } from '../../utils/slugify';
 
 export async function getStaticPaths() {
-	const allPosts = await getCollection('blog');
+	const allPosts = await getPublishedBlogPosts();
 	const tagsBySlug = new Map<
 		string,
 		{ labelCounts: Map<string, number>; posts: typeof allPosts }

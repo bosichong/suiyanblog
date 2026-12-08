@@ -120,6 +120,7 @@ description: '${finalDescription}'
 time: '${time}'
 tags: ${tagsStr}${heroImageLine}${heroImageAltLine}
 ai_label: ${ai}
+draft: false
 ---
 
 `;

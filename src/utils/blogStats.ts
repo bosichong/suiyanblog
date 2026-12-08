@@ -2,6 +2,7 @@ interface BlogStatsPost {
 	data: {
 		time: string;
 		tags?: readonly string[];
+		draft?: boolean;
 	};
 	body?: string;
 }
@@ -9,7 +10,11 @@ interface BlogStatsPost {
 export function calculateBlogStats<T extends BlogStatsPost>(posts: T[], now = new Date()) {
 	const nowTime = now.getTime();
 	const publishedPosts = posts
-		.filter((post) => new Date(post.data.time).getTime() <= nowTime)
+		.filter(
+			(post) =>
+				post.data.draft !== true &&
+				new Date(post.data.time).getTime() <= nowTime,
+		)
 		.sort(
 			(a, b) =>
 				new Date(a.data.time).valueOf() - new Date(b.data.time).valueOf(),

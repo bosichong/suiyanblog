@@ -1,13 +1,13 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import SiteShell from '../components/SiteShell.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import { calculateBlogStats } from '../utils/blogStats';
 import { formatDateMedium } from '../utils/date';
+import { getPublishedBlogPosts } from '../utils/posts';
 
-const stats = calculateBlogStats(await getCollection('blog'));
+const stats = calculateBlogStats(await getPublishedBlogPosts());
 const allPosts = stats.publishedPosts.slice().reverse();
 
 // 提取最小化的文章信息

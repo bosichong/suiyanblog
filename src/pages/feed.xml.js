@@ -1,9 +1,9 @@
-import { getCollection } from 'astro:content';
 import rss from '@astrojs/rss';
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_AUTHOR } from '../consts';
+import { getPublishedBlogPosts } from '../utils/posts';
 
 export async function GET(context) {
-	const posts = await getCollection('blog');
+	const posts = await getPublishedBlogPosts();
 	
 	// 按时间排序，取最新 50 篇
 	const sortedPosts = posts

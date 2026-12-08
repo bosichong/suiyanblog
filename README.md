@@ -52,6 +52,20 @@ npm run preview
 - 📡 RSS 订阅
 - 🗺️ Sitemap
 
+## 草稿
+
+在文章 frontmatter 中设置 `draft: true` 后，该文章不会生成静态页面，也不会出现在首页、文章列表、归档、标签、RSS、站点地图或站内搜索中。省略该字段或设置为 `false` 时正常发布。
+
+```yaml
+---
+title: '文章标题'
+description: '文章描述'
+time: '2026-12-08T10:00:00+08:00'
+tags: ['日常']
+draft: true
+---
+```
+
 ## 链接
 
 - **博客地址**：https://www.suiyan.cc/

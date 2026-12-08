@@ -29,6 +29,12 @@ function readBlogPosts() {
 					
 					const frontmatterText = frontmatterMatch[1];
 					const frontmatter = {};
+
+					// 草稿不进入搜索索引
+					const draftMatch = frontmatterText.match(
+						/^draft\s*:\s*(true|false)\s*(?:#.*)?$/im,
+					);
+					if (draftMatch?.[1].toLowerCase() === 'true') continue;
 					
 					// 解析 frontmatter
 					const lines = frontmatterText.split('\n');
