@@ -37,6 +37,9 @@ const commentsConfig = JSON.stringify(COMMENTS_CONFIG);
 	
 	// ---------- 全局状态（跨导航重置） ----------
 	window.__commentState = window.__commentState || { loaded: false, observer: null };
+
+	const PROFILE_INPUT_NAMES = new Set(['mail', 'link']);
+	const composingProfileInputs = new WeakSet<HTMLInputElement>();
 	
 	// 视图过渡导航后重置状态，避免跨页面污染。
 	// 同时清除 twikoo 全局实例，确保下次加载时重新初始化。
@@ -88,7 +91,12 @@ const commentsConfig = JSON.stringify(COMMENTS_CONFIG);
 		const twikooDiv = document.createElement('div');
 		twikooDiv.id = 'twikoo-comment';
 		twikooDiv.style.minHeight = '200px';
-		twikooDiv.addEventListener('focusout', formatCommentMetaInput, true);
+		twikooDiv.addEventListener('compositionstart', handleProfileCompositionStart, true);
+		twikooDiv.addEventListener('compositionend', handleProfileCompositionEnd, true);
+		twikooDiv.addEventListener('input', handleProfileInput, true);
+		twikooDiv.addEventListener('focusin', handleProfileFocus, true);
+		twikooDiv.addEventListener('focusout', handleProfileFocusOut, true);
+		twikooDiv.addEventListener('click', handleProfileSubmit, true);
 		container.appendChild(twikooDiv);
 		
 		const script = document.createElement('script');
@@ -103,17 +111,109 @@ const commentsConfig = JSON.stringify(COMMENTS_CONFIG);
 		document.head.appendChild(script);
 	}
 
-	// 输入过程中保留原值，邮箱和网址失焦后再统一删除所有空白。
-	function formatCommentMetaInput(event: FocusEvent) {
-		const input = event.target;
-		if (!(input instanceof HTMLInputElement)) return;
-		if (input.name !== 'mail' && input.name !== 'link') return;
+	function getProfileInput(target: EventTarget | null) {
+		if (!(target instanceof HTMLInputElement)) return null;
+		return PROFILE_INPUT_NAMES.has(target.name) ? target : null;
+	}
 
-		const formattedValue = input.value.replace(/\s+/gu, '');
-		if (input.value === formattedValue) return;
+	function stripProfileSpaces(value: string) {
+		return value.replace(/ /g, '');
+	}
+
+	// 删除普通空格，并根据选区前被删掉的数量重新换算光标。
+	function replaceProfileSpacesWithCaret(input: HTMLInputElement) {
+		const originalValue = input.value;
+		const formattedValue = stripProfileSpaces(originalValue);
+		if (originalValue === formattedValue) return false;
+
+		const selectionStart = input.selectionStart;
+		const selectionEnd = input.selectionEnd;
+		const nextSelectionStart = selectionStart === null
+			? null
+			: selectionStart - (originalValue.slice(0, selectionStart).match(/ /g)?.length || 0);
+		const nextSelectionEnd = selectionEnd === null
+			? null
+			: selectionEnd - (originalValue.slice(0, selectionEnd).match(/ /g)?.length || 0);
 
 		input.value = formattedValue;
+
+		if (
+			document.activeElement === input
+			&& nextSelectionStart !== null
+			&& nextSelectionEnd !== null
+		) {
+			try {
+				input.setSelectionRange(nextSelectionStart, nextSelectionEnd);
+			} catch {
+				// 部分 input type（例如 email）不支持选区 API。
+			}
+		}
+
+		return true;
+	}
+
+	function replaceSpacesInProfileInput(input: HTMLInputElement, syncForm: boolean) {
+		if (!replaceProfileSpacesWithCaret(input) || !syncForm) return;
 		input.dispatchEvent(new Event('input', { bubbles: true }));
+	}
+
+	function handleProfileCompositionStart(event: CompositionEvent) {
+		const input = getProfileInput(event.target);
+		if (input) composingProfileInputs.add(input);
+	}
+
+	function handleProfileCompositionEnd(event: CompositionEvent) {
+		const input = getProfileInput(event.target);
+		if (!input) return;
+
+		composingProfileInputs.delete(input);
+
+		// 等浏览器完成本次组合提交后再写回，避免覆盖输入法刚插入的字符。
+		window.setTimeout(() => {
+			if (!input.isConnected || composingProfileInputs.has(input)) return;
+			replaceSpacesInProfileInput(input, true);
+		}, 0);
+	}
+
+	function handleProfileInput(event: Event) {
+		const input = getProfileInput(event.target);
+		if (!input) return;
+
+		if (
+			composingProfileInputs.has(input)
+			|| (event instanceof InputEvent && event.isComposing)
+		) {
+			composingProfileInputs.add(input);
+			return;
+		}
+
+		// 捕获阶段先写回规范化值，Twikoo 后续的 input 处理会直接读到新值。
+		replaceSpacesInProfileInput(input, false);
+	}
+
+	function handleProfileFocus(event: FocusEvent) {
+		const input = getProfileInput(event.target);
+		if (input) replaceSpacesInProfileInput(input, true);
+	}
+
+	function handleProfileFocusOut(event: FocusEvent) {
+		const input = getProfileInput(event.target);
+		if (!input) return;
+
+		composingProfileInputs.delete(input);
+		replaceSpacesInProfileInput(input, true);
+	}
+
+	function handleProfileSubmit(event: MouseEvent) {
+		const target = event.target;
+		if (!(target instanceof Element) || !target.closest('.tk-send')) return;
+
+		const container = event.currentTarget;
+		if (!(container instanceof HTMLElement)) return;
+
+		container
+			.querySelectorAll<HTMLInputElement>('input[name="mail"], input[name="link"]')
+			.forEach((input) => replaceSpacesInProfileInput(input, true));
 	}
 	
 	// ---------- 页面加载时初始化 ----------
