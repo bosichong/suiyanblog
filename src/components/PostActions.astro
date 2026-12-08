@@ -88,6 +88,8 @@ const commentsConfig = JSON.stringify(COMMENTS_CONFIG);
 		const twikooDiv = document.createElement('div');
 		twikooDiv.id = 'twikoo-comment';
 		twikooDiv.style.minHeight = '200px';
+		twikooDiv.addEventListener('input', trimMetaInputTrailingWhitespace, true);
+		twikooDiv.addEventListener('compositionend', trimMetaInputTrailingWhitespace, true);
 		container.appendChild(twikooDiv);
 		
 		const script = document.createElement('script');
@@ -100,6 +102,26 @@ const commentsConfig = JSON.stringify(COMMENTS_CONFIG);
 			});
 		};
 		document.head.appendChild(script);
+	}
+
+	// 移动端输入法选取候选词时，邮箱和网址字段可能自动追加空格。
+	function trimMetaInputTrailingWhitespace(event: Event) {
+		const input = event.target;
+		if (!(input instanceof HTMLInputElement)) return;
+		if (input.name !== 'mail' && input.name !== 'link') return;
+		if (event instanceof InputEvent && event.isComposing) return;
+
+		const originalValue = input.value;
+		const trimmedValue = originalValue.replace(/\s+$/u, '');
+		if (originalValue === trimmedValue) return;
+
+		const selectionStart = input.selectionStart;
+		input.value = trimmedValue;
+
+		if (document.activeElement === input && selectionStart !== null) {
+			const nextPosition = Math.min(selectionStart, trimmedValue.length);
+			input.setSelectionRange(nextPosition, nextPosition);
+		}
 	}
 	
 	// ---------- 页面加载时初始化 ----------
