@@ -88,8 +88,7 @@ const commentsConfig = JSON.stringify(COMMENTS_CONFIG);
 		const twikooDiv = document.createElement('div');
 		twikooDiv.id = 'twikoo-comment';
 		twikooDiv.style.minHeight = '200px';
-		twikooDiv.addEventListener('input', trimMetaInputTrailingWhitespace, true);
-		twikooDiv.addEventListener('compositionend', trimMetaInputTrailingWhitespace, true);
+		twikooDiv.addEventListener('focusout', formatCommentMetaInput, true);
 		container.appendChild(twikooDiv);
 		
 		const script = document.createElement('script');
@@ -104,24 +103,17 @@ const commentsConfig = JSON.stringify(COMMENTS_CONFIG);
 		document.head.appendChild(script);
 	}
 
-	// 移动端输入法选取候选词时，邮箱和网址字段可能自动追加空格。
-	function trimMetaInputTrailingWhitespace(event: Event) {
+	// 输入过程中保留原值，邮箱和网址失焦后再统一删除所有空白。
+	function formatCommentMetaInput(event: FocusEvent) {
 		const input = event.target;
 		if (!(input instanceof HTMLInputElement)) return;
 		if (input.name !== 'mail' && input.name !== 'link') return;
-		if (event instanceof InputEvent && event.isComposing) return;
 
-		const originalValue = input.value;
-		const trimmedValue = originalValue.replace(/\s+$/u, '');
-		if (originalValue === trimmedValue) return;
+		const formattedValue = input.value.replace(/\s+/gu, '');
+		if (input.value === formattedValue) return;
 
-		const selectionStart = input.selectionStart;
-		input.value = trimmedValue;
-
-		if (document.activeElement === input && selectionStart !== null) {
-			const nextPosition = Math.min(selectionStart, trimmedValue.length);
-			input.setSelectionRange(nextPosition, nextPosition);
-		}
+		input.value = formattedValue;
+		input.dispatchEvent(new Event('input', { bubbles: true }));
 	}
 	
 	// ---------- 页面加载时初始化 ----------
