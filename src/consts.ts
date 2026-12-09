@@ -95,6 +95,7 @@ export const LINKS = [
   { site_name: '土木坛子', site_url: 'https://tumutanzi.com/' },
   { site_name: 'François Baldassari', site_url: 'https://blog.baldassari.me/' },
   { site_name: '旅行漫记', site_url: 'https://synyan.cn/' },
+  { site_name: '智言自语', site_url: 'https://zyzu.top/' },
 ];
 
 // 博客聚合平台
