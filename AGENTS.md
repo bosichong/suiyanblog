@@ -19,6 +19,12 @@
 - 评论：Twikoo（Netlify Functions）
 - 部署：Vercel（`vercel.json`）
 
+## 图标使用约定
+
+- 项目使用 `astro-icon`，并通过 `astro.config.mjs` 中的 `include.mdi` 白名单控制打包的图标。
+- 新增任何 `mdi:*` 图标时，必须确认该图标已加入白名单；不能只修改组件中的 `name`。
+- 图标名称应以本地 `@iconify-json/mdi/icons.json` 中存在的名称为准。
+
 ## 项目结构
 
 ```

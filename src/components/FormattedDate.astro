@@ -2,24 +2,30 @@
 interface Props {
 	date: string | Date;
 	typewriter?: boolean;
+	glitch?: boolean;
 }
 
-const { date, typewriter = false } = Astro.props;
+const { date, typewriter = false, glitch = false } = Astro.props;
 
 // 解析时间，支持 ISO 字符串或 Date 对象
 const dateObj = typeof date === 'string' ? new Date(date) : date;
+const formattedDate = dateObj.toLocaleDateString('zh-CN', {
+	year: 'numeric',
+	month: 'long',
+	day: 'numeric',
+});
 ---
 
-<time
-	datetime={dateObj.toISOString()}
-	data-typewriter={typewriter || undefined}
-	data-typewriter-reserve={typewriter || undefined}
->
-	{
-		dateObj.toLocaleDateString('zh-CN', {
-			year: 'numeric',
-			month: 'long',
-			day: 'numeric',
-		})
-	}
+<time datetime={dateObj.toISOString()}>
+	{typewriter || glitch ? <span class="sr-only">{formattedDate}</span> : null}
+	<span
+		aria-hidden={typewriter || glitch ? 'true' : undefined}
+		data-typewriter={typewriter || undefined}
+		data-typewriter-reserve={typewriter || undefined}
+		data-glitch-text={glitch ? 'micro' : undefined}
+		data-glitch-on={glitch ? 'rapid' : undefined}
+		data-glitch-group={glitch ? 'article-meta' : undefined}
+		data-glitch-rapid-chance={glitch ? '1' : undefined}
+		data-glitch-cooldown={glitch ? '400' : undefined}
+	>{formattedDate}</span>
 </time>

@@ -26,6 +26,7 @@ const today = new Date();
 				data-typewriter-reserve={typewriter || undefined}
 			>&copy; 2017-{today.getFullYear()} {SITE_TITLE_EN}</span>
 		</p>
+		<p class="footer-note">服务器还在喘气，站长还在写。</p>
 	</div>
 	<script data-goatcounter="https://suiyan.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
@@ -73,6 +74,14 @@ const today = new Date();
 		text-align: center;
 		text-indent: 0;
 		letter-spacing: 0.02em;
+	}
+	.footer-note {
+		margin: calc(var(--space-2) * -1) 0 0;
+		color: var(--color-ink-muted);
+		font-size: var(--text-caption);
+		font-style: italic;
+		line-height: var(--leading-ui);
+		text-align: center;
 	}
 	.footer-text a {
 		text-decoration: none;

@@ -67,6 +67,7 @@ export default defineConfig({
 					'calendar-outline',
 					'magnify',
 					'coffee',
+					'comment-off-outline',
 					'pencil',
 					'microphone',
 					'spellcheck',

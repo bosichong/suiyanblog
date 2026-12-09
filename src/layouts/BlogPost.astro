@@ -15,7 +15,7 @@ type Props = CollectionEntry<'blog'>['data'] & {
 	postId?: string;
 };
 
-const { title, description, time, updatedDate, heroImage, heroImageAlt, tags, ai_label, postId } = Astro.props;
+const { title, description, time, updatedDate, heroImage, heroImageAlt, tags, ai_label, comments, postId } = Astro.props;
 ---
 
 <html lang="zh-CN">
@@ -196,6 +196,12 @@ const { title, description, time, updatedDate, heroImage, heroImageAlt, tags, ai
 				font-weight: inherit;
 				color: inherit;
 			}
+			.title :global([data-glitch-text="rgb"]) {
+				--glitch-duration-rgb: 300ms;
+			}
+			.meta :global([data-glitch-text="micro"]) {
+				--glitch-duration-micro: 230ms;
+			}
 			.article-copyright {
 				display: flex;
 				align-items: center;
@@ -296,19 +302,103 @@ const { title, description, time, updatedDate, heroImage, heroImageAlt, tags, ai
 				outline-offset: 2px;
 			}
 			.coffee-link {
+				position: relative;
 				display: inline-flex;
 				align-items: center;
 				justify-content: center;
 				width: var(--touch-target);
 				height: var(--touch-target);
 				color: var(--accent);
-				transition:
-					color var(--duration-fast) ease,
-					opacity var(--duration-fast) ease;
+				cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%23c4455f' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E") 12 12, pointer;
+				transition: color var(--duration-fast) ease;
 			}
 			.coffee-link:hover {
 				color: var(--accent-dark);
-				opacity: 0.72;
+			}
+			.coffee-link::after {
+				content: attr(data-tooltip);
+				position: absolute;
+				right: 0;
+				bottom: calc(100% + var(--space-2));
+				transform: translateY(4px);
+				padding: var(--space-2) var(--space-3);
+				color: var(--text);
+				background: var(--color-paper);
+				border: 1px solid var(--border);
+				border-radius: var(--radius-control);
+				box-shadow: var(--shadow-control);
+				font-size: var(--text-caption);
+				font-style: italic;
+				font-weight: 400;
+				line-height: var(--leading-ui);
+				white-space: nowrap;
+				opacity: 0;
+				pointer-events: none;
+				transition:
+					opacity var(--duration-fast) ease,
+					transform var(--duration-fast) ease;
+				z-index: 10;
+			}
+			.coffee-link::before {
+				content: "";
+				position: absolute;
+				right: 15px;
+				bottom: calc(100% + 1px);
+				transform: translateY(4px);
+				border: 6px solid transparent;
+				border-top-color: var(--border);
+				opacity: 0;
+				pointer-events: none;
+				transition:
+					opacity var(--duration-fast) ease,
+					transform var(--duration-fast) ease;
+				z-index: 10;
+			}
+			.coffee-link:hover::after,
+			.coffee-link:hover::before,
+			.coffee-link:focus-visible::after,
+			.coffee-link:focus-visible::before {
+				opacity: 1;
+				transform: translateY(0);
+			}
+			:global(.coffee-heart-layer) {
+				position: fixed;
+				inset: 0;
+				z-index: 9997;
+				overflow: hidden;
+				pointer-events: none;
+			}
+			:global(.coffee-heart) {
+				position: absolute;
+				left: var(--heart-x);
+				top: var(--heart-y);
+				color: var(--heart-color);
+				font-family: var(--font-display);
+				font-size: var(--heart-size);
+				line-height: 1;
+				opacity: 0;
+				will-change: transform, opacity;
+				animation: coffee-heart-float var(--heart-duration) var(--ease-standard) forwards;
+			}
+			@keyframes coffee-heart-float {
+				0% {
+					opacity: 0;
+					transform: translate(-50%, -30%) scale(0.25) rotate(0deg);
+				}
+				16% {
+					opacity: 1;
+					transform: translate(-50%, -50%) scale(1) rotate(0deg);
+				}
+				100% {
+					opacity: 0;
+					transform:
+						translate(
+							calc(-50% + var(--heart-drift)),
+							calc(-50% - var(--heart-rise))
+						)
+						scale(var(--heart-scale))
+						rotate(var(--heart-rotation));
+				}
 			}
 			@media (max-width: 720px) {
 				.title {
@@ -339,29 +429,54 @@ const { title, description, time, updatedDate, heroImage, heroImageAlt, tags, ai
 								aria-hidden="true"
 								data-typewriter
 								data-glitch-text="rgb"
-								data-glitch-on="mount"
+								data-glitch-on="mount rapid"
 								data-glitch-showcase="article-title"
 								data-glitch-chance="0.35"
+								data-glitch-rapid-chance="1"
+								data-glitch-group="article-title"
+								data-glitch-cooldown="400"
 							>{title}</span>
 						</h1>
 						<div class="meta">
 							<span class="meta-item" data-motion-meta-item>
 								<Icon name="mdi:account" width={18} height={18} aria-hidden="true" />
-								<span data-typewriter data-typewriter-reserve>{SITE_AUTHOR}</span>
+								<span
+									class="sr-only"
+								>{SITE_AUTHOR}</span>
+								<span
+									aria-hidden="true"
+									data-typewriter
+									data-typewriter-reserve
+									data-glitch-text="micro"
+									data-glitch-on="rapid"
+									data-glitch-group="article-meta"
+									data-glitch-rapid-chance="1"
+									data-glitch-cooldown="400"
+								>{SITE_AUTHOR}</span>
 							</span>
 							<span class="meta-item ai-label" data-motion-meta-item>
-								<AILabelBadge level={ai_label} />
+								<AILabelBadge level={ai_label} glitch />
 							</span>
 							<span class="meta-item" data-motion-meta-item>
 								<Icon name="mdi:calendar" width={18} height={18} aria-hidden="true" />
-								<FormattedDate date={time} typewriter />
+								<FormattedDate date={time} typewriter glitch />
 							</span>
 							{
 								updatedDate && (
 									<span class="meta-item updated" data-motion-meta-item>
 										<Icon name="mdi:calendar-outline" width={18} height={18} aria-hidden="true" />
-										<span data-typewriter data-typewriter-reserve>更新于</span>
-										<FormattedDate date={updatedDate} typewriter />
+										<span class="sr-only">更新于</span>
+										<span
+											aria-hidden="true"
+											data-typewriter
+											data-typewriter-reserve
+											data-glitch-text="micro"
+											data-glitch-on="rapid"
+											data-glitch-group="article-meta"
+											data-glitch-rapid-chance="1"
+											data-glitch-cooldown="400"
+										>更新于</span>
+										<FormattedDate date={updatedDate} typewriter glitch />
 									</span>
 								)
 							}
@@ -375,7 +490,12 @@ const { title, description, time, updatedDate, heroImage, heroImageAlt, tags, ai
 							<TagList tags={tags} showLabel={true} typewriter />
 						</div>
 						<div class="article-actions" data-motion-scene="article-feedback">
-							<a class="coffee-link" href="/sponsors" aria-label="赞赏支持" title="赞赏支持">
+							<a
+								class="coffee-link"
+								href="/sponsors"
+								aria-label="赞赏支持"
+								data-tooltip="赞赏支持"
+							>
 								<Icon name="mdi:coffee" width={20} height={20} aria-hidden="true" />
 							</a>
 						</div>
@@ -410,7 +530,11 @@ const { title, description, time, updatedDate, heroImage, heroImageAlt, tags, ai
 
 
 					<div data-motion-scene="article-comments">
-						<PostActions postId={postId || ''} postPath={`/blog/${postId}`} />
+						<PostActions
+							postId={postId || ''}
+							postPath={`/blog/${postId}`}
+							commentsEnabled={comments}
+						/>
 					</div>
 
 
@@ -420,6 +544,114 @@ const { title, description, time, updatedDate, heroImage, heroImageAlt, tags, ai
 		<ImageLightbox />
 		<script>
 			import '../scripts/page-motion';
+
+			const coffeeLink = document.querySelector<HTMLAnchorElement>('.coffee-link');
+			const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+			const heartColors = ['#c4455f', '#d96879', '#a33b64', '#e597a5', '#d4a95f'];
+
+			if (coffeeLink) {
+				let heartLayer: HTMLDivElement | null = null;
+				let heartTimer: number | undefined;
+				let hovering = false;
+				let heartOrigin = { x: 0, y: 0 };
+
+				const randomBetween = (minimum: number, maximum: number) =>
+					minimum + Math.random() * (maximum - minimum);
+
+				const removeLayerIfIdle = () => {
+					if (hovering || !heartLayer || heartLayer.childElementCount > 0) return;
+					heartLayer.remove();
+					heartLayer = null;
+				};
+
+				const ensureHeartLayer = () => {
+					if (heartLayer?.isConnected) return heartLayer;
+					heartLayer = document.createElement('div');
+					heartLayer.className = 'coffee-heart-layer';
+					heartLayer.setAttribute('aria-hidden', 'true');
+					document.body.append(heartLayer);
+					return heartLayer;
+				};
+
+				const spawnHeart = () => {
+					const layer = ensureHeartLayer();
+					if (layer.childElementCount > 72) return;
+
+					const heart = document.createElement('span');
+					const duration = randomBetween(850, 1350);
+					heart.className = 'coffee-heart';
+					heart.textContent = '♥';
+					heart.style.setProperty(
+						'--heart-x',
+						`${heartOrigin.x + randomBetween(-22, 22)}px`,
+					);
+					heart.style.setProperty(
+						'--heart-y',
+						`${heartOrigin.y + randomBetween(-18, 12)}px`,
+					);
+					heart.style.setProperty('--heart-size', `${randomBetween(8, 16)}px`);
+					heart.style.setProperty(
+						'--heart-color',
+						heartColors[Math.floor(Math.random() * heartColors.length)],
+					);
+					heart.style.setProperty('--heart-drift', `${randomBetween(-34, 34)}px`);
+					heart.style.setProperty('--heart-rise', `${randomBetween(42, 96)}px`);
+					heart.style.setProperty('--heart-scale', `${randomBetween(0.72, 1.3)}`);
+					heart.style.setProperty(
+						'--heart-rotation',
+						`${randomBetween(-38, 38)}deg`,
+					);
+					heart.style.setProperty('--heart-duration', `${duration}ms`);
+
+					const removeHeart = () => heart.remove();
+					heart.addEventListener('animationend', removeHeart, { once: true });
+					window.setTimeout(() => {
+						removeHeart();
+						removeLayerIfIdle();
+					}, duration + 120);
+					layer.append(heart);
+				};
+
+				const spawnBurst = (count: number) => {
+					for (let index = 0; index < count; index += 1) {
+						window.setTimeout(spawnHeart, index * 24);
+					}
+				};
+
+				const stopHearts = () => {
+					hovering = false;
+					if (heartTimer !== undefined) {
+						window.clearInterval(heartTimer);
+						heartTimer = undefined;
+					}
+					removeLayerIfIdle();
+				};
+
+				coffeeLink.addEventListener('pointerenter', (event) => {
+					if (event.pointerType === 'touch' || reduceMotion.matches) return;
+					const bounds = coffeeLink.getBoundingClientRect();
+					heartOrigin = {
+						x: bounds.left + bounds.width / 2,
+						y: bounds.top + bounds.height / 2,
+					};
+					hovering = true;
+					spawnBurst(14);
+					if (heartTimer !== undefined) window.clearInterval(heartTimer);
+					heartTimer = window.setInterval(() => {
+						spawnBurst(2);
+					}, 120);
+				});
+
+				coffeeLink.addEventListener('pointermove', (event) => {
+					if (!hovering || event.pointerType === 'touch') return;
+					heartOrigin = { x: event.clientX, y: event.clientY };
+				});
+
+				coffeeLink.addEventListener('pointerleave', stopHearts);
+				coffeeLink.addEventListener('pointercancel', stopHearts);
+				window.addEventListener('blur', stopHearts);
+				window.addEventListener('pagehide', stopHearts, { once: true });
+			}
 		</script>
 	</body>
 </html>

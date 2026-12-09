@@ -1,4 +1,4 @@
-type GlitchTrigger = 'hover' | 'idle' | 'mount';
+type GlitchTrigger = 'hover' | 'idle' | 'mount' | 'rapid';
 type GlitchMode = 'micro' | 'rgb';
 
 const GLITCH_CHARACTERS = ['#', '_', '/', '0', '1', '▌'] as const;
@@ -6,6 +6,7 @@ const DEFAULT_CHANCES: Record<GlitchTrigger, number> = {
 	hover: 0.38,
 	idle: 0.78,
 	mount: 0.7,
+	rapid: 0.9,
 };
 const DEFAULT_COOLDOWN = 1600;
 const IDLE_SHOWCASE_MIN_DELAY = 700;
@@ -16,6 +17,8 @@ const IDLE_MIN_DELAY = 2600;
 const IDLE_MAX_DELAY = 4800;
 const IDLE_MISS_MIN_DELAY = 900;
 const IDLE_MISS_MAX_DELAY = 1500;
+const RAPID_GLITCH_MIN_DELAY = 1100;
+const RAPID_GLITCH_MAX_DELAY = 2000;
 const HOVER_PAGE_COOLDOWN = 700;
 const PAGE_TRANSITION_MISSES_KEY = 'suiyan:page-transition-misses';
 const SHOWCASE_STORAGE_PREFIX = 'suiyan:glitch-showcase:';
@@ -32,6 +35,7 @@ const introducedIdleGroups = new Set<string>();
 let ambientReady = false;
 let ready = false;
 let idleTimer: number | undefined;
+let rapidGlitchTimer: number | undefined;
 let activeElement: HTMLElement | null = null;
 let activeTimer: number | undefined;
 let pageTransitionPlayed = false;
@@ -39,6 +43,7 @@ let idleShowcasePending = true;
 let hoverShowcaseUsed = false;
 let lastHoverGlitchAt = 0;
 let lastIdleGroup = '';
+let lastRapidGroup = '';
 let pageTransitionMisses = readPageTransitionMisses();
 let idleObserverRegistered = false;
 let settleObserver: MutationObserver | undefined;
@@ -214,14 +219,17 @@ function registerIdleElements() {
 	idleElements.clear();
 	idleObserver = new IntersectionObserver(
 		(entries) => {
+			let candidateAdded = false;
 			entries.forEach((entry) => {
 				const element = entry.target as HTMLElement;
 				if (entry.isIntersecting) {
+					if (!idleElements.has(element)) candidateAdded = true;
 					idleElements.add(element);
 				} else {
 					idleElements.delete(element);
 				}
 			});
+			if (candidateAdded && idleTimer === undefined) scheduleIdleGlitch();
 		},
 		{ rootMargin: '80px 0px', threshold: 0.2 },
 	);
@@ -280,10 +288,54 @@ function chooseIdleCandidate(candidates: HTMLElement[]) {
 	};
 }
 
+function chooseRapidCandidate(candidates: HTMLElement[]) {
+	if (candidates.length === 0) return null;
+	const groups = groupCandidates(candidates);
+	const selectableGroups =
+		groups.size > 1
+			? Array.from(groups.entries()).filter(([group]) => group !== lastRapidGroup)
+			: Array.from(groups.entries());
+	const [group, entries] =
+		selectableGroups[Math.floor(Math.random() * selectableGroups.length)];
+	return {
+		element: entries[Math.floor(Math.random() * entries.length)],
+		group,
+	};
+}
+
+function scheduleRapidGlitch() {
+	window.clearTimeout(rapidGlitchTimer);
+	rapidGlitchTimer = undefined;
+	if (!ambientReady || reduceMotion.matches || document.hidden) return;
+	if (!document.querySelector('[data-glitch-text][data-glitch-on~="rapid"]')) return;
+
+	const delay =
+		RAPID_GLITCH_MIN_DELAY +
+		Math.random() * (RAPID_GLITCH_MAX_DELAY - RAPID_GLITCH_MIN_DELAY);
+	rapidGlitchTimer = window.setTimeout(() => {
+		const candidates = Array.from(
+			document.querySelectorAll<HTMLElement>(
+				'[data-glitch-text][data-glitch-on~="rapid"]',
+			),
+		).filter(
+			(element) =>
+				!hoveredElements.has(element) &&
+				isClearlyVisible(element) &&
+				canTrigger(element, 'rapid'),
+		);
+		const selection = chooseRapidCandidate(candidates);
+		if (selection && triggerGlitch(selection.element, 'rapid')) {
+			lastRapidGroup = selection.group;
+		}
+		scheduleRapidGlitch();
+	}, delay);
+}
+
 function scheduleIdleGlitch(retryAfterMiss = false) {
 	window.clearTimeout(idleTimer);
 	idleTimer = undefined;
 	if (!ambientReady || reduceMotion.matches || document.hidden) return;
+	if (idleElements.size === 0) return;
 
 	const introductionPending = Array.from(idleElements).some(
 		(element) =>
@@ -301,6 +353,7 @@ function scheduleIdleGlitch(retryAfterMiss = false) {
 					Math.random() * (IDLE_INTRO_MAX_DELAY - IDLE_INTRO_MIN_DELAY)
 				: IDLE_MIN_DELAY + Math.random() * (IDLE_MAX_DELAY - IDLE_MIN_DELAY);
 	idleTimer = window.setTimeout(() => {
+		if (idleElements.size === 0) return;
 		const candidates = Array.from(idleElements).filter(
 			(element) =>
 				!hoveredElements.has(element) &&
@@ -384,6 +437,7 @@ function activateAmbientGlitches() {
 	registerIdleElements();
 	scheduleMountGlitches('ambient');
 	scheduleIdleGlitch();
+	scheduleRapidGlitch();
 }
 
 function activateGlitches() {
@@ -464,8 +518,11 @@ document.addEventListener('visibilitychange', () => {
 	if (document.hidden) {
 		window.clearTimeout(idleTimer);
 		idleTimer = undefined;
+		window.clearTimeout(rapidGlitchTimer);
+		rapidGlitchTimer = undefined;
 	} else {
 		scheduleIdleGlitch();
+		scheduleRapidGlitch();
 	}
 });
 
@@ -473,9 +530,12 @@ reduceMotion.addEventListener('change', (event) => {
 	if (event.matches) {
 		window.clearTimeout(idleTimer);
 		idleTimer = undefined;
+		window.clearTimeout(rapidGlitchTimer);
+		rapidGlitchTimer = undefined;
 		return;
 	}
 	scheduleIdleGlitch();
+	scheduleRapidGlitch();
 });
 
 /*

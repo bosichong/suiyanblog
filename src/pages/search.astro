@@ -257,7 +257,7 @@ import { Icon } from 'astro-icon/components';
 						/>
 					</div>
 					<div id="searchResults" class="search-results">
-						<div class="loading">正在加载搜索索引...</div>
+						<div class="loading">正在把文章从缓存堆里挖出来...</div>
 					</div>
 				</div>
 			</section>
@@ -323,14 +323,14 @@ import { Icon } from 'astro-icon/components';
 					console.log(`Loaded ${documents.length} documents`);
 					
 					// 显示初始状态
-					searchResults.innerHTML = '<div class="no-results">请输入关键词搜索文章</div>';
+					searchResults.innerHTML = '<div class="no-results">输入关键词，我让 AI 去书架里翻一翻。</div>';
 				} catch (error) {
 					console.error('Failed to initialize search:', error);
 					searchResults.innerHTML = `
 						<div class="no-results">
-							<p>搜索功能加载失败</p>
+							<p>搜索索引临时离家出走了</p>
 							<p style="font-size: 0.9em; margin-top: 1rem;">错误信息: ${error.message}</p>
-							<p style="font-size: 0.9em; margin-top: 1rem;">请确保搜索索引文件已生成，然后刷新页面重试</p>
+							<p style="font-size: 0.9em; margin-top: 1rem;">技术原因：索引文件可能尚未生成。刷新一次试试，或者把这条错误带给站长。</p>
 						</div>
 					`;
 				}
@@ -339,12 +339,12 @@ import { Icon } from 'astro-icon/components';
 			// 执行搜索
 			function performSearch(query) {
 				if (!documents.length) {
-					searchResults.innerHTML = '<div class="no-results">请等待搜索索引加载完成</div>';
+					searchResults.innerHTML = '<div class="no-results">搜索索引还在路上，稍等一下，别催 AI。</div>';
 					return;
 				}
 				
 				if (!query.trim()) {
-					searchResults.innerHTML = '<div class="no-results">请输入关键词搜索文章</div>';
+					searchResults.innerHTML = '<div class="no-results">输入关键词，我让 AI 去书架里翻一翻。</div>';
 					return;
 				}
 				
@@ -352,7 +352,7 @@ import { Icon } from 'astro-icon/components';
 				console.log(`Search query: "${query}", results:`, results.length);
 				
 				if (results.length === 0) {
-					searchResults.innerHTML = '<div class="no-results">没有找到匹配的文章</div>';
+					searchResults.innerHTML = '<div class="no-results">没找到。它可能改名了，也可能被黑客藏进了缓存。</div>';
 					return;
 				}
 				

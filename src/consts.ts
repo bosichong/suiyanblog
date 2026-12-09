@@ -304,6 +304,9 @@ export const SNS_LINKS = [
 
 // 评论系统配置
 export const COMMENTS_CONFIG = {
+  // 全站评论开关：设为 true 时关闭所有文章的评论。
+  // 单篇文章也可以在 frontmatter 中设置 comments: false 单独关闭。
+  disabled: false,
   twikoo: {
     envId: 'https://twikoo.suiyan.cc/.netlify/functions/twikoo',
   },

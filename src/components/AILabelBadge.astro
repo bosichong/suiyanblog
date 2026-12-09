@@ -3,9 +3,10 @@ import { Icon } from 'astro-icon/components';
 
 interface Props {
 	level?: number;
+	glitch?: boolean;
 }
 
-const { level = 0 } = Astro.props;
+const { level = 0, glitch = false } = Astro.props;
 
 const ICON_SIZE = 18;
 
@@ -57,9 +58,23 @@ const aiLevels = [
 const aiInfo = aiLevels.find((item) => item.level === level) || aiLevels[0];
 ---
 
-<span class="ai-badge" data-tooltip={`${aiInfo.zh}·${aiInfo.description}`}>
+<span
+	class="ai-badge"
+	data-tooltip={`${aiInfo.zh}·${aiInfo.description}`}
+>
 	<Icon name={aiInfo.icon} width={ICON_SIZE} height={ICON_SIZE} aria-hidden="true" />
-	<span class="ai-theme" data-typewriter data-typewriter-reserve>{aiInfo.zh}</span>
+	<span class="sr-only">{aiInfo.theme} · {aiInfo.zh}：{aiInfo.description}</span>
+	<span
+		class="ai-theme"
+		aria-hidden="true"
+		data-typewriter
+		data-typewriter-reserve
+		data-glitch-text={glitch ? 'micro' : undefined}
+		data-glitch-on={glitch ? 'rapid' : undefined}
+		data-glitch-group={glitch ? 'article-meta' : undefined}
+		data-glitch-rapid-chance={glitch ? '1' : undefined}
+		data-glitch-cooldown={glitch ? '400' : undefined}
+	>{aiInfo.zh}</span>
 </span>
 
 <style>
