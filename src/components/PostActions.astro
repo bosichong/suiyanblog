@@ -130,7 +130,11 @@ const showComments = !COMMENTS_CONFIG.disabled && commentsEnabled;
 	}
 
 	.comment-terminal__window {
+		box-sizing: border-box;
+		width: min(100%, 560px);
+		max-width: 100%;
 		margin-inline: auto;
+		box-shadow: none;
 	}
 
 	.comment-terminal .suiyan-loader__body {
@@ -229,17 +233,108 @@ const showComments = !COMMENTS_CONFIG.disabled && commentsEnabled;
 		line-height: var(--leading-body);
 	}
 
-	@media (max-width: 480px) {
+	@media (max-width: 640px) {
 		.comment-terminal {
-			margin-top: var(--space-6);
+			margin: var(--space-6) 0 var(--space-5);
+		}
+
+		.comment-terminal .suiyan-loader__chrome {
+			grid-template-columns: 56px minmax(0, 1fr) 54px;
+			min-height: 38px;
+			padding-inline: 12px;
+		}
+
+		.comment-terminal .suiyan-loader__lights {
+			gap: 6px;
+		}
+
+		.comment-terminal .suiyan-loader__lights span {
+			width: 6px;
+			height: 6px;
+		}
+
+		.comment-terminal .suiyan-loader__title {
+			font-size: 11px;
+		}
+
+		.comment-terminal .suiyan-loader__live {
+			padding: 1px 6px;
+			font-size: 9px;
 		}
 
 		.comment-terminal .suiyan-loader__body {
-			min-height: 305px;
+			min-height: 285px;
+			padding: 14px;
 		}
 
 		.comment-terminal .suiyan-loader__output {
-			height: 215px;
+			height: 200px;
+			font-size: 11px;
+			line-height: 1.65;
+		}
+
+		.comment-terminal .suiyan-loader__agent {
+			gap: 7px;
+			margin-top: 10px;
+			padding-top: 10px;
+			font-size: 10.5px;
+			line-height: 1.55;
+		}
+
+		.comment-terminal .suiyan-loader__agent > span:first-child,
+		.comment-terminal .suiyan-loader__agent-mark {
+			flex: none;
+		}
+
+		.comment-terminal [data-comment-terminal-status] {
+			min-width: 0;
+		}
+
+		.comment-terminal .suiyan-loader__agent-mark {
+			width: 22px;
+			height: 22px;
+			font-size: 8px;
+		}
+
+		.comment-terminal .suiyan-loader__footer {
+			gap: 10px;
+			padding: 8px 12px;
+			font-size: 9px;
+			letter-spacing: 0.02em;
+		}
+
+		.comment-terminal .suiyan-loader__footer span:first-child {
+			flex: none;
+			white-space: nowrap;
+		}
+
+		.comment-terminal .suiyan-loader__footer span:last-child {
+			min-width: 0;
+			overflow: hidden;
+			text-align: right;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.comment-terminal .suiyan-loader__chrome {
+			grid-template-columns: 48px minmax(0, 1fr) 48px;
+			padding-inline: 10px;
+		}
+
+		.comment-terminal .suiyan-loader__body {
+			min-height: 265px;
+			padding: 12px;
+		}
+
+		.comment-terminal .suiyan-loader__output {
+			height: 180px;
+			font-size: 10.5px;
+		}
+
+		.comment-terminal .suiyan-loader__footer {
+			padding: 7px 10px;
 		}
 
 		.comment-unavailable {
