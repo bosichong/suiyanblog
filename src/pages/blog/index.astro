@@ -200,13 +200,9 @@ const posts = (await getPublishedBlogPosts()).sort(
 					justify-content: flex-start;
 					margin: 0 !important;
 				}
-				
-				.post-content :global(.tag-link) {
-					padding: 0.125rem 0.5rem !important;
-				}
-				
-				.post-content :global(.tag-more) {
-					padding: 0.125rem 0.5rem !important;
+
+				.post-content :global(.tags) {
+					row-gap: var(--space-1);
 				}
 			}
 

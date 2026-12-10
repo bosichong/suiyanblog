@@ -63,7 +63,8 @@ const hasMoreTags = limit && tags.length > limit;
 	.tags {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--space-2);
+		column-gap: var(--space-2);
+		row-gap: var(--space-1);
 		list-style: none;
 		margin: 0;
 		padding: 0;
@@ -74,24 +75,60 @@ const hasMoreTags = limit && tags.length > limit;
 	}
 
 	.tag-link {
-		display: inline-block;
-		padding: var(--space-1) var(--space-3);
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		box-sizing: border-box;
+		min-height: 2rem;
+		padding: 0 0.85rem 0 0.55rem;
 		background: transparent;
 		color: var(--text-soft);
-		border-radius: var(--radius-pill);
+		border: 1px dashed var(--border);
+		border-radius: 6px;
 		font-size: var(--text-small);
 		font-weight: 500;
-		border: 1px solid var(--border);
+		line-height: 1;
+		text-decoration: none;
 		text-decoration-color: transparent;
 		transition:
+			transform var(--duration-base) var(--ease-standard),
 			color var(--duration-fast) ease,
-			border-color var(--duration-fast) ease,
-			background-color var(--duration-fast) ease;
+			border-color var(--duration-fast) ease;
+	}
+
+	.tag-link::before {
+		content: "#";
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 1rem;
+		height: 1rem;
+		flex: 0 0 1rem;
+		box-sizing: border-box;
+		margin-top: -1px;
+		background: transparent;
+		border: 1px dashed var(--border);
+		border-radius: 2px;
+		color: var(--text-soft);
+		font-family: var(--font-mono);
+		font-size: 0.6875rem;
+		font-weight: 600;
+		line-height: 1;
+		transition:
+			color var(--duration-fast) ease,
+			border-color var(--duration-fast) ease;
 	}
 
 	.tag-link:hover {
+		background: transparent;
 		border-color: var(--accent);
-		background: var(--accent-soft);
+		color: var(--accent-dark);
+		transform: scale(1.05);
+	}
+
+	.tag-link:hover::before {
+		background: transparent;
+		border-color: var(--accent);
 		color: var(--accent-dark);
 	}
 
@@ -100,38 +137,19 @@ const hasMoreTags = limit && tags.length > limit;
 		outline-offset: 2px;
 	}
 
-	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-		.tag-link:hover,
-		.tag-link:focus-visible {
-			animation: suiyan-tag-list-glitch 150ms steps(2, end);
-		}
-	}
-
-	@keyframes suiyan-tag-list-glitch {
-		0%,
-		100% {
-			transform: translate3d(0, 0, 0);
-			text-shadow: none;
-		}
-		32% {
-			transform: translate3d(-1px, 0, 0);
-			text-shadow: 1px 0 var(--glitch-red), -1px 0 var(--glitch-cyan);
-		}
-		68% {
-			transform: translate3d(1px, 0, 0);
-			text-shadow: none;
-		}
-	}
-
 	.tag-more {
-		display: inline-block;
-		padding: var(--space-1) var(--space-3);
+		display: inline-flex;
+		align-items: center;
+		box-sizing: border-box;
+		min-height: 2rem;
+		padding: 0 0.85rem;
 		background: transparent;
-		border: 1px solid var(--border);
+		border: 1px dashed var(--border);
 		color: var(--text-muted);
-		border-radius: var(--radius-pill);
+		border-radius: 6px;
 		font-size: var(--text-small);
 		font-style: italic;
+		line-height: 1;
 	}
 
 	/* Responsive adjustments */
@@ -145,15 +163,19 @@ const hasMoreTags = limit && tags.length > limit;
 		}
 		
 		.tag-link {
-			padding: 0.1875rem 0.625rem;
+			min-height: 2rem;
+			padding: 0 0.65rem 0 0.45rem;
 			font-size: var(--text-caption);
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.tag-link:hover,
-		.tag-link:focus-visible {
-			animation: none;
+		.tag-link {
+			transition: color var(--duration-fast) ease;
+		}
+
+		.tag-link:hover {
+			transform: none;
 		}
 	}
 </style>

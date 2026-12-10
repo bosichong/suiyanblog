@@ -63,7 +63,7 @@
 
 - 封面图通过 frontmatter 的 `heroImage` 引用 `src/assets/images/年份/`，由 Astro 图片管线处理。
 - 正文图片通常放在 `public/assets/images/年份/`，文章中用 `/assets/images/年份/文件名` 引用；加载文章后会自动支持大图预览。
-- `npm run nb` 按时间戳创建 `.md` 文件，并默认写入 `draft: false`。正文图片仍需自行放入对应目录。
+- `npm run nb` 按时间戳创建 `.md` 文件，默认写入 `tags: ['']` 和 `draft: false`。正文图片仍需自行放入对应目录。
 
 ## 常用命令
 
@@ -91,7 +91,7 @@ title: '文章标题'
 description: '文章描述'
 time: '2026-04-30T08:38:00.000+08:00'   # ISO 字符串，发布/排序时间
 updatedDate: '2026-05-01T10:00:00Z'      # 可选，最后更新
-tags: ['technology', '其他标签']          # 至少 1 个
+tags: ['']                               # 新建文章固定使用空标签
 heroImage: '../../assets/images/2026/xxx.jpg'   # 可选
 heroImageAlt: '图片描述'                  # 可选
 ai_label: 0                              # 0-5，见下表
@@ -99,6 +99,8 @@ comments: true                           # 可选，默认 true；false 关闭�
 draft: false                             # 可选，默认 false；true 不公开
 ---
 ```
+
+新建文章时 `tags` 固定写为 `['']`。不要询问用户标签，也不要根据文章内容自动生成或选择标签。
 
 **AI 标识（ai_label，6 级）**：
 - 0 = HAND（手写）— 作者亲手敲出

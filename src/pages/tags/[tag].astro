@@ -78,15 +78,39 @@ const { posts, tagName } = Astro.props;
 				text-indent: 0;
 			}
 			.tag-badge {
-				display: inline-block;
-				padding: var(--space-2) var(--space-5);
-				background: var(--accent-soft);
-				color: var(--accent-dark);
-				border: 1px solid var(--border);
-				border-radius: var(--radius-pill);
-				font-size: var(--text-lead);
-				font-weight: 600;
+				display: inline-flex;
+				align-items: center;
+				gap: 0.35rem;
+				box-sizing: border-box;
+				min-height: 2rem;
+				padding: 0 0.9rem 0 0.55rem;
+				background: transparent;
+				color: var(--text-soft);
+				border: 1px dashed var(--border);
+				border-radius: 6px;
+				font-size: var(--text-small);
+				font-weight: 500;
+				line-height: 1;
 				margin: var(--space-4) 0;
+			}
+			.tag-badge::before {
+				content: "#";
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: 1rem;
+				height: 1rem;
+				flex: 0 0 1rem;
+				box-sizing: border-box;
+				margin-top: -1px;
+				background: transparent;
+				border: 1px dashed var(--border);
+				border-radius: 2px;
+				color: var(--text-soft);
+				font-family: var(--font-mono);
+				font-size: 0.6875rem;
+				font-weight: 600;
+				line-height: 1;
 			}
 
 			.post-item {
@@ -156,8 +180,9 @@ const { posts, tagName } = Astro.props;
 					font-size: 1rem;
 				}
 				.tag-badge {
-					font-size: var(--text-base);
-					padding: var(--space-1) var(--space-4);
+					min-height: 2rem;
+					padding: 0 0.65rem 0 0.45rem;
+					font-size: var(--text-caption);
 				}
 				.post-title {
 					font-size: var(--text-base);

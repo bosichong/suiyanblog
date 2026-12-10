@@ -64,23 +64,7 @@ async function main() {
   const description = await question('文章描述 (回车使用标题): ');
   const finalDescription = description || title;
 
-  // 3. 选择标签
-  console.log('\n选择标签:');
-  console.log('  1. 日常 (daily)');
-  console.log('  2. 技术 (technology)');
-  console.log('  3. 期刊');
-  const tagChoice = await question('请选择 [1/2/3，默认 1]: ');
-  
-  let tags = [];
-  if (tagChoice === '2') {
-    tags = ['technology'];
-  } else if (tagChoice === '3') {
-    tags = ['journal'];
-  } else {
-    tags = ['daily'];
-  }
-
-  // 4. AI 标识
+  // 3. AI 标识
   console.log('\nAI 标识:');
   console.log('  0. HAND - 手写·每一个字都由作者亲手敲出');
   console.log('  1. FIX - 修正·人类生成内容，AI负责修正');
@@ -91,7 +75,7 @@ async function main() {
   const aiChoice = await question('请选择 [0-5，默认 0]: ');
   const ai = ['0', '1', '2', '3', '4', '5'].includes(aiChoice) ? parseInt(aiChoice) : 0;
 
-  // 5. 封面图
+  // 4. 封面图
   console.log('\n封面图设置:');
   console.log('  图片需放在 src/assets/images/年/ 目录下');
   const heroImagePath = await question('封面图路径 (如 2026/xxx.jpg，回车跳过): ');
@@ -113,12 +97,11 @@ async function main() {
   const time = generateISOTime();
 
   // 构建 frontmatter
-  const tagsStr = `['${tags.join("', '")}']`;
   const frontmatter = `---
 title: '${title}'
 description: '${finalDescription}'
 time: '${time}'
-tags: ${tagsStr}${heroImageLine}${heroImageAltLine}
+tags: ['']${heroImageLine}${heroImageAltLine}
 ai_label: ${ai}
 draft: false
 ---

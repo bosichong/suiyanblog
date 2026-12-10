@@ -8,80 +8,246 @@ import { SITE_TITLE } from '../consts';
 <html lang="zh-CN">
 	<head>
 		<BaseHead
-			title={`404 - 页面走丢了 | ${SITE_TITLE}`}
-			description="这个页面可能被黑客顺走了，也可能从一开始就没存在过。"
+			title={`404 - 页面恢复失败 | ${SITE_TITLE}`}
+			description="AI 尝试恢复丢失的文章内容，但恢复失败。返回首页浏览其他文章。"
 			motionMode="reveal"
 		/>
 		<style>
 			main {
-				width: var(--content-width);
-				max-width: calc(100% - 2em);
-				margin: 0 auto;
+				width: 100%;
 			}
-			
+
 			.error-container {
+				width: min(680px, calc(100% - 2rem));
+				min-height: max(560px, calc(100vh - 180px));
+				margin: 0 auto;
+				padding: var(--space-12) 0 var(--space-16);
+				display: grid;
+				align-content: center;
+				gap: var(--space-6);
+			}
+
+			.error-copy {
+				display: grid;
+				gap: var(--space-3);
+			}
+
+			.error-kicker {
 				display: flex;
 				align-items: center;
-				justify-content: center;
-				min-height: 60vh;
-				padding: var(--space-8);
+				gap: var(--space-3);
+				margin: 0;
+				color: var(--accent-dark);
+				font-family: var(--font-mono);
+				font-size: var(--text-caption);
+				font-weight: 600;
+				letter-spacing: 0.08em;
+				line-height: var(--leading-ui);
+				text-transform: uppercase;
 			}
-			
-			.error-content {
-				display: flex;
-				flex-direction: column;
-				align-items: center;
-				justify-content: center;
-				gap: var(--space-8);
-				text-align: center;
+
+			.error-kicker::before {
+				content: "";
+				width: 28px;
+				height: 1px;
+				background: currentColor;
 			}
-			
-			.error-image {
-				max-width: 100%;
-				height: auto;
-				border: 1px solid var(--border-soft);
-				border-radius: var(--radius-square);
-				background: var(--color-paper-muted);
-			}
-			
-			.error-text p {
-				color: var(--footer-text);
-				margin: 0.5rem 0;
-				text-align: center;
+
+			.error-copy h1 {
+				max-width: 14ch;
+				margin: 0;
+				color: var(--heading-color);
+				font-family: var(--font-display);
+				font-size: clamp(2.25rem, 7vw, 3.8rem);
+				font-weight: 600;
+				letter-spacing: -0.035em;
+				line-height: 1.08;
 				text-indent: 0;
 			}
-			
-			.error-text h1 {
-				font-size: 2rem;
-				margin: 0.5rem 0;
+
+			.error-description {
+				max-width: 52ch;
+				margin: 0;
+				color: var(--text-soft);
+				font-size: var(--text-base);
+				line-height: var(--leading-body);
+				text-indent: 0;
 			}
-			
-.back-home {
+
+			.recovery-terminal {
+				width: 100%;
+			}
+
+			.page-terminal__window {
+				position: relative;
+				width: 100%;
+				max-width: 100%;
+				box-shadow: var(--shadow-paper);
+			}
+
+			.recovery-terminal.is-running .page-terminal__window::after {
+				content: "";
+				position: absolute;
+				inset: 42px 0 auto;
+				height: 84px;
+				z-index: 3;
+				pointer-events: none;
+				background: linear-gradient(
+					180deg,
+					transparent,
+					color-mix(in srgb, var(--glitch-cyan) 11%, transparent) 48%,
+					color-mix(in srgb, var(--accent) 9%, transparent) 52%,
+					transparent
+				);
+				opacity: 0;
+				animation: suiyan-404-scan 5s linear 3;
+			}
+
+			.page-terminal__body {
+				min-height: 224px;
+				padding: 18px 20px 16px;
+			}
+
+			.page-terminal__output {
+				height: 174px;
+				font-size: 12.5px;
+				line-height: 1.7;
+			}
+
+			.page-terminal__output :global(.suiyan-loader__line) {
+				animation-duration: 150ms;
+			}
+
+			.page-terminal__output :global(.is-error) {
+				color: var(--glitch-red);
+			}
+
+			.page-terminal__output :global(.is-retry) {
+				color: var(--accent-strong);
+				font-weight: 500;
+			}
+
+			.recovery-terminal.is-complete .suiyan-loader__live {
+				border-color: color-mix(in srgb, var(--glitch-red) 35%, var(--border));
+				background: color-mix(in srgb, var(--glitch-red) 10%, var(--color-paper));
+				color: var(--glitch-red);
+			}
+
+			.recovery-terminal.is-complete .suiyan-loader__typing i {
+				animation: none;
+				opacity: 0.24;
+			}
+
+			.error-actions {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: var(--space-4);
+				padding-top: var(--space-2);
+			}
+
+			.error-actions p {
+				margin: 0;
+				color: var(--text-muted);
+				font-size: var(--text-small);
+				line-height: var(--leading-ui);
+				text-indent: 0;
+			}
+
+			.back-home {
 				display: inline-flex;
 				align-items: center;
 				justify-content: center;
+				gap: 0.35rem;
 				min-height: var(--touch-target);
-				margin-top: var(--space-4);
-				padding: var(--space-3) var(--space-6);
-				background: var(--accent);
-				color: var(--accent-text);
-				border-radius: var(--radius-control);
+				padding: 0;
+				border: 0;
+				border-bottom: 1px solid var(--border);
+				border-radius: 0;
+				background: transparent;
+				color: var(--accent-dark);
+				font-size: var(--text-small);
 				font-weight: 600;
+				letter-spacing: 0.02em;
 				text-decoration: none;
-				transition: background-color var(--duration-fast) ease;
+				white-space: nowrap;
+				transition:
+					border-color var(--duration-fast) ease,
+					color var(--duration-fast) ease;
 			}
-			
+
+			.back-home::after {
+				content: "→";
+				transition: transform var(--duration-fast) ease;
+			}
+
 			.back-home:hover {
-				background: var(--accent-dark);
+				border-color: var(--accent-dark);
+				color: var(--accent-dark);
 			}
-			
-			@media (max-width: 480px) {
-				.error-text h1 {
-					font-size: 1.5rem;
+
+			.back-home:hover::after {
+				transform: translateX(3px);
+			}
+
+			.back-home:focus-visible {
+				outline: var(--focus-ring);
+				outline-offset: 3px;
+			}
+
+			@keyframes suiyan-404-scan {
+				0% {
+					opacity: 0;
+					transform: translateY(0);
 				}
-				
-				.error-image {
-					max-width: 90%;
+				8%,
+				84% {
+					opacity: 0.72;
+				}
+				100% {
+					opacity: 0;
+					transform: translateY(186px);
+				}
+			}
+
+			@media (max-width: 640px) {
+				.error-container {
+					width: min(100% - 1.25rem, 680px);
+					min-height: auto;
+					padding: var(--space-10) 0 var(--space-12);
+					gap: var(--space-5);
+				}
+
+				.error-copy h1 {
+					font-size: clamp(2rem, 13vw, 2.8rem);
+				}
+
+				.page-terminal__body {
+					min-height: 218px;
+					padding: 16px 14px 14px;
+				}
+
+				.page-terminal__output {
+					height: 168px;
+					font-size: 11.5px;
+				}
+
+				.error-actions {
+					align-items: stretch;
+					flex-direction: column;
+				}
+
+				.back-home {
+					align-self: flex-start;
+					width: auto;
+				}
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				.recovery-terminal.is-running .page-terminal__window::after,
+				.page-terminal__output :global(.suiyan-loader__line),
+				.recovery-terminal .suiyan-loader__typing i {
+					animation: none !important;
 				}
 			}
 		</style>
@@ -89,26 +255,173 @@ import { SITE_TITLE } from '../consts';
 	<body data-motion-page="static">
 		<SiteShell>
 			<div class="error-container">
-				<div class="error-content" data-motion-scene>
-					<img src="/assets/images/404.avif" alt="404" class="error-image" />
-					<div class="error-text">
-						<p>错误 404</p>
-						<h1>
-							<span class="sr-only">页面未找到</span>
-							<span
+				<header class="error-copy" data-motion-scene>
+					<p class="error-kicker">Error 404 · Recovery failed</p>
+					<h1>这篇文章没有找回来</h1>
+					<p class="error-description">
+						AI 尝试从缓存、历史快照和内容片段中恢复这篇文章，但内容已经损坏。回首页看看其他页面吧。
+					</p>
+				</header>
+
+				<section
+					class="recovery-terminal"
+					data-recovery-terminal
+					aria-label="AI 尝试恢复丢失文章的模拟过程"
+					data-motion-scene
+				>
+					<div class="suiyan-loader__window page-terminal__window">
+						<div class="suiyan-loader__chrome">
+							<div class="suiyan-loader__lights" aria-hidden="true">
+								<span class="is-red"></span>
+								<span class="is-yellow"></span>
+								<span class="is-green"></span>
+							</div>
+							<span class="suiyan-loader__title">suiyan://404/recovery</span>
+							<span class="suiyan-loader__live">AI</span>
+						</div>
+						<div class="suiyan-loader__body page-terminal__body">
+							<div
+								class="suiyan-loader__output page-terminal__output"
+								data-recovery-output
 								aria-hidden="true"
-								data-glitch-text="rgb"
-								data-glitch-on="idle"
-								data-glitch-idle-chance="0.72"
-								data-glitch-cooldown="2200"
-							>页面未找到</span>
-						</h1>
-						<p>这个页面可能被黑客顺走了，也可能从一开始就没存在过。</p>
-						<a href="/" class="back-home">先回首页，把这件事当没发生</a>
+							></div>
+							<div class="suiyan-loader__agent">
+								<span class="suiyan-loader__agent-mark">AI</span>
+								<span data-recovery-status>正在扫描内容碎片</span>
+								<span class="suiyan-loader__typing" aria-hidden="true">
+									<i></i>
+									<i></i>
+									<i></i>
+								</span>
+							</div>
+						</div>
+						<div class="suiyan-loader__footer">
+							<span>suiyan.cc</span>
+							<span data-recovery-footer>recovery attempt 1/3</span>
+						</div>
 					</div>
+				</section>
+
+				<p class="sr-only" role="status" aria-live="polite" data-recovery-announcer>
+					AI 正在尝试恢复文章内容。
+				</p>
+
+				<div class="error-actions" data-motion-scene>
+					<p>链接可能已经失效，但这里还有很多其他故事。</p>
+					<a href="/" class="back-home">回首页看看其他文章</a>
 				</div>
 			</div>
 		</SiteShell>
+		<script is:inline>
+			(function () {
+				const terminal = document.querySelector('[data-recovery-terminal]');
+				const output = terminal?.querySelector('[data-recovery-output]');
+				const status = terminal?.querySelector('[data-recovery-status]');
+				const footer = terminal?.querySelector('[data-recovery-footer]');
+				const announcer = document.querySelector('[data-recovery-announcer]');
+				if (!terminal || !output || !status || !footer || !announcer) return;
+
+				const reducedMotion = window.matchMedia(
+					'(prefers-reduced-motion: reduce)',
+				).matches;
+				const attempts = 3;
+
+				const wait = (milliseconds) =>
+					new Promise((resolve) => window.setTimeout(resolve, milliseconds));
+
+				const addLine = (text, className = '') => {
+					const line = document.createElement('div');
+					line.className = `suiyan-loader__line ${className}`.trim();
+					line.textContent = text;
+					output.append(line);
+					output.scrollTop = output.scrollHeight;
+					return line;
+				};
+
+				const renderFinalState = () => {
+					output.replaceChildren();
+					addLine('$ ai recover ./lost-article --deep', 'is-command');
+					addLine('> AI 正在扫描缓存、历史快照与内容片段…', 'is-agent');
+					addLine('[scan] cache.index        no recoverable route', 'is-scan');
+					addLine('[scan] markdown.archive   3 fragments / checksum lost', 'is-scan');
+					addLine('[repair] post.body        █████░░░░░ 48%', 'is-code');
+					addLine('[error] checksum mismatch · content corrupted', 'is-error');
+					addLine('> 恢复失败。回首页看看其他页面吧。', 'is-error');
+
+					terminal.classList.remove('is-running');
+					terminal.classList.add('is-complete');
+					status.textContent = 'AI 三次恢复均失败';
+					footer.textContent = 'recovery terminated · article lost';
+					announcer.textContent =
+						'AI 三次尝试恢复文章内容均失败。请返回首页浏览其他文章。';
+				};
+
+				if (reducedMotion) {
+					renderFinalState();
+					return;
+				}
+
+				const playAttempt = async (attempt) => {
+					output.replaceChildren();
+					terminal.classList.remove('is-complete');
+					terminal.classList.add('is-running');
+					status.textContent = `第 ${attempt}/3 次恢复 · 正在扫描内容碎片`;
+					footer.textContent = `recovery attempt ${attempt}/3`;
+
+					await wait(420);
+					addLine(`$ ai recover ./lost-article --pass ${attempt}`, 'is-command');
+
+					await wait(420);
+					status.textContent = '正在扫描缓存与历史快照';
+					addLine('> AI 正在扫描缓存、历史快照与内容片段…', 'is-agent');
+
+					await wait(520);
+					addLine('[scan] cache.index        no recoverable route', 'is-scan');
+
+					await wait(520);
+					addLine(
+						'[scan] markdown.archive   3 fragments / checksum lost',
+						'is-scan',
+					);
+
+					await wait(480);
+					status.textContent = '正在重建文章正文与段落关系';
+					addLine('> 尝试重建文章正文与段落关系…', 'is-agent');
+
+					await wait(540);
+					addLine('[repair] post.body        █████░░░░░ 48%', 'is-code');
+
+					await wait(600);
+					status.textContent = '内容校验失败';
+					addLine('[error] checksum mismatch · content corrupted', 'is-error');
+
+					await wait(520);
+					if (attempt < attempts) {
+						addLine('[retry] 内容未恢复，重新建立内容索引…', 'is-retry');
+						await wait(1000);
+						return;
+					}
+
+					addLine('> 恢复失败。回首页看看其他页面吧。', 'is-error');
+					await wait(1000);
+				};
+
+				const run = async () => {
+					for (let attempt = 1; attempt <= attempts; attempt += 1) {
+						await playAttempt(attempt);
+					}
+
+					terminal.classList.remove('is-running');
+					terminal.classList.add('is-complete');
+					status.textContent = 'AI 三次恢复均失败';
+					footer.textContent = 'recovery terminated · article lost';
+					announcer.textContent =
+						'AI 三次尝试恢复文章内容均失败。请返回首页浏览其他文章。';
+				};
+
+				void run();
+			})();
+		</script>
 		<script>
 			import '../scripts/page-motion';
 		</script>

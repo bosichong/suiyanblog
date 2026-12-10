@@ -8,10 +8,10 @@ This is an Astro v5 blog theme based on the official blog starter template, cust
 ### Content Management
 - **Blog posts**: Located in `src/content/blog/` as `.md` or `.mdx` files
 - **Content schema**: Defined in `src/content.config.ts` with frontmatter validation using Zod
-- **Required frontmatter**: `title`, `description`, `pubDate`, `tags` (array with at least one tag)
+- **Required frontmatter**: `title`, `description`, `time`, `tags`
 - **Optional frontmatter**: `updatedDate`, `heroImage`
 - **Dynamic routing**: Blog posts use `[...slug].astro` pattern where slug matches the file ID
-- **Tags system**: Posts require tags for categorization and filtering
+- **Tags system**: New posts must use `tags: ['']`; do not ask for or infer tags
 
 ### Component Structure
 - **Layouts**: `BlogPost.astro` handles blog post rendering with hero images and metadata
@@ -41,10 +41,11 @@ npm run preview # Preview production build locally
 ### Adding Blog Posts
 1. Create `.md` file in `src/content/blog/`
 2. Include required frontmatter (see existing posts for examples)
-3. **Tags are required** - add at least one tag: `tags: ['astro', 'tutorial']`
+3. **Do not ask for tags or generate tag names** - always write `tags: ['']`
 4. File ID becomes the URL slug (`first-post.md` → `/blog/first-post/`)
 
 ### Tag System
+- **New post default**: Always set `tags: ['']`; label selection is no longer part of the creation workflow
 - **Tag pages**: Auto-generated at `/tags/[tag]/` for filtering posts
 - **All tags page**: Available at `/tags/` with post counts
 - **TagList component**: Reusable component with limit and showLabel props

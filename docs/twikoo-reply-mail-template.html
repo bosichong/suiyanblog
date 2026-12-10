@@ -29,7 +29,7 @@
       .email-shell { padding: 12px 8px !important; }
       .email-card { border-left: 0 !important; border-right: 0 !important; }
       .email-pad { padding-left: 18px !important; padding-right: 18px !important; }
-      .email-h1 { font-size: 21px !important; line-height: 1.4 !important; }
+      .email-h1 { font-size: 17px !important; line-height: 1.4 !important; }
       .email-brand-copy { padding-left: 10px !important; }
       .email-avatar { width: 32px !important; height: 32px !important; }
     }
@@ -66,23 +66,13 @@
             </td>
           </tr>
 
-          <!-- 标题与文章 -->
+          <!-- 标题 -->
           <tr>
             <td class="email-pad" style="padding:20px 24px 0;">
-              <h1 class="email-h1" style="margin:0;color:#1f1e1a;font-family:'Noto Serif SC','Source Han Serif SC','Songti SC',STSong,SimSun,serif;font-size:24px;font-weight:600;line-height:1.4;letter-spacing:-0.01em;">${PARENT_NICK}，你的评论有了新回复</h1>
-              <div style="margin-top:6px;color:#6b675e;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;font-size:12px;line-height:1.6;">
-                ${NICK} · ${REPLY_TIME}
+              <h1 class="email-h1" style="margin:0;color:#1f1e1a;font-family:'Noto Serif SC','Source Han Serif SC','Songti SC',STSong,SimSun,serif;font-size:17px;font-weight:700;line-height:1.4;letter-spacing:0.04em;word-break:break-word;">《<span style="color:#344b57;">${POST_TITLE}</span>》中的评论有了新回复</h1>
+              <div style="margin-top:6px;color:#6b675e;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;font-size:12px;line-height:1.6;word-break:break-word;">
+                ${PARENT_NICK}，${NICK} 回复了你 · ${REPLY_TIME}
               </div>
-
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f7f4ed" style="width:100%;margin-top:12px;background-color:#f7f4ed;border:1px solid #e7e2d8;">
-                <tr>
-                  <td style="padding:10px 12px;color:#4d4a43;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;font-size:12px;line-height:1.6;word-break:break-word;">
-                    <span style="color:#6b675e;font-size:10px;font-weight:700;letter-spacing:0.08em;">文章</span>
-                    <strong style="margin-left:6px;color:#1f1e1a;font-family:'Noto Serif SC','Source Han Serif SC','Songti SC',STSong,SimSun,serif;font-size:13px;">${POST_TITLE}</strong>
-                    <a href="${POST_URL}" target="_blank" style="margin-left:8px;color:#344b57;text-decoration:none;white-space:nowrap;">查看&nbsp;&rarr;</a>
-                  </td>
-                </tr>
-              </table>
             </td>
           </tr>
 

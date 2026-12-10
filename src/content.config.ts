@@ -14,7 +14,7 @@ const blog = defineCollection({
 			updatedDate: z.coerce.date().optional(),
 			heroImage: image().optional(),
 			heroImageAlt: z.string().optional(),
-			// Tags are required, at least one tag must be provided
+			// 保留标签数组兼容旧文章；新建文章统一使用 ['']
 			tags: z.array(z.string()).min(1, "At least one tag is required"),
 			// AI创作标识等级 (0-5)，对应 HAND, FIX, POLISH, DUET, AUTO, AUTO+
 			ai_label: z.number().min(0).max(5).optional().default(0),

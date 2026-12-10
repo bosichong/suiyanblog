@@ -61,10 +61,12 @@ npm run preview
 title: '文章标题'
 description: '文章描述'
 time: '2026-12-08T10:00:00+08:00'
-tags: ['日常']
+tags: ['']
 draft: true
 ---
 ```
+
+新建文章时 `tags` 固定写为 `['']`，无需选择标签。
 
 ## 链接
 
