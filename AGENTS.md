@@ -14,10 +14,23 @@
 
 - Astro 6 + TypeScript（Node ≥ 22，见 `.nvmrc`）
 - MDX（`@astrojs/mdx`）— 文章支持 `.md` 与 `.mdx`
-- 集成：Sitemap、RSS、Iconify 图标、FlexSearch 站内搜索
+- 集成：Sitemap、RSS、Iconify 图标、FlexSearch 站内搜索、文章图片大图预览
 - 字体：本地 Atkinson Hyperlegible Next / Mono
-- 评论：Twikoo（Netlify Functions）
+- 评论：Twikoo（Netlify Functions），滚动到评论区附近后懒加载
+- 动效：Motion Mini + 自定义打字机 / 故障视觉脚本，兼容 `prefers-reduced-motion`
 - 部署：Vercel（`vercel.json`）
+
+## 功能维护入口
+
+| 功能 | 主要文件 | 维护约定 |
+| --- | --- | --- |
+| 草稿控制 | `src/utils/posts.ts`、`src/content.config.ts`、`scripts/build-search-index.mjs` | 所有文章列表、详情页、标签页和 RSS 使用 `getPublishedBlogPosts()`；搜索索引脚本单独跳过 `draft: true` 的文章 |
+| 单篇评论开关 | `src/content.config.ts`、`src/components/PostActions.astro` | frontmatter 中 `comments: false` 只关闭当前文章；全站开关位于 `src/consts.ts` 的 `COMMENTS_CONFIG.disabled` |
+| 文章图片预览 | `src/components/ImageLightbox.astro`、`src/layouts/BlogPost.astro` | `BlogPost.astro` 已全局挂载；正文 `.article-body img` 与封面 `.hero-image img` 自动启用，无需在文章中额外添加组件 |
+| 站点统计 | `src/utils/blogStats.ts` | 只统计非草稿且发布时间不晚于当前时间的文章；归档页和赞赏页共用该工具 |
+| 页面动效 / 故障视觉 | `src/scripts/page-motion.ts`、`src/scripts/glitch.ts` | 通过 `data-motion-*`、`data-typewriter`、`data-glitch-*` 属性接入；新增动效时保留减少动态效果的降级路径 |
+
+新增文章列表、标签聚合、订阅源或搜索入口时，优先复用现有发布过滤与统计工具，避免草稿重新出现在公开页面中。
 
 ## 图标使用约定
 
@@ -37,13 +50,20 @@
 │   ├── components/           # Astro 组件
 │   ├── layouts/              # 页面布局
 │   ├── pages/                # 路由页面
+│   ├── scripts/              # 页面动效、打字机与故障视觉效果
 │   ├── styles/               # 全局样式
-│   ├── utils/                # 工具函数（date / readingTime / slugify）
+│   ├── utils/                # 工具函数（日期、阅读时间、发布过滤、站点统计等）
 │   └── consts.ts             # 站点全局常量（菜单、链接、AI 标识、评论配置等）
 ├── scripts/                  # Node 脚本（搜索索引、新建文章等）
-├── public/                   # 静态资源
+├── public/                   # 静态资源（正文图片可按年份放在 assets/images/ 下）
 └── astro.config.mjs          # Astro 配置
 ```
+
+## 图片与资源约定
+
+- 封面图通过 frontmatter 的 `heroImage` 引用 `src/assets/images/年份/`，由 Astro 图片管线处理。
+- 正文图片通常放在 `public/assets/images/年份/`，文章中用 `/assets/images/年份/文件名` 引用；加载文章后会自动支持大图预览。
+- `npm run nb` 按时间戳创建 `.md` 文件，并默认写入 `draft: false`。正文图片仍需自行放入对应目录。
 
 ## 常用命令
 
@@ -58,7 +78,7 @@ npm run nb             # 新建博客文章（交互式脚手架）
 ## 构建流程
 
 `npm run build` 实际执行两步：
-1. `node scripts/build-search-index.mjs` — 扫描 `src/content/blog/` 生成客户端搜索索引
+1. `node scripts/build-search-index.mjs` — 扫描 `src/content/blog/` 生成客户端搜索索引，跳过 `draft: true`
 2. `npx astro build` — 输出到 `dist/`，由 Vercel 接管
 
 ## 文章 frontmatter
@@ -75,6 +95,8 @@ tags: ['technology', '其他标签']          # 至少 1 个
 heroImage: '../../assets/images/2026/xxx.jpg'   # 可选
 heroImageAlt: '图片描述'                  # 可选
 ai_label: 0                              # 0-5，见下表
+comments: true                           # 可选，默认 true；false 关闭本篇评论
+draft: false                             # 可选，默认 false；true 不公开
 ---
 ```
 
@@ -87,3 +109,5 @@ ai_label: 0                              # 0-5，见下表
 - 5 = AUTO+（自主）— 完全由 AI 独立创作，无人工参与
 
 > 用户在创作流程中明确告知 `ai_label` 取值时按用户填写，不要自己判断。
+
+`draft: true` 的文章不会生成详情页，也不会进入首页、文章列表、归档、标签、RSS、Sitemap 和站内搜索。省略 `draft` 视为正常发布。

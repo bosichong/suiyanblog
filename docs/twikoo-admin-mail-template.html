@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="supported-color-schemes" content="light">
+  <title>${SITE_NAME} 新评论通知</title>
+  <!--[if mso]>
+  <style>body, table, td, a { font-family: Arial, "Microsoft YaHei", sans-serif !important; }</style>
+  <![endif]-->
+  <style>
+    body { margin: 0 !important; padding: 0 !important; width: 100% !important; }
+    table { border-collapse: collapse; }
+    img { border: 0; outline: none; text-decoration: none; }
+    .comment-body a { color: #344b57 !important; text-decoration: underline; }
+    .comment-body img { max-width: 100% !important; height: auto !important; }
+    .comment-body p:first-child { margin-top: 0 !important; }
+    .comment-body p:last-child { margin-bottom: 0 !important; }
+    .comment-clamp-5 {
+      display: -webkit-box !important;
+      -webkit-box-orient: vertical !important;
+      -webkit-line-clamp: 5 !important;
+      max-height: 8.5em !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+    @media only screen and (max-width: 620px) {
+      .email-shell { padding: 12px 8px !important; }
+      .email-card { border-left: 0 !important; border-right: 0 !important; }
+      .email-pad { padding-left: 18px !important; padding-right: 18px !important; }
+      .email-h1 { font-size: 21px !important; line-height: 1.4 !important; }
+      .email-brand-copy { padding-left: 10px !important; }
+      .email-avatar { width: 34px !important; height: 34px !important; }
+      .meta-cell { display: block !important; width: 100% !important; padding: 4px 0 !important; }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background-color:#f3f1eb;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;">
+  <div style="display:none;max-height:0;max-width:0;overflow:hidden;opacity:0;color:transparent;font-size:1px;line-height:1px;">
+    ${NICK} 在《${POST_TITLE}》留下了一条新评论。
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f3f1eb" style="width:100%;background-color:#f3f1eb;">
+    <tr>
+      <td class="email-shell" align="center" style="padding:16px 12px;">
+        <table class="email-card" role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#fffdf8" style="width:100%;max-width:600px;background-color:#fffdf8;border:1px solid #d8d2c6;border-top:3px solid #4e6673;">
+          <!-- 品牌栏 -->
+          <tr>
+            <td class="email-pad" style="padding:12px 24px;border-bottom:1px solid #e7e2d8;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td width="40" valign="middle" style="width:40px;">
+                    <a href="${SITE_URL}" target="_blank" style="text-decoration:none;">
+                      <img src="${SITE_URL}/assets/images/avatar.jpg" width="36" height="36" alt="${SITE_NAME}" style="display:block;width:36px;height:36px;border-radius:50%;object-fit:cover;border:1px solid #d8d2c6;">
+                    </a>
+                  </td>
+                  <td class="email-brand-copy" valign="middle" style="padding-left:12px;">
+                    <a href="${SITE_URL}" target="_blank" style="display:block;color:#1f1e1a;text-decoration:none;font-family:'Noto Serif SC','Source Han Serif SC','Songti SC',STSong,SimSun,serif;font-size:17px;font-weight:600;line-height:1.35;letter-spacing:0.04em;">${SITE_NAME}</a>
+                    <div style="margin-top:1px;color:#6b675e;font-family:Arial,'Microsoft YaHei',sans-serif;font-size:9px;font-weight:600;line-height:1.35;letter-spacing:0.14em;">NEW COMMENT</div>
+                  </td>
+                  <td align="right" valign="middle">
+                    <span style="display:inline-block;padding:3px 8px;background-color:#e9eef0;color:#344b57;border:1px solid #c9d4d8;font-family:Arial,'Microsoft YaHei',sans-serif;font-size:10px;font-weight:600;line-height:1.35;white-space:nowrap;">待阅</span>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- 标题与评论人 -->
+          <tr>
+            <td class="email-pad" style="padding:20px 24px 0;">
+              <h1 class="email-h1" style="margin:0;color:#1f1e1a;font-family:'Noto Serif SC','Source Han Serif SC','Songti SC',STSong,SimSun,serif;font-size:24px;font-weight:600;line-height:1.4;letter-spacing:-0.01em;">${NICK} 留下了新评论</h1>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f7f4ed" style="width:100%;margin-top:12px;background-color:#f7f4ed;border:1px solid #e7e2d8;border-left:3px solid #4e6673;">
+                <tr>
+                  <td style="padding:12px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td width="44" valign="middle" style="width:44px;">
+                          <img class="email-avatar" src="${IMG}" width="34" height="34" alt="${NICK}" style="display:block;width:34px;height:34px;border-radius:50%;object-fit:cover;background-color:#e9eef0;border:1px solid #d8d2c6;">
+                        </td>
+                        <td valign="middle" style="padding-left:10px;">
+                          <div style="color:#1f1e1a;font-family:'Noto Serif SC','Source Han Serif SC','Songti SC',STSong,SimSun,serif;font-size:17px;font-weight:600;line-height:1.4;word-break:break-word;">${NICK}</div>
+                          <div style="margin-top:2px;color:#6b675e;font-family:Arial,'Microsoft YaHei',sans-serif;font-size:10px;line-height:1.5;">${COMMENT_TIME}</div>
+                        </td>
+                      </tr>
+                    </table>
+
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-top:10px;padding-top:8px;border-top:1px solid #d8d2c6;">
+                      <tr>
+                        <td class="meta-cell" valign="top" style="padding:3px 10px 3px 0;color:#4d4a43;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;font-size:11px;line-height:1.6;word-break:break-all;">
+                          <span style="color:#6b675e;font-weight:600;">邮箱</span>
+                          <a href="mailto:${MAIL}" style="margin-left:6px;color:#344b57;text-decoration:underline;">${MAIL}</a>
+                        </td>
+                        <td class="meta-cell" valign="top" align="right" style="padding:3px 0 3px 10px;color:#4d4a43;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;font-size:11px;line-height:1.6;word-break:break-all;">
+                          <span style="color:#6b675e;font-weight:600;">IP</span>
+                          <span style="margin-left:6px;font-family:Consolas,'SFMono-Regular','Liberation Mono',monospace;font-size:10px;">${IP}</span>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-top:8px;border:1px solid #e7e2d8;">
+                <tr>
+                  <td style="padding:10px 12px;color:#4d4a43;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;font-size:12px;line-height:1.6;word-break:break-word;">
+                    <span style="color:#6b675e;font-size:10px;font-weight:700;letter-spacing:0.08em;">文章</span>
+                    <strong style="margin-left:6px;color:#1f1e1a;font-family:'Noto Serif SC','Source Han Serif SC','Songti SC',STSong,SimSun,serif;font-size:13px;">${POST_TITLE}</strong>
+                    <a href="${POST_URL}" target="_blank" style="margin-left:8px;color:#344b57;text-decoration:none;white-space:nowrap;">查看&nbsp;&rarr;</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- 评论正文 -->
+          <tr>
+            <td class="email-pad" style="padding:12px 24px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:100%;background-color:#ffffff;border:1px solid #d8d2c6;border-top:2px solid #4e6673;">
+                <tr>
+                  <td style="padding:12px;">
+                    <div style="margin-bottom:8px;color:#6b675e;font-family:Arial,'Microsoft YaHei',sans-serif;font-size:10px;font-weight:700;line-height:1.4;letter-spacing:0.08em;">评论内容</div>
+                    <div class="comment-body comment-clamp-5" style="display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;max-height:8.5em;overflow:hidden;text-overflow:ellipsis;color:#1f1e1a;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;font-size:14px;line-height:1.7;word-break:break-word;overflow-wrap:anywhere;">${COMMENT}</div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- 操作栏 -->
+          <tr>
+            <td class="email-pad" style="padding:14px 24px 16px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td valign="middle" style="color:#6b675e;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;font-size:11px;line-height:1.6;">
+                    <a href="mailto:${MAIL}" style="color:#4e6673;text-decoration:underline;">直接写邮件</a>
+                    <span style="margin:0 5px;color:#b1aaa0;">·</span>
+                    注意隐私
+                  </td>
+                  <td align="right" valign="middle">
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="right">
+                      <tr>
+                        <td align="center" bgcolor="#4e6673" style="background-color:#4e6673;">
+                          <a href="${POST_URL}" target="_blank" style="display:inline-block;padding:8px 14px;color:#fffdf8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;font-size:12px;font-weight:700;line-height:1.4;text-decoration:none;">打开评论位置&nbsp;&rarr;</a>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
