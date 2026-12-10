@@ -96,6 +96,7 @@ export const LINKS = [
   { site_name: 'François Baldassari', site_url: 'https://blog.baldassari.me/' },
   { site_name: '旅行漫记', site_url: 'https://synyan.cn/' },
   { site_name: '智言自语', site_url: 'https://zyzu.top/' },
+  { site_name: '倦意博客', site_url: 'https://jyblog.com' },
 ];
 
 // 博客聚合平台
