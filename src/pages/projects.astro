@@ -32,28 +32,6 @@ const pageDescription = PROJECTS_PAGE_DESCRIPTION;
 				margin-bottom: var(--space-12);
 			}
 
-			hgroup {
-				margin-bottom: var(--space-8);
-				padding: var(--space-8);
-				background: var(--color-paper-muted);
-				border: 1px solid var(--border);
-				border-radius: var(--radius-square);
-			}
-
-			hgroup h2 {
-				font-size: var(--text-h2);
-				margin-bottom: var(--space-3);
-				color: var(--heading-color);
-			}
-
-			hgroup p {
-				color: var(--footer-text);
-				font-size: var(--text-base);
-				line-height: var(--leading-ui);
-				text-align: left;
-				text-indent: 0;
-			}
-
 			.project-list {
 				list-style: none;
 				padding: 0;
@@ -165,14 +143,6 @@ const pageDescription = PROJECTS_PAGE_DESCRIPTION;
 			}
 
 			@media (max-width: 720px) {
-				hgroup {
-					padding: var(--space-6);
-				}
-
-				hgroup h2 {
-					font-size: var(--text-h3);
-				}
-
 				.project-card {
 					padding: var(--space-5);
 				}
@@ -191,16 +161,17 @@ const pageDescription = PROJECTS_PAGE_DESCRIPTION;
 		<SiteShell>
 			<section>
 				<article>
-					<hgroup data-motion-frame data-motion-project-header>
+					<header class="page-heading" data-motion-frame data-motion-project-header>
+						<p class="page-heading__eyebrow">PROJECTS / {pageTitle}</p>
 						<h2>
 							<span class="sr-only">{pageTitle}</span>
 							<span aria-hidden="true" data-typewriter>{pageTitle}</span>
 						</h2>
-						<p>
+						<p class="page-heading__description">
 							<span class="sr-only">{pageDescription}</span>
 							<span aria-hidden="true" data-typewriter>{pageDescription}</span>
 						</p>
-					</hgroup>
+					</header>
 					<ul class="project-list">
 						{PROJECTS.map(project => (
 							<li class="project-card" data-motion-item data-motion-project-card>

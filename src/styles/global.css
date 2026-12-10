@@ -455,6 +455,42 @@ p {
 	text-indent: 2em;
 	text-wrap: pretty;
 }
+
+/* === 页面标题：统一的编辑式分块标题 === */
+.page-heading {
+	margin-bottom: var(--space-6);
+	text-align: left;
+}
+
+.page-heading__eyebrow {
+	margin: 0 0 var(--space-2);
+	color: var(--accent);
+	font-family: var(--font-mono);
+	font-size: var(--text-caption);
+	letter-spacing: var(--tracking-label);
+	line-height: var(--leading-ui);
+	text-align: left;
+	text-indent: 0;
+	text-transform: uppercase;
+}
+
+.page-heading h1,
+.page-heading h2 {
+	margin: 0 0 var(--space-3);
+	color: var(--heading-color);
+	font-size: var(--text-h2);
+	line-height: var(--leading-heading);
+}
+
+.page-heading__description {
+	margin: 0;
+	color: var(--footer-text);
+	font-size: var(--text-small);
+	line-height: var(--leading-body);
+	text-align: left;
+	text-indent: 0;
+}
+
 .prose p {
 	margin-bottom: 1.8em;
 }

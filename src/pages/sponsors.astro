@@ -245,7 +245,10 @@ const { runningDays, postCount, totalCharacters } = calculateBlogStats(
 	<body data-motion-page="static">
 		<SiteShell>
 			
-			<h1 data-motion-scene>{SPONSOR_CONFIG.title}</h1>
+			<header class="page-heading" data-motion-scene>
+				<p class="page-heading__eyebrow">SUPPORT / {SPONSOR_CONFIG.title}</p>
+				<h1>{SPONSOR_CONFIG.title}</h1>
+			</header>
 			<p class="sponsor-summary" data-motion-scene>
 				<span class="sponsor-summary-name">{SITE_TITLE}</span>
 				<span>

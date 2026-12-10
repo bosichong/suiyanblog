@@ -24,23 +24,12 @@ import { SITE_DESCRIPTION, SITE_TITLE, SITE_AUTHOR, SPONSOR_CONFIG } from '../co
 				gap: 0;
 			}
 
-			h1 {
-				font-size: var(--text-h1);
-				margin-bottom: var(--space-8);
-			}
-
 			section {
 				padding: var(--space-8) 0;
 				background: transparent;
 				border: 0;
 				border-top: 1px solid var(--border);
 				border-radius: var(--radius-square);
-			}
-
-			h2 {
-				font-size: var(--text-h2);
-				margin-bottom: var(--space-5);
-				color: var(--heading-color);
 			}
 
 			p {
@@ -220,18 +209,25 @@ import { SITE_DESCRIPTION, SITE_TITLE, SITE_AUTHOR, SPONSOR_CONFIG } from '../co
 	</head>
 	<body data-motion-page="about">
 		<SiteShell>
-			<h1>
-				<span class="sr-only">About</span>
-				<span aria-hidden="true" data-motion-page-title data-typewriter>About</span>
-			</h1>
+			<header class="page-heading">
+				<p class="page-heading__eyebrow">ABOUT / 关于</p>
+				<h1>
+					<span class="sr-only">About</span>
+					<span aria-hidden="true" data-motion-page-title data-typewriter>About</span>
+				</h1>
+				<p class="page-heading__description">关于碎言、博主，以及这个博客正在发生的事。</p>
+			</header>
 			
 			<article>
 
 				<section data-motion-frame data-motion-section>
-					<h2>
-						<span class="sr-only">关于我</span>
-						<span aria-hidden="true" data-typewriter>关于我</span>
-					</h2>
+					<header class="page-heading">
+						<p class="page-heading__eyebrow">ABOUT / 关于我</p>
+						<h2>
+							<span class="sr-only">关于我</span>
+							<span aria-hidden="true" data-typewriter>关于我</span>
+						</h2>
+					</header>
 					<p>
 						<span class="sr-only">我写下一些碎言片语，记录一些奇怪的想法和生活点滴。</span>
 						<span aria-hidden="true" data-motion-intro data-typewriter>我写下一些碎言片语，记录一些奇怪的想法和生活点滴。</span>
@@ -243,10 +239,13 @@ import { SITE_DESCRIPTION, SITE_TITLE, SITE_AUTHOR, SPONSOR_CONFIG } from '../co
 				</section>
 
 				<section data-motion-frame data-motion-section>
-					<h2>
-						<span class="sr-only">近况</span>
-						<span aria-hidden="true" data-typewriter>近况</span>
-					</h2>
+					<header class="page-heading">
+						<p class="page-heading__eyebrow">NOW / 近况</p>
+						<h2>
+							<span class="sr-only">近况</span>
+							<span aria-hidden="true" data-typewriter>近况</span>
+						</h2>
+					</header>
 					<ul>
 						<li>刚刚读完《白帽子讲Web安全》</li>
 						<li>正在读《白夜行》</li>
@@ -259,10 +258,13 @@ import { SITE_DESCRIPTION, SITE_TITLE, SITE_AUTHOR, SPONSOR_CONFIG } from '../co
 				</section>
 
 				<section data-motion-frame data-motion-section>
-					<h2>
-						<span class="sr-only">关于博客</span>
-						<span aria-hidden="true" data-typewriter>关于博客</span>
-					</h2>
+					<header class="page-heading">
+						<p class="page-heading__eyebrow">BLOG / 关于博客</p>
+						<h2>
+							<span class="sr-only">关于博客</span>
+							<span aria-hidden="true" data-typewriter>关于博客</span>
+						</h2>
+					</header>
 					<p>
 						碎言博客的名字，取自于碎言片语。很早就建立过很多杂七杂八的网站，具体页面底下有详细的博客更新日志。
 					</p>
@@ -276,10 +278,13 @@ import { SITE_DESCRIPTION, SITE_TITLE, SITE_AUTHOR, SPONSOR_CONFIG } from '../co
 				</section>
 
 				<section data-motion-frame data-motion-section>
-					<h2>
-						<span class="sr-only">AI 创作等级标识</span>
-						<span aria-hidden="true" data-typewriter>AI 创作等级标识</span>
-					</h2>
+					<header class="page-heading">
+						<p class="page-heading__eyebrow">AI LABEL / 创作等级标识</p>
+						<h2>
+							<span class="sr-only">AI 创作等级标识</span>
+							<span aria-hidden="true" data-typewriter>AI 创作等级标识</span>
+						</h2>
+					</header>
 					<p>
 						本站所有文章均标注 AI 创作等级，让读者清楚了解每篇文章的创作方式。
 					</p>
@@ -294,10 +299,13 @@ import { SITE_DESCRIPTION, SITE_TITLE, SITE_AUTHOR, SPONSOR_CONFIG } from '../co
 				</section>
 
 				<section data-motion-frame data-motion-section>
-					<h2>
-						<span class="sr-only">常见问题</span>
-						<span aria-hidden="true" data-typewriter>FAQ</span>
-					</h2>
+					<header class="page-heading">
+						<p class="page-heading__eyebrow">FAQ / 常见问题</p>
+						<h2>
+							<span class="sr-only">常见问题</span>
+							<span aria-hidden="true" data-typewriter>FAQ</span>
+						</h2>
+					</header>
 					<div class="faq-list">
 						<details open>
 							<summary>博客和评论为什么有时候打不开，或者打开很慢？</summary>
@@ -351,15 +359,18 @@ import { SITE_DESCRIPTION, SITE_TITLE, SITE_AUTHOR, SPONSOR_CONFIG } from '../co
 				</section>
 
 				<section data-motion-frame data-motion-section>
-					<h2>
-						<span class="sr-only">博客优化日志</span>
-						<span aria-hidden="true" data-typewriter>博客优化日志</span>
-					</h2>
+					<header class="page-heading">
+						<p class="page-heading__eyebrow">CHANGELOG / 优化日志</p>
+						<h2>
+							<span class="sr-only">博客优化日志</span>
+							<span aria-hidden="true" data-typewriter>博客优化日志</span>
+						</h2>
+					</header>
 					<details>
 						<summary>博客优化日志</summary>
 						<ul>
 							<li>
-								<strong>2026-12-10</strong> 重做 404 页面，用 AI 恢复失败终端动画替代旧图片；全站标签改为透明虚线样式；精简 Twikoo 访客与博主通知邮件；新建文章固定使用空标签，并同步命令行与 AI 创建规则。
+								<strong>2026-12-10</strong> 重做 404 页面，用 AI 恢复失败终端动画替代旧图片；全站标签改为透明虚线样式；精简 Twikoo 访客与博主通知邮件；新建文章固定使用空标签，并同步命令行与 AI 创建规则；统一全站页面标题及 About 二级标题为「英文分类 / 中文名称」模式，移除标题大框背景；优化移动端友链信息复制交互，仅保留复制全部。
 							</li>
 							<li>
 								<strong>2026-12-05</strong> 统一了文章页反馈图标并增加赞赏入口；完善关于页 FAQ 和 AI 创作等级；赞赏页与归档页增加文章统计，同时修复了关于页文字动画。

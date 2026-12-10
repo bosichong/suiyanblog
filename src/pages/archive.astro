@@ -50,32 +50,23 @@ const lastUpdated = stats.latestPostDate ?? new Date();
 			}
 			
 			.archive-header {
-				text-align: center;
-				margin-bottom: var(--space-12);
-				padding: var(--space-8);
-				background: var(--color-paper-muted);
-				border: 1px solid var(--border);
-				border-radius: var(--radius-square);
-			}
-			
-			.archive-header h1 {
-				margin-bottom: var(--space-3);
-				font-size: var(--text-h1);
+				margin-bottom: var(--space-8);
 			}
 			
 			.archive-header .stats {
 				color: var(--footer-text);
 				font-size: var(--text-small);
 				line-height: var(--leading-ui);
-				text-align: center;
+				text-align: left;
 				text-indent: 0;
 			}
 
 			.archive-summary {
-				margin-bottom: var(--space-3);
+				margin: 0;
 			}
 
 			.archive-dates {
+				margin-top: var(--space-4);
 				margin-bottom: var(--space-6);
 			}
 
@@ -263,10 +254,6 @@ const lastUpdated = stats.latestPostDate ?? new Date();
 			}
 			
 			@media (max-width: 720px) {
-				.archive-header .stats {
-					font-size: 1rem;
-				}
-
 				.archive-metrics {
 					grid-template-columns: repeat(2, minmax(0, 1fr));
 				}
@@ -303,10 +290,13 @@ const lastUpdated = stats.latestPostDate ?? new Date();
 		<SiteShell>
 			<section>
 				<div class="archive-header" data-motion-archive-header data-motion-frame>
-					<h1>文章归档</h1>
-					<p class="stats archive-summary">
-						<strong>{SITE_TITLE}</strong> 已经运行了 {stats.runningDays} 天，发布了 {stats.postCount} 篇文章，共 {stats.totalCharacters} 字。
-					</p>
+					<header class="page-heading">
+						<p class="page-heading__eyebrow">ARCHIVE / 文章归档</p>
+						<h1>文章归档</h1>
+						<p class="stats archive-summary page-heading__description">
+							<strong>{SITE_TITLE}</strong> 已经运行了 {stats.runningDays} 天，发布了 {stats.postCount} 篇文章，共 {stats.totalCharacters} 字。
+						</p>
+					</header>
 					<p class="stats archive-dates">
 						{stats.firstPostDate && (
 							<span>

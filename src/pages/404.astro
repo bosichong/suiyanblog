@@ -29,49 +29,11 @@ import { SITE_TITLE } from '../consts';
 
 			.error-copy {
 				display: grid;
-				gap: var(--space-3);
-			}
-
-			.error-kicker {
-				display: flex;
-				align-items: center;
-				gap: var(--space-3);
-				margin: 0;
-				color: var(--accent-dark);
-				font-family: var(--font-mono);
-				font-size: var(--text-caption);
-				font-weight: 600;
-				letter-spacing: 0.08em;
-				line-height: var(--leading-ui);
-				text-transform: uppercase;
-			}
-
-			.error-kicker::before {
-				content: "";
-				width: 28px;
-				height: 1px;
-				background: currentColor;
-			}
-
-			.error-copy h1 {
-				max-width: 14ch;
-				margin: 0;
-				color: var(--heading-color);
-				font-family: var(--font-display);
-				font-size: clamp(2.25rem, 7vw, 3.8rem);
-				font-weight: 600;
-				letter-spacing: -0.035em;
-				line-height: 1.08;
-				text-indent: 0;
+				gap: 0;
 			}
 
 			.error-description {
 				max-width: 52ch;
-				margin: 0;
-				color: var(--text-soft);
-				font-size: var(--text-base);
-				line-height: var(--leading-body);
-				text-indent: 0;
 			}
 
 			.recovery-terminal {
@@ -218,10 +180,6 @@ import { SITE_TITLE } from '../consts';
 					gap: var(--space-5);
 				}
 
-				.error-copy h1 {
-					font-size: clamp(2rem, 13vw, 2.8rem);
-				}
-
 				.page-terminal__body {
 					min-height: 218px;
 					padding: 16px 14px 14px;
@@ -255,10 +213,10 @@ import { SITE_TITLE } from '../consts';
 	<body data-motion-page="static">
 		<SiteShell>
 			<div class="error-container">
-				<header class="error-copy" data-motion-scene>
-					<p class="error-kicker">Error 404 · Recovery failed</p>
+				<header class="error-copy page-heading" data-motion-scene>
+					<p class="page-heading__eyebrow">ERROR 404 / 页面恢复失败</p>
 					<h1>这篇文章没有找回来</h1>
-					<p class="error-description">
+					<p class="error-description page-heading__description">
 						AI 尝试从缓存、历史快照和内容片段中恢复这篇文章，但内容已经损坏。回首页看看其他页面吧。
 					</p>
 				</header>

@@ -25,22 +25,6 @@ const posts = (await getPublishedBlogPosts()).sort(
 			main {
 				width: var(--content-width);
 			}
-			.blog-header {
-				text-align: center;
-				margin-bottom: var(--space-12);
-			}
-			.blog-header h1 {
-				margin-bottom: var(--space-2);
-				font-size: var(--text-h1);
-			}
-			.blog-header .subtitle {
-				color: var(--footer-text);
-				font-size: var(--text-base);
-				line-height: var(--leading-ui);
-				margin: 0;
-				text-align: center;
-				text-indent: 0;
-			}
 			.tags-link {
 				display: inline-block;
 				margin-top: var(--space-4);
@@ -170,9 +154,6 @@ const posts = (await getPublishedBlogPosts()).sort(
 			}
 			
 			@media (max-width: 720px) {
-				.blog-header .subtitle {
-					font-size: 1rem;
-				}
 				ul {
 					gap: var(--space-6);
 				}
@@ -247,11 +228,12 @@ const posts = (await getPublishedBlogPosts()).sort(
 	<body data-motion-page="static">
 		<SiteShell>
 			<section>
-				<div class="blog-header" data-motion-scene>
+				<header class="blog-header page-heading" data-motion-scene>
+					<p class="page-heading__eyebrow">BLOG / 全部文章</p>
 					<h1>Blog</h1>
-					<p class="subtitle">Learnings, thoughts, and more.</p>
+					<p class="subtitle page-heading__description">Learnings, thoughts, and more.</p>
 					<a href="/tags" class="tags-link">Browse all tags →</a>
-				</div>
+				</header>
 				<ul data-motion-scene>
 					{
 						   posts.map((post, idx) => (

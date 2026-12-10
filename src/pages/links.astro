@@ -53,28 +53,6 @@ const friendLinkSiteText = [
 				margin-bottom: 0;
 			}
 
-			hgroup {
-				margin-bottom: var(--space-8);
-				padding: var(--space-8);
-				background: var(--color-paper-muted);
-				border: 1px solid var(--border);
-				border-radius: var(--radius-square);
-			}
-
-			hgroup h2 {
-				font-size: var(--text-h2);
-				margin-bottom: var(--space-3);
-				color: var(--heading-color);
-			}
-
-			hgroup p {
-				color: var(--footer-text);
-				font-size: var(--text-base);
-				line-height: var(--leading-ui);
-				text-align: left;
-				text-indent: 0;
-			}
-
 			/* 宽屏：三列卡片式网格 */
 			.link-list {
 				list-style: none;
@@ -154,34 +132,6 @@ const friendLinkSiteText = [
 
 			.site-info-section {
 				margin-bottom: var(--space-12);
-			}
-
-			.site-info-heading {
-				margin-bottom: var(--space-6);
-			}
-
-			.site-info-eyebrow {
-				margin: 0 0 var(--space-2);
-				color: var(--accent);
-				font-family: var(--font-mono);
-				font-size: var(--text-caption);
-				letter-spacing: var(--tracking-label);
-				line-height: var(--leading-ui);
-				text-transform: uppercase;
-			}
-
-			.site-info-heading h2 {
-				margin: 0 0 var(--space-3);
-				color: var(--heading-color);
-				font-size: var(--text-h2);
-				line-height: var(--leading-heading);
-			}
-
-			.site-info-heading > p:last-child {
-				margin: 0;
-				color: var(--footer-text);
-				font-size: var(--text-small);
-				line-height: var(--leading-body);
 			}
 
 			.site-info-card {
@@ -308,14 +258,6 @@ const friendLinkSiteText = [
 
 			/* 移动端 / 窄屏：恢复一行一个 */
 			@media (max-width: 720px) {
-				hgroup {
-					padding: var(--space-6);
-				}
-
-				hgroup h2 {
-					font-size: var(--text-h3);
-				}
-
 				.link-list {
 					grid-template-columns: 1fr;
 					gap: 0;
@@ -342,6 +284,14 @@ const friendLinkSiteText = [
 				.link-list a:hover {
 					color: var(--accent);
 				}
+
+				.site-info-copy:not(.site-info-copy--all) {
+					display: none;
+				}
+
+				.site-info-field dd {
+					grid-template-columns: minmax(0, 1fr);
+				}
 			}
 
 			@media (max-width: 480px) {
@@ -351,10 +301,6 @@ const friendLinkSiteText = [
 
 				.site-info-field {
 					padding: var(--space-2) 0;
-				}
-
-				.site-info-field dd {
-					grid-template-columns: minmax(0, 1fr);
 				}
 
 				.site-info-copy {
@@ -373,16 +319,17 @@ const friendLinkSiteText = [
 		<SiteShell>
 			<section class="link-section" data-motion-frame>
 				<article>
-					<hgroup class="link-section-heading">
+					<header class="page-heading">
+						<p class="page-heading__eyebrow">FRIEND LINK / {LINKS_PAGE_TITLE}</p>
 						<h2>
 							<span class="sr-only">{LINKS_PAGE_TITLE}</span>
 							<span aria-hidden="true" data-typewriter>{LINKS_PAGE_TITLE}</span>
 						</h2>
-						<p>
+						<p class="page-heading__description">
 							<span class="sr-only">{LINKS_PAGE_DESCRIPTION}</span>
 							<span aria-hidden="true" data-typewriter>{LINKS_PAGE_DESCRIPTION}</span>
 						</p>
-					</hgroup>
+					</header>
 					<ul class="link-list" data-shuffle-list>
 						{LINKS.map(link => (
 							<li data-motion-item>
@@ -428,16 +375,17 @@ const friendLinkSiteText = [
 
 			<section class="link-section" data-motion-frame>
 				<article>
-					<hgroup class="link-section-heading">
+					<header class="page-heading">
+						<p class="page-heading__eyebrow">BLOG AGGREGATION / {BLOG_AGGREGATION_TITLE}</p>
 						<h2>
 							<span class="sr-only">{BLOG_AGGREGATION_TITLE}</span>
 							<span aria-hidden="true" data-typewriter>{BLOG_AGGREGATION_TITLE}</span>
 						</h2>
-						<p>
+						<p class="page-heading__description">
 							<span class="sr-only">{BLOG_AGGREGATION_DESCRIPTION}</span>
 							<span aria-hidden="true" data-typewriter>{BLOG_AGGREGATION_DESCRIPTION}</span>
 						</p>
-					</hgroup>
+					</header>
 					<ul class="link-list" data-shuffle-list>
 						{BLOG_AGGREGATIONS.map(link => (
 							<li data-motion-item>
@@ -468,14 +416,14 @@ const friendLinkSiteText = [
 			<hr class="divider" data-motion-divider aria-hidden="true" />
 
 			<section class="site-info-section" id="site-info" data-motion-frame>
-				<div class="site-info-heading">
-					<p class="site-info-eyebrow">FRIEND LINK / 本站信息</p>
+				<header class="page-heading">
+					<p class="page-heading__eyebrow">FRIEND LINK / 本站信息</p>
 					<h2>
 						<span class="sr-only">本站友链信息</span>
 						<span aria-hidden="true" data-typewriter>本站友链信息</span>
 					</h2>
-					<p>申请交换友链时，可以将以下信息添加到你的友链页面，在评论留下你的站点名称和链接即可。</p>
-				</div>
+					<p class="page-heading__description">申请交换友链时，可以将以下信息添加到你的友链页面，在评论留下你的站点名称和链接即可。</p>
+				</header>
 
 				<div class="site-info-card">
 					<div class="site-info-identity">

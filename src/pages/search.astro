@@ -35,6 +35,10 @@ import { Icon } from 'astro-icon/components';
 			.search-container {
 				margin-bottom: var(--space-12);
 			}
+
+			.search-heading {
+				margin-bottom: var(--space-6);
+			}
 			
 			.search-input-wrapper {
 				position: relative;
@@ -244,7 +248,11 @@ import { Icon } from 'astro-icon/components';
 		<SiteShell>
 			<section>
 				<div class="search-container" data-motion-scene>
-					<h1>搜索文章</h1>
+					<header class="page-heading search-heading">
+						<p class="page-heading__eyebrow">SEARCH / 搜索文章</p>
+						<h1>搜索文章</h1>
+						<p class="page-heading__description">搜索文章标题、描述或标签，快速找到你想读的内容。</p>
+					</header>
 					<div class="search-input-wrapper">
 						<Icon name="mdi:magnify" class="search-icon" />
 						<input 

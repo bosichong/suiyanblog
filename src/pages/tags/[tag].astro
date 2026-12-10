@@ -61,22 +61,6 @@ const { posts, tagName } = Astro.props;
 			main {
 				width: var(--content-width);
 			}
-			.tag-header {
-				text-align: center;
-				margin-bottom: var(--space-12);
-			}
-			.tag-header h1 {
-				margin-bottom: var(--space-2);
-				font-size: var(--text-h1);
-			}
-			.tag-header .subtitle {
-				color: var(--footer-text);
-				font-size: var(--text-base);
-				line-height: var(--leading-ui);
-				margin: 0;
-				text-align: center;
-				text-indent: 0;
-			}
 			.tag-badge {
 				display: inline-flex;
 				align-items: center;
@@ -176,9 +160,6 @@ const { posts, tagName } = Astro.props;
 			}
 
 			@media (max-width: 720px) {
-				.tag-header .subtitle {
-					font-size: 1rem;
-				}
 				.tag-badge {
 					min-height: 2rem;
 					padding: 0 0.65rem 0 0.45rem;
@@ -200,11 +181,12 @@ const { posts, tagName } = Astro.props;
 	<body data-motion-page="static">
 		<SiteShell>
 			<section>
-				<div class="tag-header" data-motion-scene>
+				<header class="tag-header page-heading" data-motion-scene>
+					<p class="page-heading__eyebrow">TAG / 标签</p>
 					<h1>标签</h1>
 					<div class="tag-badge">{tagName}</div>
-					<p class="subtitle">找到 {posts.length} 篇文章</p>
-				</div>
+					<p class="subtitle page-heading__description">找到 {posts.length} 篇文章</p>
+				</header>
 				<div class="post-list" data-motion-scene>
 					{
 					   posts.map((post) => (

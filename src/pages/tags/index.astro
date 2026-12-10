@@ -55,27 +55,10 @@ const sortedTags = Array.from(tagsBySlug.entries())
 			main {
 				width: var(--content-width);
 			}
-			.tags-header {
-				text-align: center;
-				margin-bottom: var(--space-12);
-			}
-			.tags-header h1 {
-				margin-bottom: var(--space-2);
-				font-size: var(--text-h1);
-			}
-			.tags-header .subtitle {
-				color: var(--footer-text);
-				font-size: var(--text-base);
-				line-height: var(--leading-ui);
-				margin: 0;
-				text-align: center;
-				text-indent: 0;
-			}
 			.tags-flow {
 				display: flex;
 				flex-wrap: wrap;
 				gap: var(--space-2);
-				margin-top: var(--space-8);
 			}
 			.tag-item {
 				display: inline-flex;
@@ -137,9 +120,6 @@ const sortedTags = Array.from(tagsBySlug.entries())
 			}
 
 			@media (max-width: 720px) {
-				.tags-header .subtitle {
-					font-size: 1rem;
-				}
 				.tags-flow {
 					gap: var(--space-1);
 				}
@@ -163,10 +143,11 @@ const sortedTags = Array.from(tagsBySlug.entries())
 	<body data-motion-page="tags">
 		<SiteShell>
 			<section>
-				<div class="tags-header" data-motion-scene>
+				<header class="tags-header page-heading" data-motion-scene>
+					<p class="page-heading__eyebrow">TAGS / 所有标签</p>
 					<h1>所有标签</h1>
-					<p class="subtitle">共有 {sortedTags.length} 个标签</p>
-				</div>
+					<p class="subtitle page-heading__description">共有 {sortedTags.length} 个标签</p>
+				</header>
 				<div class="tags-flow">
 					{
 						sortedTags.map(({ tag, tagSlug, count }) => (
