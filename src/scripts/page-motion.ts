@@ -26,7 +26,7 @@ type SparkParticle = {
 
 type PointerScene = {
 	element: Element;
-	reveal: () => void;
+	reveal: () => void | Promise<void>;
 };
 
 type CoreResourcesState = {
@@ -531,7 +531,7 @@ async function initialiseMotion(currentPage: MotionPage) {
 		timers.add(timer);
 	};
 
-	const revealScene = (scene: PointerScene, pointer?: Element) => {
+	const revealScene = async (scene: PointerScene, pointer?: Element) => {
 		if (pointer) {
 			pulsePointer(pointer);
 			const color =
@@ -539,9 +539,10 @@ async function initialiseMotion(currentPage: MotionPage) {
 				POINTER_COLORS[0];
 			emitClickSparks(scenePoint(scene.element), color);
 		}
-		scene.reveal();
+		const revealCompletion = scene.reveal();
 		triggerPageShake();
 		drawGuideFrame(scene.element);
+		await revealCompletion;
 	};
 
 	const runPointerJourney = async (scenes: PointerScene[]) => {
@@ -912,7 +913,7 @@ async function initialiseMotion(currentPage: MotionPage) {
 							Math.random() < 0.5 ? 1 : -1,
 						);
 						if (stopped) return;
-						revealScene(scene, pointer);
+						await revealScene(scene, pointer);
 						currentPositions[index] = target;
 					}
 
@@ -1126,34 +1127,66 @@ async function initialiseMotion(currentPage: MotionPage) {
 					element: pageHeader,
 					reveal: () => {
 						reveal(pageHeader, 0, { duration: 0.32, distance: 6 });
+						if (title) reveal(title, 0.04, { duration: 0.3, distance: 4 });
 						animatePageHeading(pageHeader, 0.04);
 					},
 				});
 			}
 
 			sections.forEach((section) => {
+				const heading = section.querySelector<HTMLElement>(':scope > .page-heading');
+				if (!heading) return;
+
+				const contentChildren = Array.from(section.children)
+					.filter(
+						(child): child is HTMLElement =>
+							child instanceof HTMLElement &&
+							child !== heading &&
+							child.tagName !== 'STYLE',
+					);
+
+				contentChildren.forEach((content) => {
+					const isItemList =
+						content.tagName === 'UL' ||
+						content.classList.contains('faq-list');
+					if (!isItemList) return;
+					Array.from(content.children).forEach((item) => {
+						if (item instanceof HTMLElement) {
+							item.setAttribute('data-motion-item', '');
+						}
+					});
+				});
+
 				scenes.push({
-					element: section,
+					element: heading,
 					reveal: () => {
 						revealFrame(section);
-						const children = Array.from(section.children).filter(
-							(child): child is HTMLElement =>
-								child instanceof HTMLElement && child.tagName !== 'STYLE',
-						);
-						children.forEach((child, childIndex) => {
-							const delay = 0.1 + childIndex * 0.03;
-							reveal(child, delay, { duration: 0.3, distance: 5 });
-							if (child.classList.contains('page-heading')) {
-								animatePageHeading(child, delay + 0.02);
-							}
-						});
-						section
-							.querySelectorAll<HTMLElement>('[data-typewriter]')
-							.forEach((text, index) => {
-								if (text.closest('.page-heading')) return;
-								scheduleTypewriter(text, 0.14 + index * 0.08, index === 0 ? 30 : 26);
-							});
+						reveal(heading, 0.02, { duration: 0.3, distance: 5 });
+						animatePageHeading(heading, 0.02, true);
 					},
+				});
+
+				contentChildren.forEach((content) => {
+					scenes.push({
+						element: content,
+						reveal: () => {
+							revealFrame(section);
+							reveal(content, 0, { duration: 0.3, distance: 5 });
+
+							const isItemList =
+								content.tagName === 'UL' ||
+								content.classList.contains('faq-list');
+							if (!isItemList) return;
+
+							Array.from(content.children).forEach((item, index) => {
+								if (!(item instanceof HTMLElement)) return;
+								reveal(item, 0.08 + index * 0.03, {
+									duration: 0.26,
+									distance: 4,
+								});
+							});
+						},
+					});
 				});
 			});
 		} else if (currentPage === 'article') {

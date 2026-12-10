@@ -196,9 +196,6 @@ const { title, description, time, updatedDate, heroImage, heroImageAlt, tags, ai
 				font-weight: inherit;
 				color: inherit;
 			}
-			.title :global([data-glitch-text="rgb"]) {
-				--glitch-duration-rgb: 300ms;
-			}
 			.meta :global([data-glitch-text="micro"]) {
 				--glitch-duration-micro: 230ms;
 			}
@@ -428,13 +425,6 @@ const { title, description, time, updatedDate, heroImage, heroImageAlt, tags, ai
 							<span
 								aria-hidden="true"
 								data-typewriter
-								data-glitch-text="rgb"
-								data-glitch-on="mount rapid"
-								data-glitch-showcase="article-title"
-								data-glitch-chance="0.35"
-								data-glitch-rapid-chance="1"
-								data-glitch-group="article-title"
-								data-glitch-cooldown="400"
 							>{title}</span>
 						</h1>
 						<div class="meta">
