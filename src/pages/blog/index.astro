@@ -229,9 +229,18 @@ const posts = (await getPublishedBlogPosts()).sort(
 		<SiteShell>
 			<section>
 				<header class="blog-header page-heading" data-motion-scene>
-					<p class="page-heading__eyebrow">BLOG / 全部文章</p>
-					<h1>Blog</h1>
-					<p class="subtitle page-heading__description">Learnings, thoughts, and more.</p>
+					<p class="page-heading__eyebrow">
+						<span class="sr-only">BLOG / 全部文章</span>
+						<span aria-hidden="true" data-typewriter>BLOG / 全部文章</span>
+					</p>
+					<h1>
+						<span class="sr-only">Blog</span>
+						<span aria-hidden="true" data-typewriter>Blog</span>
+					</h1>
+					<p class="subtitle page-heading__description">
+						<span class="sr-only">Learnings, thoughts, and more.</span>
+						<span aria-hidden="true" data-typewriter>Learnings, thoughts, and more.</span>
+					</p>
 					<a href="/tags" class="tags-link">Browse all tags →</a>
 				</header>
 				<ul data-motion-scene>

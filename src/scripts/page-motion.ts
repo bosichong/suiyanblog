@@ -51,6 +51,116 @@ const POINTER_COLORS = [
 const page = document.body.dataset.motionPage as MotionPage | undefined;
 const root = document.documentElement;
 
+const waitFor = (milliseconds: number) =>
+	new Promise<void>((resolve) => window.setTimeout(resolve, milliseconds));
+
+const typeDeferredHeadingText = async (
+	element: HTMLElement,
+	text: string,
+	delay: number,
+	speed: number,
+) => {
+	element.textContent = '';
+	await waitFor(delay);
+	element.classList.add('is-typing');
+	const textNode = document.createTextNode('');
+	element.append(textNode);
+
+	for (const character of Array.from(text)) {
+		textNode.appendData(character);
+		await waitFor(speed);
+	}
+	element.classList.remove('is-typing');
+};
+
+function prepareDeferredHeading(heading: HTMLElement) {
+	if (heading.hasAttribute('data-motion-heading-deferred')) return;
+	heading.setAttribute('data-motion-heading-deferred', 'true');
+
+	Array.from(heading.children).forEach((line) => {
+		if (!(line instanceof HTMLElement)) return;
+		line.style.opacity = '0';
+		line.style.transform = 'translate3d(0, 5px, 0)';
+	});
+	heading.querySelectorAll<HTMLElement>('[data-typewriter]').forEach((element) => {
+		element.dataset.deferredText = element.textContent?.trim() ?? '';
+	});
+}
+
+function revealDeferredHeading(heading: HTMLElement, delay = 0) {
+	if (heading.hasAttribute('data-motion-heading-seen')) return;
+	heading.setAttribute('data-motion-heading-seen', 'true');
+
+	const lines = Array.from(heading.children).filter(
+		(child): child is HTMLElement =>
+			child instanceof HTMLElement &&
+			child.tagName !== 'STYLE' &&
+			child.tagName !== 'SCRIPT',
+	);
+	lines.forEach((line, index) => {
+		void animate(
+			line,
+			{
+				opacity: [0, 1],
+				transform: ['translate3d(0, 5px, 0)', 'translate3d(0, 0, 0)'],
+			},
+			{
+				duration: 0.3,
+				delay: delay + index * 0.065,
+				ease: EASE,
+			},
+		).finished.catch(() => undefined);
+	});
+
+	heading
+		.querySelectorAll<HTMLElement>('[data-typewriter]')
+		.forEach((element, index) => {
+			const text = element.dataset.deferredText ?? '';
+			void typeDeferredHeadingText(
+				element,
+				text,
+				delay * 1000 + 40 + index * 100,
+				index === 0 ? 28 : 23,
+			);
+		});
+}
+
+function setupDeferredPageHeadings() {
+	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+	const headings = Array.from(
+		document.querySelectorAll<HTMLElement>(
+			'.page-heading:not([data-motion-heading-seen]):not([data-motion-heading-deferred])',
+		),
+	);
+	if (headings.length === 0) return;
+
+	if (!('IntersectionObserver' in window)) {
+		headings.forEach((heading) => {
+			prepareDeferredHeading(heading);
+			revealDeferredHeading(heading);
+		});
+		return;
+	}
+
+	const observer = new IntersectionObserver(
+		(entries) => {
+			entries.forEach((entry) => {
+				if (!entry.isIntersecting) return;
+				const heading = entry.target as HTMLElement;
+				observer.unobserve(heading);
+				revealDeferredHeading(heading);
+			});
+		},
+		{ threshold: 0.08, rootMargin: '0px 0px -5% 0px' },
+	);
+
+	headings.forEach((heading) => {
+		prepareDeferredHeading(heading);
+		observer.observe(heading);
+	});
+}
+
 if (page && root.classList.contains('motion-active')) {
 	void initialiseMotion(page).catch(() => {
 		const finishMotion = window.__suiyanFinishMotion;
@@ -169,6 +279,7 @@ async function initialiseMotion(currentPage: MotionPage) {
 			element.textContent = text;
 			element.classList.remove('is-typing');
 		});
+		setupDeferredPageHeadings();
 		window.__suiyanFinishMotion = undefined;
 		void dismissLoader();
 		root.classList.remove('motion-active', 'motion-loading', 'motion-shell-drawn');
@@ -250,9 +361,12 @@ async function initialiseMotion(currentPage: MotionPage) {
 		});
 	};
 
+	const scheduledTypewriters = new WeakSet<HTMLElement>();
 	const scheduleTypewriter = (element: HTMLElement, delay: number, speed = 30) => {
+		if (scheduledTypewriters.has(element)) return;
 		const job = typewriters.find(({ element: candidate }) => candidate === element);
 		if (!job) return;
+		scheduledTypewriters.add(element);
 		const completion = sleep(delay * 1000).then(() => {
 			if (stopped) return;
 			return typeText(job, speed);
@@ -279,6 +393,29 @@ async function initialiseMotion(currentPage: MotionPage) {
 		}
 
 		job.element.classList.remove('is-typing');
+	};
+
+	const animatePageHeading = (heading: Element, delay = 0, force = false) => {
+		const rect = heading.getBoundingClientRect();
+		if (!force && (rect.bottom <= 0 || rect.top >= window.innerHeight * 0.92)) return;
+
+		heading.setAttribute('data-motion-heading-seen', 'true');
+		const lines = Array.from(heading.children).filter(
+			(child): child is HTMLElement =>
+				child instanceof HTMLElement &&
+				child.tagName !== 'STYLE' &&
+				child.tagName !== 'SCRIPT',
+		);
+
+		lines.forEach((line, index) => {
+			reveal(line, delay + index * 0.065, { duration: 0.3, distance: 5 });
+		});
+
+		heading
+			.querySelectorAll<HTMLElement>('[data-typewriter]')
+			.forEach((text, index) => {
+				scheduleTypewriter(text, delay + 0.04 + index * 0.1, index === 0 ? 28 : 23);
+			});
 	};
 
 	const pointerTransform = (point: Point, scale = 1, rotation = 0) =>
@@ -852,51 +989,69 @@ async function initialiseMotion(currentPage: MotionPage) {
 				});
 			});
 		} else if (currentPage === 'links') {
-			const sections = document.querySelectorAll<HTMLElement>('.link-section');
-			const headings = document.querySelectorAll<HTMLElement>('.link-section-heading');
-			const lists = document.querySelectorAll<HTMLElement>('.link-list');
-			const divider = document.querySelector('.divider');
+			const sections = document.querySelectorAll<HTMLElement>(
+				'.link-section, .site-info-section',
+			);
+			const siteInfoCard = document.querySelector<HTMLElement>('.site-info-card');
+			const siteInfoItems = siteInfoCard?.querySelectorAll<HTMLElement>(
+				'.site-info-identity, .site-info-field, .site-info-copy--all',
+			);
 
-			headings.forEach((heading, index) => {
-				const section = sections[index];
-				scenes.push({
-					element: heading,
-					reveal: () => {
-						if (section) revealFrame(section);
-						heading
-							.querySelectorAll<HTMLElement>('[data-typewriter]')
-							.forEach((text, textIndex) =>
-								scheduleTypewriter(text, textIndex * 0.1, textIndex === 0 ? 30 : 25),
-							);
-					},
-				});
-			});
-
-			lists.forEach((list, index) => {
-				const section = sections[index];
-				const items = list.querySelectorAll<HTMLElement>('li');
-				items.forEach((item) => {
+			sections.forEach((section) => {
+				const heading = section.querySelector<HTMLElement>('.page-heading');
+				if (heading) {
 					scenes.push({
-						element: item,
+						element: heading,
 						reveal: () => {
-							if (section) revealFrame(section);
-							animateLinkItems([item], 0, 0);
+							revealFrame(section);
+							animatePageHeading(heading, 0.02, true);
 						},
 					});
-				});
-			});
+				}
 
-			if (divider) {
-				scenes.push({
-					element: divider,
-					reveal: () =>
-						motionAnimate(
-							divider,
-							{ opacity: [0, 1], transform: ['scaleX(0)', 'scaleX(1)'] },
-							{ duration: 0.35 },
-						),
-				});
-			}
+				section
+					.querySelectorAll<HTMLElement>('.link-list > li')
+					.forEach((item) => {
+						scenes.push({
+							element: item,
+							reveal: () => {
+								revealFrame(section);
+								animateLinkItems([item], 0, 0);
+							},
+						});
+					});
+
+				if (section.classList.contains('site-info-section') && siteInfoCard) {
+					scenes.push({
+						element: siteInfoCard,
+						reveal: () => {
+							reveal(siteInfoCard, 0, {
+								duration: 0.34,
+								distance: 7,
+							});
+							siteInfoItems?.forEach((item, index) =>
+								reveal(item, 0.04 + index * 0.025, {
+									duration: 0.28,
+									distance: 4,
+								}),
+							);
+						},
+					});
+				}
+
+				const next = section.nextElementSibling;
+				if (next instanceof HTMLElement && next.classList.contains('divider')) {
+					scenes.push({
+						element: next,
+						reveal: () =>
+							motionAnimate(
+								next,
+								{ opacity: [0, 1], transform: ['scaleX(0)', 'scaleX(1)'] },
+								{ duration: 0.35 },
+							),
+					});
+				}
+			});
 		} else if (currentPage === 'projects') {
 			const header = document.querySelector<HTMLElement>('[data-motion-project-header]');
 			const cards = document.querySelectorAll<HTMLElement>('[data-motion-project-card]');
@@ -906,11 +1061,7 @@ async function initialiseMotion(currentPage: MotionPage) {
 					element: header,
 					reveal: () => {
 						revealFrame(header);
-						header
-							.querySelectorAll<HTMLElement>('[data-typewriter]')
-							.forEach((text, index) =>
-								scheduleTypewriter(text, index * 0.1, index === 0 ? 30 : 25),
-							);
+						animatePageHeading(header, 0.02);
 					},
 				});
 			}
@@ -933,7 +1084,10 @@ async function initialiseMotion(currentPage: MotionPage) {
 			if (header) {
 				scenes.push({
 					element: header,
-					reveal: () => reveal(header, 0, { duration: 0.4, distance: 8 }),
+					reveal: () => {
+						reveal(header, 0, { duration: 0.4, distance: 8 });
+						animatePageHeading(header, 0.04);
+					},
 				});
 			}
 
@@ -964,14 +1118,15 @@ async function initialiseMotion(currentPage: MotionPage) {
 			}
 		} else if (currentPage === 'about') {
 			const title = document.querySelector<HTMLElement>('[data-motion-page-title]');
+			const pageHeader = title?.closest<HTMLElement>('.page-heading');
 			const sections = document.querySelectorAll<HTMLElement>('[data-motion-section]');
 
-			if (title) {
+			if (pageHeader) {
 				scenes.push({
-					element: title,
+					element: pageHeader,
 					reveal: () => {
-						reveal(title, 0, { duration: 0.32, distance: 6 });
-						scheduleTypewriter(title, 0.06, 35);
+						reveal(pageHeader, 0, { duration: 0.32, distance: 6 });
+						animatePageHeading(pageHeader, 0.04);
 					},
 				});
 			}
@@ -986,14 +1141,16 @@ async function initialiseMotion(currentPage: MotionPage) {
 								child instanceof HTMLElement && child.tagName !== 'STYLE',
 						);
 						children.forEach((child, childIndex) => {
-							reveal(child, 0.1 + childIndex * 0.03, {
-								duration: 0.3,
-								distance: 5,
-							});
+							const delay = 0.1 + childIndex * 0.03;
+							reveal(child, delay, { duration: 0.3, distance: 5 });
+							if (child.classList.contains('page-heading')) {
+								animatePageHeading(child, delay + 0.02);
+							}
 						});
 						section
 							.querySelectorAll<HTMLElement>('[data-typewriter]')
 							.forEach((text, index) => {
+								if (text.closest('.page-heading')) return;
 								scheduleTypewriter(text, 0.14 + index * 0.08, index === 0 ? 30 : 26);
 							});
 					},
@@ -1101,7 +1258,11 @@ async function initialiseMotion(currentPage: MotionPage) {
 			if (header) {
 				scenes.push({
 					element: header,
-					reveal: () => revealFrame(header),
+					reveal: () => {
+						revealFrame(header);
+						const heading = header.querySelector<HTMLElement>('.page-heading');
+						if (heading) animatePageHeading(heading, 0.04);
+					},
 				});
 			}
 			months.forEach((month) => {
@@ -1114,7 +1275,16 @@ async function initialiseMotion(currentPage: MotionPage) {
 			document.querySelectorAll<HTMLElement>('[data-motion-scene]').forEach((element) => {
 				scenes.push({
 					element,
-					reveal: () => reveal(element, 0, { duration: 0.42, distance: 8 }),
+					reveal: () => {
+						reveal(element, 0, { duration: 0.42, distance: 8 });
+						const headings = [
+							...(element.classList.contains('page-heading') ? [element] : []),
+							...element.querySelectorAll<HTMLElement>('.page-heading'),
+						];
+						headings.forEach((heading, index) =>
+							animatePageHeading(heading, 0.05 + index * 0.08),
+						);
+					},
 				});
 			});
 		}

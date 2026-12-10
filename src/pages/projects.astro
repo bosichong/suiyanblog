@@ -162,7 +162,10 @@ const pageDescription = PROJECTS_PAGE_DESCRIPTION;
 			<section>
 				<article>
 					<header class="page-heading" data-motion-frame data-motion-project-header>
-						<p class="page-heading__eyebrow">PROJECTS / {pageTitle}</p>
+						<p class="page-heading__eyebrow">
+							<span class="sr-only">PROJECTS / {pageTitle}</span>
+							<span aria-hidden="true" data-typewriter>PROJECTS / {pageTitle}</span>
+						</p>
 						<h2>
 							<span class="sr-only">{pageTitle}</span>
 							<span aria-hidden="true" data-typewriter>{pageTitle}</span>

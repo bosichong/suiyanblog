@@ -214,10 +214,17 @@ import { SITE_TITLE } from '../consts';
 		<SiteShell>
 			<div class="error-container">
 				<header class="error-copy page-heading" data-motion-scene>
-					<p class="page-heading__eyebrow">ERROR 404 / 页面恢复失败</p>
-					<h1>这篇文章没有找回来</h1>
+					<p class="page-heading__eyebrow">
+						<span class="sr-only">ERROR 404 / 页面恢复失败</span>
+						<span aria-hidden="true" data-typewriter>ERROR 404 / 页面恢复失败</span>
+					</p>
+					<h1>
+						<span class="sr-only">这篇文章没有找回来</span>
+						<span aria-hidden="true" data-typewriter>这篇文章没有找回来</span>
+					</h1>
 					<p class="error-description page-heading__description">
-						AI 尝试从缓存、历史快照和内容片段中恢复这篇文章，但内容已经损坏。回首页看看其他页面吧。
+						<span class="sr-only">AI 尝试从缓存、历史快照和内容片段中恢复这篇文章，但内容已经损坏。回首页看看其他页面吧。</span>
+						<span aria-hidden="true" data-typewriter>AI 尝试从缓存、历史快照和内容片段中恢复这篇文章，但内容已经损坏。回首页看看其他页面吧。</span>
 					</p>
 				</header>
 

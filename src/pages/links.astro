@@ -320,7 +320,10 @@ const friendLinkSiteText = [
 			<section class="link-section" data-motion-frame>
 				<article>
 					<header class="page-heading">
-						<p class="page-heading__eyebrow">FRIEND LINK / {LINKS_PAGE_TITLE}</p>
+						<p class="page-heading__eyebrow">
+							<span class="sr-only">FRIEND LINK / {LINKS_PAGE_TITLE}</span>
+							<span aria-hidden="true" data-typewriter>FRIEND LINK / {LINKS_PAGE_TITLE}</span>
+						</p>
 						<h2>
 							<span class="sr-only">{LINKS_PAGE_TITLE}</span>
 							<span aria-hidden="true" data-typewriter>{LINKS_PAGE_TITLE}</span>
@@ -342,7 +345,6 @@ const friendLinkSiteText = [
 										aria-hidden="true"
 									>
 										<span
-											data-typewriter
 											data-glitch-text="micro"
 											data-glitch-on="idle hover"
 											data-glitch-idle-chance="0.78"
@@ -376,7 +378,10 @@ const friendLinkSiteText = [
 			<section class="link-section" data-motion-frame>
 				<article>
 					<header class="page-heading">
-						<p class="page-heading__eyebrow">BLOG AGGREGATION / {BLOG_AGGREGATION_TITLE}</p>
+						<p class="page-heading__eyebrow">
+							<span class="sr-only">BLOG AGGREGATION / {BLOG_AGGREGATION_TITLE}</span>
+							<span aria-hidden="true" data-typewriter>BLOG AGGREGATION / {BLOG_AGGREGATION_TITLE}</span>
+						</p>
 						<h2>
 							<span class="sr-only">{BLOG_AGGREGATION_TITLE}</span>
 							<span aria-hidden="true" data-typewriter>{BLOG_AGGREGATION_TITLE}</span>
@@ -393,7 +398,6 @@ const friendLinkSiteText = [
 									<span class="sr-only">{link.site_name}</span>
 									<span class="site-name" aria-hidden="true">
 										<span
-											data-typewriter
 											data-glitch-text="micro"
 											data-glitch-on="idle hover"
 											data-glitch-idle-chance="0.78"
@@ -417,15 +421,21 @@ const friendLinkSiteText = [
 
 			<section class="site-info-section" id="site-info" data-motion-frame>
 				<header class="page-heading">
-					<p class="page-heading__eyebrow">FRIEND LINK / 本站信息</p>
+					<p class="page-heading__eyebrow">
+						<span class="sr-only">FRIEND LINK / 本站信息</span>
+						<span aria-hidden="true" data-typewriter>FRIEND LINK / 本站信息</span>
+					</p>
 					<h2>
 						<span class="sr-only">本站友链信息</span>
 						<span aria-hidden="true" data-typewriter>本站友链信息</span>
 					</h2>
-					<p class="page-heading__description">申请交换友链时，可以将以下信息添加到你的友链页面，在评论留下你的站点名称和链接即可。</p>
+					<p class="page-heading__description">
+						<span class="sr-only">申请交换友链时，可以将以下信息添加到你的友链页面，在评论留下你的站点名称和链接即可。</span>
+						<span aria-hidden="true" data-typewriter>申请交换友链时，可以将以下信息添加到你的友链页面，在评论留下你的站点名称和链接即可。</span>
+					</p>
 				</header>
 
-				<div class="site-info-card">
+				<div class="site-info-card" data-motion-scene>
 					<div class="site-info-identity">
 						<img
 							class="site-info-avatar"

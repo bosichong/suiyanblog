@@ -182,10 +182,19 @@ const { posts, tagName } = Astro.props;
 		<SiteShell>
 			<section>
 				<header class="tag-header page-heading" data-motion-scene>
-					<p class="page-heading__eyebrow">TAG / 标签</p>
-					<h1>标签</h1>
+					<p class="page-heading__eyebrow">
+						<span class="sr-only">TAG / 标签</span>
+						<span aria-hidden="true" data-typewriter>TAG / 标签</span>
+					</p>
+					<h1>
+						<span class="sr-only">标签</span>
+						<span aria-hidden="true" data-typewriter>标签</span>
+					</h1>
 					<div class="tag-badge">{tagName}</div>
-					<p class="subtitle page-heading__description">找到 {posts.length} 篇文章</p>
+					<p class="subtitle page-heading__description">
+						<span class="sr-only">找到 {posts.length} 篇文章</span>
+						<span aria-hidden="true" data-typewriter>找到 {posts.length} 篇文章</span>
+					</p>
 				</header>
 				<div class="post-list" data-motion-scene>
 					{

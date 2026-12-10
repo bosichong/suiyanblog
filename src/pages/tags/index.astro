@@ -144,9 +144,18 @@ const sortedTags = Array.from(tagsBySlug.entries())
 		<SiteShell>
 			<section>
 				<header class="tags-header page-heading" data-motion-scene>
-					<p class="page-heading__eyebrow">TAGS / 所有标签</p>
-					<h1>所有标签</h1>
-					<p class="subtitle page-heading__description">共有 {sortedTags.length} 个标签</p>
+					<p class="page-heading__eyebrow">
+						<span class="sr-only">TAGS / 所有标签</span>
+						<span aria-hidden="true" data-typewriter>TAGS / 所有标签</span>
+					</p>
+					<h1>
+						<span class="sr-only">所有标签</span>
+						<span aria-hidden="true" data-typewriter>所有标签</span>
+					</h1>
+					<p class="subtitle page-heading__description">
+						<span class="sr-only">共有 {sortedTags.length} 个标签</span>
+						<span aria-hidden="true" data-typewriter>共有 {sortedTags.length} 个标签</span>
+					</p>
 				</header>
 				<div class="tags-flow">
 					{

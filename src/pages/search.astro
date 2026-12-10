@@ -249,9 +249,18 @@ import { Icon } from 'astro-icon/components';
 			<section>
 				<div class="search-container" data-motion-scene>
 					<header class="page-heading search-heading">
-						<p class="page-heading__eyebrow">SEARCH / 搜索文章</p>
-						<h1>搜索文章</h1>
-						<p class="page-heading__description">搜索文章标题、描述或标签，快速找到你想读的内容。</p>
+						<p class="page-heading__eyebrow">
+							<span class="sr-only">SEARCH / 搜索文章</span>
+							<span aria-hidden="true" data-typewriter>SEARCH / 搜索文章</span>
+						</p>
+						<h1>
+							<span class="sr-only">搜索文章</span>
+							<span aria-hidden="true" data-typewriter>搜索文章</span>
+						</h1>
+						<p class="page-heading__description">
+							<span class="sr-only">搜索文章标题、描述或标签，快速找到你想读的内容。</span>
+							<span aria-hidden="true" data-typewriter>搜索文章标题、描述或标签，快速找到你想读的内容。</span>
+						</p>
 					</header>
 					<div class="search-input-wrapper">
 						<Icon name="mdi:magnify" class="search-icon" />
