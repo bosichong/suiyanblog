@@ -39,14 +39,14 @@ type CoreResourcesState = {
 const EASE = [0.16, 1, 0.3, 1] as const;
 const POINTER_EASE = [0.37, 0, 0.63, 1] as const;
 const POINTER_COLORS = [
-	'78, 102, 115',
-	'52, 75, 87',
-	'107, 103, 94',
-	'132, 121, 103',
-	'89, 100, 108',
-	'74, 82, 84',
-	'116, 108, 96',
-	'63, 73, 78',
+	'255, 95, 86',
+	'255, 152, 76',
+	'232, 179, 57',
+	'62, 207, 142',
+	'86, 209, 200',
+	'92, 160, 255',
+	'154, 130, 255',
+	'230, 120, 200',
 ] as const;
 const page = document.body.dataset.motionPage as MotionPage | undefined;
 const root = document.documentElement;

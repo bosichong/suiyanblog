@@ -824,8 +824,8 @@ const showComments = !COMMENTS_CONFIG.disabled && commentsEnabled;
 			footer.textContent = 'agent success · comments restored';
 			if (live) {
 				live.textContent = 'OK';
-				live.style.color = 'var(--color-accent-strong)';
-				live.style.background = 'var(--color-accent-soft)';
+				live.style.color = 'var(--terminal-signal)';
+				live.style.background = 'var(--terminal-signal-soft)';
 			}
 
 			const finalLines: Array<[string, string]> = [

@@ -57,7 +57,7 @@ import { SITE_TITLE } from '../consts';
 				background: linear-gradient(
 					180deg,
 					transparent,
-					color-mix(in srgb, var(--glitch-cyan) 11%, transparent) 48%,
+					color-mix(in srgb, var(--terminal-signal) 11%, transparent) 48%,
 					color-mix(in srgb, var(--accent) 9%, transparent) 52%,
 					transparent
 				);
@@ -85,13 +85,13 @@ import { SITE_TITLE } from '../consts';
 			}
 
 			.page-terminal__output :global(.is-retry) {
-				color: var(--accent-strong);
+				color: var(--glitch-amber);
 				font-weight: 500;
 			}
 
 			.recovery-terminal.is-complete .suiyan-loader__live {
-				border-color: color-mix(in srgb, var(--glitch-red) 35%, var(--border));
-				background: color-mix(in srgb, var(--glitch-red) 10%, var(--color-paper));
+				border-color: color-mix(in srgb, var(--glitch-red) 42%, var(--color-paper));
+				background: color-mix(in srgb, var(--glitch-red) 12%, var(--color-paper));
 				color: var(--glitch-red);
 			}
 
@@ -144,8 +144,8 @@ import { SITE_TITLE } from '../consts';
 			}
 
 			.back-home:hover {
-				border-color: var(--accent-dark);
-				color: var(--accent-dark);
+				border-color: var(--hover-accent);
+				color: var(--hover-accent);
 			}
 
 			.back-home:hover::after {

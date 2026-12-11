@@ -97,6 +97,7 @@ export const LINKS = [
   { site_name: '旅行漫记', site_url: 'https://synyan.cn/' },
   { site_name: '智言自语', site_url: 'https://zyzu.top/' },
   { site_name: '倦意博客', site_url: 'https://jyblog.com' },
+  { site_name: "魏文超's Blog", site_url: 'https://www.weiwenchao.com/' },
 ];
 
 // 博客聚合平台

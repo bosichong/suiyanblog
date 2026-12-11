@@ -72,7 +72,11 @@ const friendLinkSiteText = [
 					background-color var(--duration-fast) ease;
 			}
 
-			.link-list li:hover,
+			.link-list li:hover {
+				border-color: var(--hover-accent);
+				background: var(--accent-soft);
+			}
+
 			.link-list li:focus-within {
 				border-color: var(--accent);
 				background: var(--accent-soft);
@@ -91,7 +95,7 @@ const friendLinkSiteText = [
 			}
 
 			.link-list a:hover {
-				color: var(--accent);
+				color: var(--hover-accent);
 			}
 
 			.site-name {
@@ -119,7 +123,7 @@ const friendLinkSiteText = [
 			}
 
 			.link-list a:hover .external-icon {
-				color: var(--accent);
+				color: var(--hover-accent);
 				opacity: 1;
 			}
 
@@ -226,7 +230,12 @@ const friendLinkSiteText = [
 				cursor: pointer;
 			}
 
-			.site-info-copy:hover,
+			.site-info-copy:hover {
+				border-color: var(--hover-accent);
+				background: var(--accent-soft);
+				color: var(--hover-accent);
+			}
+
 			.site-info-copy:focus-visible,
 			.site-info-copy.is-copied {
 				border-color: var(--accent);
@@ -282,7 +291,7 @@ const friendLinkSiteText = [
 				}
 
 				.link-list a:hover {
-					color: var(--accent);
+					color: var(--hover-accent);
 				}
 
 				.site-info-copy:not(.site-info-copy--all) {

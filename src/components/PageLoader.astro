@@ -53,8 +53,8 @@
 		place-items: center;
 		padding: 24px;
 		background:
-			radial-gradient(circle at 50% 42%, rgba(78, 102, 115, 0.08), transparent 42%),
-			rgba(243, 241, 235, 0.97);
+			radial-gradient(circle at 50% 42%, rgba(62, 207, 142, 0.05), transparent 44%),
+			rgba(10, 11, 12, 0.94);
 		opacity: 0;
 		visibility: hidden;
 		pointer-events: none;
@@ -120,15 +120,18 @@
 	}
 
 	.suiyan-loader__lights .is-red {
-		background: var(--color-rule);
+		background: var(--glitch-red);
+		border-color: var(--glitch-red);
 	}
 
 	.suiyan-loader__lights .is-yellow {
-		background: var(--color-rule);
+		background: var(--glitch-amber);
+		border-color: var(--glitch-amber);
 	}
 
 	.suiyan-loader__lights .is-green {
-		background: var(--color-rule);
+		background: var(--terminal-signal);
+		border-color: var(--terminal-signal);
 	}
 
 	.suiyan-loader__title {
@@ -145,10 +148,10 @@
 	.suiyan-loader__live {
 		justify-self: end;
 		padding: 2px 8px;
-		border: 1px solid var(--color-rule);
+		border: 1px solid var(--terminal-signal-line);
 		border-radius: var(--radius-pill);
-		background: var(--color-accent-soft);
-		color: var(--color-accent-strong);
+		background: var(--terminal-signal-soft);
+		color: var(--terminal-signal);
 		font-family: var(--font-mono);
 		font-size: 10px;
 		letter-spacing: 0.08em;
@@ -160,7 +163,7 @@
 		padding: 20px 22px 18px;
 		overflow: hidden;
 		background:
-			linear-gradient(rgba(31, 30, 26, 0.035) 1px, transparent 1px) 0 0 / 100% 24px,
+			linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px) 0 0 / 100% 24px,
 			var(--color-paper);
 	}
 
@@ -190,8 +193,12 @@
 		color: var(--color-ink);
 	}
 
+	.suiyan-loader__prompt {
+		color: var(--terminal-signal);
+	}
+
 	.suiyan-loader__line.is-agent {
-		color: var(--color-accent-strong);
+		color: var(--color-accent);
 	}
 
 	.suiyan-loader__line.is-scan {
@@ -199,7 +206,7 @@
 	}
 
 	.suiyan-loader__line.is-scan strong {
-		color: var(--color-accent);
+		color: var(--terminal-signal);
 		font-weight: 500;
 	}
 
@@ -209,19 +216,20 @@
 	}
 
 	.suiyan-loader__line.is-code em {
-		color: var(--color-accent);
+		color: var(--terminal-signal);
 		font-style: normal;
 	}
 
 	.suiyan-loader__line.is-result {
 		color: var(--color-accent-strong);
+		text-shadow: 0 0 12px rgba(62, 207, 142, 0.18);
 	}
 
 	.suiyan-loader__line.is-typing::after {
 		content: "▋";
 		display: inline-block;
 		margin-left: 0.12em;
-		color: var(--color-accent);
+		color: var(--terminal-signal);
 		animation: suiyan-loader-caret 520ms steps(1, end) infinite;
 	}
 
@@ -244,10 +252,10 @@
 		place-items: center;
 		width: 24px;
 		height: 24px;
-		border: 1px solid var(--color-rule);
+		border: 1px solid var(--terminal-signal-line);
 		border-radius: var(--radius-control);
-		background: var(--color-accent-soft);
-		color: var(--color-accent-strong);
+		background: var(--terminal-signal-soft);
+		color: var(--terminal-signal);
 		font-size: 9px;
 		letter-spacing: 0.04em;
 	}
@@ -262,7 +270,7 @@
 		width: 4px;
 		height: 4px;
 		border-radius: var(--radius-pill);
-		background: var(--color-accent);
+		background: var(--terminal-signal);
 		animation: suiyan-loader-dot 1.15s ease-in-out infinite;
 	}
 
@@ -512,7 +520,16 @@
 			const frameDelay = Math.max(16, speed);
 			const chunkSize = Math.max(1, Math.round(frameDelay / speed));
 
-			for (let index = 0; index < characters.length; index += chunkSize) {
+			let offset = 0;
+			if (characters[0] === '$') {
+				const prompt = document.createElement('span');
+				prompt.className = 'suiyan-loader__prompt';
+				prompt.textContent = '$';
+				line.append(prompt);
+				offset = 1;
+			}
+
+			for (let index = offset; index < characters.length; index += chunkSize) {
 				if (!canContinue(runId)) return false;
 				content.textContent += characters
 					.slice(index, index + chunkSize)

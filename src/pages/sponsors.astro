@@ -74,7 +74,11 @@ const { runningDays, postCount, totalCharacters } = calculateBlogStats(
 					background-color var(--duration-fast) ease;
 			}
 
-			.sponsor-code:hover,
+			.sponsor-code:hover {
+				border-color: var(--hover-accent);
+				background: var(--color-paper);
+			}
+
 			.sponsor-code[open] {
 				border-color: var(--color-accent);
 				background: var(--color-paper);
@@ -340,14 +344,14 @@ const { runningDays, postCount, totalCharacters } = calculateBlogStats(
 			}
 
 			const CONFETTI_COLORS = [
-				'#4e6673',
-				'#78909a',
-				'#a33b64',
-				'#b77a86',
-				'#d4a95f',
-				'#e3c786',
-				'#6f8c79',
-				'#fffdf8',
+				'#e3e6e8',
+				'#c6ccd1',
+				'#a2a9ae',
+				'#6b7278',
+				'#282d31',
+				'#3ecf8e',
+				'#ff5f56',
+				'#e8b339',
 			];
 			const CONFETTI_DURATION = 3300;
 			const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');

@@ -17,6 +17,11 @@ export default defineConfig({
 	build: {
 		inlineStylesheets: 'always',
 	},
+	markdown: {
+		shikiConfig: {
+			theme: 'vitesse-dark',
+		},
+	},
 	fonts: [
 		{
 			provider: fontProviders.local(),

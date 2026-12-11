@@ -32,13 +32,14 @@ import { SITE_DESCRIPTION, SITE_TITLE, SITE_AUTHOR, SPONSOR_CONFIG } from '../co
 				border-radius: var(--radius-square);
 			}
 
-			p {
+			/* 正文段落样式，不影响 .page-heading 的标题区 */
+			article p {
 				line-height: var(--leading-body);
 				margin-bottom: var(--space-4);
 				color: var(--text-color);
 			}
 
-			p:last-child {
+			article p:last-child {
 				margin-bottom: 0;
 			}
 
@@ -65,7 +66,7 @@ import { SITE_DESCRIPTION, SITE_TITLE, SITE_AUTHOR, SPONSOR_CONFIG } from '../co
 			}
 
 			a:hover {
-				color: var(--accent-dark);
+				color: var(--hover-accent);
 				text-decoration-color: currentColor;
 			}
 
@@ -85,7 +86,10 @@ import { SITE_DESCRIPTION, SITE_TITLE, SITE_AUTHOR, SPONSOR_CONFIG } from '../co
 				transition: border-color var(--duration-fast) ease;
 			}
 
-			details:hover,
+			details:hover {
+				border-color: var(--hover-accent);
+			}
+
 			details[open] {
 				border-color: var(--accent);
 			}

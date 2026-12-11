@@ -4,23 +4,29 @@
   原始骨架参考 Bear Blog default.css (MIT)。
 */
 
-:root {
-	color-scheme: light;
+/*
+  碎言博客 — 卷帙 · Terminal Onyx
+  暗场终端：近黑纸张、冷灰白墨色、终端绿信号色构成的编辑排版系统。
+  原始骨架参考 Bear Blog default.css (MIT)。
+*/
 
-	/* === 颜色：暖纸、墨色、蓝灰批注 === */
-	--color-canvas: #f3f1eb;
-	--color-paper: #fffdf8;
-	--color-paper-muted: #f7f4ed;
-	--color-ink: #1f1e1a;
-	--color-ink-soft: #4d4a43;
-	--color-ink-muted: #6b675e;
-	--color-rule: #d8d2c6;
-	--color-rule-soft: #e7e2d8;
-	--color-accent: #4e6673;
-	--color-accent-strong: #344b57;
-	--color-accent-soft: #e9eef0;
-	--color-on-accent: #fffdf8;
-	--color-female: #a33b64;
+:root {
+	color-scheme: dark;
+
+	/* === 颜色：暗场纸张、冷灰白墨色、终端信号色 === */
+	--color-canvas: #0a0b0c;
+	--color-paper: #111315;
+	--color-paper-muted: #171a1c;
+	--color-ink: #e3e6e8;
+	--color-ink-soft: #a2a9ae;
+	--color-ink-muted: #7d848a;
+	--color-rule: #282d31;
+	--color-rule-soft: #1d2225;
+	--color-accent: #c6ccd1;
+	--color-accent-strong: #f2f5f7;
+	--color-accent-soft: #1f2427;
+	--color-on-accent: #0a0b0c;
+	--color-female: #f08cba;
 	/* === 字体 === */
 	--font-display:
 		"Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong",
@@ -76,25 +82,34 @@
 	--radius-pill: 999px;
 
 	/* === 阴影与动效 === */
-	--shadow-paper: 0 18px 50px rgba(31, 30, 26, 0.05);
-	--shadow-control: 0 3px 12px rgba(31, 30, 26, 0.12);
-	--shadow-overlay: 0 20px 64px rgba(31, 30, 26, 0.16);
+	--shadow-paper: 0 1px 0 #1d2225, 0 24px 60px rgba(0, 0, 0, 0.55);
+	--shadow-control: 0 2px 10px rgba(0, 0, 0, 0.55);
+	--shadow-overlay: 0 28px 80px rgba(0, 0, 0, 0.7);
 	--duration-fast: 140ms;
 	--duration-base: 220ms;
 	--duration-slow: 320ms;
-	--glitch-red: #a95755;
-	--glitch-cyan: #5d8793;
+	--glitch-red: #ff5f56;
+	--glitch-cyan: #3ecf8e;
+	--glitch-amber: #e8b339;
+	--glitch-magenta: #e678c8;
+	--glitch-violet: #9a82ff;
+	--glitch-blue: #5ca0ff;
+	--terminal-signal: #3ecf8e;
+	--terminal-signal-soft: rgba(62, 207, 142, 0.1);
+	--terminal-signal-line: rgba(62, 207, 142, 0.28);
 	--glitch-duration-micro: 150ms;
 	--glitch-duration-rgb: 190ms;
 	--glitch-duration-page: 280ms;
 	--ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
 	--ease-exit: cubic-bezier(0.4, 0, 1, 1);
 	--focus-ring: 2px solid var(--color-accent);
+	/* hover 边框随机色，由 hover-accent 脚本在指针进入时写入 */
+	--hover-accent: var(--color-accent);
 
 	/* === 兼容别名：逐步供现有组件迁移 === */
 	--bg: var(--color-canvas);
 	--bg-soft: var(--color-paper-muted);
-	--bg-overlay: #ebe5d9;
+	--bg-overlay: #1c2023;
 	--text: var(--color-ink);
 	--text-soft: var(--color-ink-soft);
 	--text-muted: var(--color-ink-muted);
@@ -112,12 +127,12 @@
 	--code-bg: var(--bg-soft);
 	--heading-color: var(--text);
 	--footer-text: var(--text-soft);
-	--black: 31, 30, 26;
-	--gray: 107, 103, 94;
-	--gray-light: 216, 210, 198;
-	--gray-dark: 31, 30, 26;
-	--gray-gradient: rgba(216, 210, 198, 30%), var(--bg);
-	--shadow-sm: 0 1px 2px rgba(31, 30, 26, 0.05);
+	--black: 227, 230, 232;
+	--gray: 107, 114, 120;
+	--gray-light: 40, 45, 49;
+	--gray-dark: 227, 230, 232;
+	--gray-gradient: rgba(40, 45, 49, 30%), var(--bg);
+	--shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
 	--shadow-md: var(--shadow-control);
 	--shadow-lg: var(--shadow-overlay);
 	--box-shadow: var(--shadow-paper);
@@ -132,7 +147,7 @@ body {
 	text-align: left;
 	background-color: var(--color-canvas);
 	background-image:
-		linear-gradient(rgba(255, 253, 248, 0.28), rgba(243, 241, 235, 0.24)),
+		linear-gradient(rgba(10, 11, 12, 0.82), rgba(13, 15, 17, 0.88)),
 		url("/assets/stardust.png");
 	word-wrap: break-word;
 	overflow-wrap: break-word;
@@ -288,7 +303,7 @@ html.motion-active.motion-shell-drawn .main-container {
 	height: 22px;
 	opacity: 0;
 	transform-origin: 2px 2px;
-	filter: drop-shadow(0 2px 3px rgba(33, 33, 33, 0.24));
+	filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
 	will-change: transform, opacity;
 }
 
@@ -435,8 +450,8 @@ a {
 		text-decoration-thickness var(--duration-fast) ease;
 }
 a:hover {
-	color: var(--accent-dark);
-	text-decoration-color: var(--accent-dark);
+	color: var(--hover-accent);
+	text-decoration-color: var(--hover-accent);
 	text-decoration-thickness: 2px;
 }
 a:focus-visible {
@@ -463,8 +478,8 @@ p {
 }
 
 .page-heading__eyebrow {
-	margin: 0 0 var(--space-2);
-	color: var(--accent);
+	margin: 0 0 var(--space-3);
+	color: var(--color-ink-muted);
 	font-family: var(--font-mono);
 	font-size: var(--text-caption);
 	letter-spacing: var(--tracking-label);
@@ -477,14 +492,14 @@ p {
 .page-heading h1,
 .page-heading h2 {
 	margin: 0 0 var(--space-3);
-	color: var(--heading-color);
+	color: var(--color-accent-strong);
 	font-size: var(--text-h2);
 	line-height: var(--leading-heading);
 }
 
 .page-heading__description {
 	margin: 0;
-	color: var(--footer-text);
+	color: var(--color-ink-muted);
 	font-size: var(--text-small);
 	line-height: var(--leading-body);
 	text-align: left;
@@ -784,17 +799,19 @@ html.motion-fallback [data-motion-section] > *:not(style) {
 	}
 	24% {
 		transform: translate3d(-1px, 0, 0);
-		text-shadow: 1px 0 var(--glitch-red), -1px 0 var(--glitch-cyan);
+		text-shadow: 1px 0 var(--glitch-magenta), -1px 0 var(--glitch-blue),
+			0 0 6px var(--glitch-violet);
 		clip-path: inset(34% 0 48% 0);
 	}
 	58% {
 		transform: translate3d(1px, 0, 0);
-		text-shadow: -1px 0 var(--glitch-red), 1px 0 var(--glitch-cyan);
+		text-shadow: -1px 0 var(--glitch-red), 1px 0 var(--glitch-amber),
+			0 0 6px var(--glitch-magenta);
 		clip-path: inset(0 0 0 0);
 	}
 	78% {
 		transform: translate3d(0, 0, 0);
-		text-shadow: none;
+		text-shadow: 1px 0 var(--glitch-violet), -1px 0 var(--glitch-cyan);
 		clip-path: inset(0 0 0 0);
 	}
 }
@@ -821,21 +838,25 @@ html.motion-fallback [data-motion-section] > *:not(style) {
 		opacity: 0;
 		clip-path: inset(0 0 100% 0);
 		transform: translate3d(0, 0, 0);
+		color: var(--glitch-red);
 	}
 	18% {
-		opacity: 0.26;
+		opacity: 0.5;
 		clip-path: inset(18% 0 66% 0);
 		transform: translate3d(-2px, 0, 0);
+		color: var(--glitch-magenta);
 	}
 	52% {
-		opacity: 0.2;
+		opacity: 0.42;
 		clip-path: inset(48% 0 34% 0);
 		transform: translate3d(2px, 0, 0);
+		color: var(--glitch-blue);
 	}
 	76% {
-		opacity: 0.16;
+		opacity: 0.34;
 		clip-path: inset(72% 0 12% 0);
 		transform: translate3d(-1px, 0, 0);
+		color: var(--glitch-amber);
 	}
 }
 
@@ -845,21 +866,25 @@ html.motion-fallback [data-motion-section] > *:not(style) {
 		opacity: 0;
 		clip-path: inset(100% 0 0 0);
 		transform: translate3d(0, 0, 0);
+		color: var(--glitch-cyan);
 	}
 	24% {
-		opacity: 0.2;
+		opacity: 0.42;
 		clip-path: inset(31% 0 58% 0);
 		transform: translate3d(2px, 0, 0);
+		color: var(--glitch-violet);
 	}
 	56% {
-		opacity: 0.18;
+		opacity: 0.38;
 		clip-path: inset(62% 0 25% 0);
 		transform: translate3d(-2px, 0, 0);
+		color: var(--glitch-red);
 	}
 	82% {
-		opacity: 0.12;
+		opacity: 0.3;
 		clip-path: inset(8% 0 82% 0);
 		transform: translate3d(1px, 0, 0);
+		color: var(--glitch-cyan);
 	}
 }
 
@@ -936,17 +961,17 @@ html.is-page-glitching-out .back-to-top {
 	28% {
 		opacity: 0.84;
 		transform: translate3d(1px, 0, 0);
-		filter: contrast(1.12) saturate(0.82);
+		filter: contrast(1.12) saturate(2.4) hue-rotate(24deg);
 	}
 	64% {
 		opacity: 0.22;
 		transform: translate3d(-2px, 0, 0);
-		filter: contrast(1.2) saturate(0.62);
+		filter: contrast(1.2) saturate(3.6) hue-rotate(-38deg);
 	}
 	100% {
 		opacity: 0;
 		transform: translate3d(2px, 0, 0);
-		filter: contrast(1.28) saturate(0.48);
+		filter: contrast(1.28) saturate(1.8) hue-rotate(72deg);
 	}
 }
 
