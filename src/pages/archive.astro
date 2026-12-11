@@ -108,7 +108,10 @@ const lastUpdated = stats.latestPostDate ?? new Date();
 				transition: border-color var(--duration-fast) ease;
 			}
 
-			details:hover,
+			details:hover {
+				border-color: var(--hover-accent);
+			}
+
 			details[open] {
 				border-color: var(--accent);
 			}
@@ -188,7 +191,7 @@ const lastUpdated = stats.latestPostDate ?? new Date();
 				transition: color var(--duration-fast) ease;
 			}
 			.post-item:hover .post-date {
-				color: var(--accent);
+				color: var(--hover-accent);
 			}
 			
 			.month-badge {

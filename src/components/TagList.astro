@@ -83,7 +83,7 @@ const hasMoreTags = limit && tags.length > limit;
 		padding: 0 0.85rem 0 0.55rem;
 		background: transparent;
 		color: var(--text-soft);
-		border: 1px dashed var(--border);
+		border: 1px solid var(--border);
 		border-radius: 6px;
 		font-size: var(--text-small);
 		font-weight: 500;
@@ -107,7 +107,7 @@ const hasMoreTags = limit && tags.length > limit;
 		box-sizing: border-box;
 		margin-top: -1px;
 		background: transparent;
-		border: 1px dashed var(--border);
+		border: 1px solid var(--border);
 		border-radius: 2px;
 		color: var(--text-soft);
 		font-family: var(--font-mono);
@@ -121,15 +121,15 @@ const hasMoreTags = limit && tags.length > limit;
 
 	.tag-link:hover {
 		background: transparent;
-		border-color: var(--accent);
-		color: var(--accent-dark);
+		border-color: var(--hover-accent);
+		color: var(--hover-accent);
 		transform: scale(1.05);
 	}
 
 	.tag-link:hover::before {
 		background: transparent;
-		border-color: var(--accent);
-		color: var(--accent-dark);
+		border-color: var(--hover-accent);
+		color: var(--hover-accent);
 	}
 
 	.tag-link:focus-visible {
@@ -144,7 +144,7 @@ const hasMoreTags = limit && tags.length > limit;
 		min-height: 2rem;
 		padding: 0 0.85rem;
 		background: transparent;
-		border: 1px dashed var(--border);
+		border: 1px solid var(--border);
 		color: var(--text-muted);
 		border-radius: 6px;
 		font-size: var(--text-small);

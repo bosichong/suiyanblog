@@ -53,7 +53,11 @@ const pageDescription = PROJECTS_PAGE_DESCRIPTION;
 				overflow: hidden;
 			}
 
-			.project-card:hover,
+			.project-card:hover {
+				border-color: var(--hover-accent);
+				background: color-mix(in srgb, var(--color-paper-muted) 48%, var(--color-paper));
+			}
+
 			.project-card:focus-within {
 				border-color: var(--accent);
 				background: color-mix(in srgb, var(--color-paper-muted) 48%, var(--color-paper));
@@ -134,8 +138,13 @@ const pageDescription = PROJECTS_PAGE_DESCRIPTION;
 			}
 
 			.repo-link:hover,
+			.demo-link:hover {
+				background: var(--accent-soft);
+				border-color: var(--hover-accent);
+				color: var(--hover-accent);
+			}
+
 			.repo-link:focus-visible,
-			.demo-link:hover,
 			.demo-link:focus-visible {
 				background: var(--accent-soft);
 				border-color: var(--accent);

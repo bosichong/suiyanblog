@@ -142,7 +142,7 @@ const recentPosts = (await getPublishedBlogPosts())
 			}
 
 			.view-more:hover {
-				color: var(--accent-dark);
+				color: var(--hover-accent);
 				text-decoration-color: currentColor;
 			}
 
@@ -156,7 +156,7 @@ const recentPosts = (await getPublishedBlogPosts())
 				transition: color var(--duration-fast) ease;
 			}
 			.post-item:hover {
-				color: var(--accent);
+				color: var(--hover-accent);
 			}
 			.post-line {
 				position: relative;
@@ -206,7 +206,7 @@ const recentPosts = (await getPublishedBlogPosts())
 				transition: color var(--duration-fast) ease;
 			}
 			.post-item:hover .post-date {
-				color: var(--accent);
+				color: var(--hover-accent);
 			}
 
 			@media (max-width: 720px) {

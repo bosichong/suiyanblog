@@ -86,7 +86,7 @@ import { Icon } from 'astro-icon/components';
 		padding: clamp(3.5rem, 6vw, 4.5rem) clamp(3rem, 7vw, 6rem);
 		border: 0;
 		background: transparent;
-		color: var(--color-paper);
+		color: var(--color-ink);
 		overflow: hidden;
 	}
 
@@ -97,7 +97,7 @@ import { Icon } from 'astro-icon/components';
 	}
 
 	.image-lightbox::backdrop {
-		background: rgba(24, 24, 21, 0.9);
+		background: rgba(0, 0, 0, 0.92);
 		-webkit-backdrop-filter: blur(10px);
 		backdrop-filter: blur(10px);
 		animation: image-lightbox-backdrop-enter var(--duration-base) ease;
@@ -129,7 +129,7 @@ import { Icon } from 'astro-icon/components';
 		height: auto;
 		max-height: calc(100dvh - 12rem);
 		margin: 0;
-		border: 1px solid rgba(255, 253, 248, 0.18);
+		border: 1px solid rgba(227, 230, 232, 0.18);
 		border-radius: var(--radius-square);
 		background: var(--color-paper-muted);
 		box-shadow: 0 24px 80px rgba(0, 0, 0, 0.34);
@@ -142,7 +142,7 @@ import { Icon } from 'astro-icon/components';
 
 	.image-lightbox__figure figcaption {
 		max-width: 72ch;
-		color: rgba(255, 253, 248, 0.76);
+		color: rgba(227, 230, 232, 0.76);
 		font-size: var(--text-small);
 		line-height: var(--leading-ui);
 		text-align: center;
@@ -161,31 +161,33 @@ import { Icon } from 'astro-icon/components';
 		width: var(--touch-target);
 		height: var(--touch-target);
 		padding: 0;
-		border: 1px solid rgba(255, 253, 248, 0.2);
+		border: 1px solid rgba(227, 230, 232, 0.24);
 		border-radius: var(--radius-square);
-		background: rgba(31, 30, 26, 0.54);
-		color: var(--color-paper);
+		background: rgba(17, 19, 21, 0.78);
+		color: var(--color-ink);
 		cursor: pointer;
 		-webkit-backdrop-filter: blur(8px);
 		backdrop-filter: blur(8px);
 		transition:
 			background-color var(--duration-fast) ease,
 			border-color var(--duration-fast) ease,
+			color var(--duration-fast) ease,
 			opacity var(--duration-fast) ease;
 	}
 
 	.image-lightbox__control:hover:not(:disabled) {
-		border-color: rgba(255, 253, 248, 0.42);
-		background: rgba(31, 30, 26, 0.8);
+		border-color: rgba(227, 230, 232, 0.62);
+		background: rgba(23, 26, 28, 0.96);
+		color: var(--color-accent-strong);
 	}
 
 	.image-lightbox__control:focus-visible {
-		outline: 2px solid var(--color-paper);
+		outline: 2px solid var(--color-accent-strong);
 		outline-offset: 3px;
 	}
 
 	.image-lightbox__control:disabled {
-		opacity: 0.28;
+		opacity: 0.32;
 		cursor: default;
 	}
 
@@ -217,7 +219,7 @@ import { Icon } from 'astro-icon/components';
 		left: 50%;
 		margin: 0;
 		padding: 0;
-		color: rgba(255, 253, 248, 0.56);
+		color: rgba(227, 230, 232, 0.56);
 		font-size: var(--text-caption);
 		font-variant-numeric: tabular-nums;
 		letter-spacing: var(--tracking-label);
@@ -241,7 +243,7 @@ import { Icon } from 'astro-icon/components';
 
 	@keyframes image-lightbox-backdrop-enter {
 		from {
-			background: rgba(24, 24, 21, 0);
+			background: rgba(0, 0, 0, 0);
 			backdrop-filter: blur(0);
 		}
 	}
