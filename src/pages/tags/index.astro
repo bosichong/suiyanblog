@@ -66,9 +66,7 @@ const sortedTags = Array.from(tagsBySlug.entries())
 				gap: 0.3rem;
 				box-sizing: border-box;
 				min-height: 2rem;
-				background: transparent;
-				border: 1px solid var(--border);
-				border-radius: 6px;
+				border: none;
 				padding: 0 0.85rem 0 0.55rem;
 				font-size: var(--text-small);
 				font-weight: 500;
@@ -79,7 +77,6 @@ const sortedTags = Array.from(tagsBySlug.entries())
 				transition:
 					transform var(--duration-base) var(--ease-standard),
 					color var(--duration-fast) ease,
-					border-color var(--duration-fast) ease;
 			}
 			.tag-item::before {
 				content: "#";
@@ -91,9 +88,6 @@ const sortedTags = Array.from(tagsBySlug.entries())
 				flex: 0 0 1rem;
 				box-sizing: border-box;
 				margin-top: -1px;
-				background: transparent;
-				border: 1px solid var(--border);
-				border-radius: 2px;
 				color: var(--text-soft);
 				font-family: var(--font-mono);
 				font-size: 0.6875rem;
@@ -101,17 +95,12 @@ const sortedTags = Array.from(tagsBySlug.entries())
 				line-height: 1;
 				transition:
 					color var(--duration-fast) ease,
-					border-color var(--duration-fast) ease;
 			}
 			.tag-item:hover {
-				background: transparent;
-				border-color: var(--hover-accent);
 				color: var(--hover-accent);
 				transform: scale(1.05);
 			}
 			.tag-item:hover::before {
-				background: transparent;
-				border-color: var(--hover-accent);
 				color: var(--hover-accent);
 			}
 			.tag-item:focus-visible {
