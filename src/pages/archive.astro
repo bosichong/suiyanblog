@@ -160,16 +160,38 @@ const lastUpdated = stats.latestPostDate ?? new Date();
 				padding: var(--space-3) var(--space-8);
 				text-decoration: none;
 				color: var(--text-color);
+				transition: color var(--duration-fast) ease;
+			}
+			.post-item:hover {
+				color: var(--hover-accent);
 			}
 			.post-line {
+				position: relative;
 				flex: 1;
 				min-width: var(--space-5);
 				height: 1px;
 				background: var(--border-color);
 				transition: background-color var(--duration-fast) ease;
+				overflow: hidden;
 			}
 			.post-item:hover .post-line {
-				background: var(--accent);
+				background: var(--hover-accent);
+			}
+			.post-line::after {
+				content: "";
+				position: absolute;
+				inset: 0;
+				background: linear-gradient(
+					90deg,
+					transparent,
+					var(--color-paper) 46%,
+					var(--glitch-cyan) 50%,
+					var(--color-paper) 54%,
+					transparent
+				);
+				opacity: 0;
+				transform: translate3d(-105%, 0, 0);
+				pointer-events: none;
 			}
 			.post-title {
 				font-size: 1.125rem;
@@ -286,6 +308,29 @@ const lastUpdated = stats.latestPostDate ?? new Date();
 				details[open] .post-item {
 					animation: none;
 				}
+				.post-line::after {
+					display: none;
+				}
+			}
+
+			@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+				.post-item:hover .post-line::after {
+					animation: suiyan-post-line-scan 260ms ease-out both;
+				}
+			}
+
+			@keyframes suiyan-post-line-scan {
+				0% {
+					opacity: 0;
+					transform: translate3d(-105%, 0, 0);
+				}
+				18% {
+					opacity: 0.9;
+				}
+				100% {
+					opacity: 0;
+					transform: translate3d(105%, 0, 0);
+				}
 			}
 		</style>
 	</head>
@@ -352,9 +397,26 @@ const lastUpdated = stats.latestPostDate ?? new Date();
 						</summary>
 						{postsByMonth[month].map((post) => (
 							<a href={`/blog/${post.id}`} class="post-item" >
-								<span class="post-title">{post.title}</span>
-								<div class="post-line"></div>
-								<time class="post-date">{formatDateMedium(post.time)}</time>
+								<span class="post-title">
+									<span class="sr-only">
+										{post.title}，{formatDateMedium(post.time)}
+									</span>
+									<span
+										aria-hidden="true"
+										data-typewriter
+										data-glitch-text="micro"
+										data-glitch-on="idle hover"
+										data-glitch-group="title"
+										data-glitch-introduce
+										data-glitch-idle-chance="0.78"
+										data-glitch-hover-chance="0.32"
+										data-glitch-cooldown="1800"
+									>{post.title}</span>
+								</span>
+								<div class="post-line" aria-hidden="true"></div>
+								<time class="post-date" datetime={post.time} aria-hidden="true">
+									{formatDateMedium(post.time)}
+								</time>
 							</a>
 						))}
 					</details>

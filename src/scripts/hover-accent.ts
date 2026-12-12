@@ -20,11 +20,13 @@ document.addEventListener(
 	'pointerover',
 	(event) => {
 		if (!(event.target instanceof Element)) return;
-		const element = event.target.closest<HTMLElement>(
-			'a, button, summary, li, .tag-item, .tag-link, .tag-badge, .project-card, .search-result-item, .site-info-copy, .ai-badge, .back-to-top, .sponsor-code',
+	const element = event.target.closest<HTMLElement>(
+			'.link-list li, a, button, summary, li, .tag-item, .tag-link, .tag-badge, .project-card, .search-result-item, .site-info-copy, .ai-badge, .back-to-top, .sponsor-code',
 		);
 		if (!element) return;
-		element.style.setProperty('--hover-accent', randomColor());
+		// 友链卡片的边框画在 li 上，随机色也要写到 li，否则 a 拿不到而回落成默认白色
+		const host = element.closest<HTMLElement>('.link-list li') ?? element;
+		host.style.setProperty('--hover-accent', randomColor());
 	},
 	{ passive: true },
 );

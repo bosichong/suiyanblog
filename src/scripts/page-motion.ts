@@ -1303,6 +1303,15 @@ async function initialiseMotion(currentPage: MotionPage) {
 					element: month,
 					reveal: () => revealFrame(month),
 				});
+				month.querySelectorAll<HTMLElement>('.post-item').forEach((item) => {
+					scenes.push({
+						element: item,
+						reveal: () => {
+							revealFrame(month);
+							animateLinkItems([item], 0, 0);
+						},
+					});
+				});
 			});
 		} else {
 			document.querySelectorAll<HTMLElement>('[data-motion-scene]').forEach((element) => {
@@ -1318,6 +1327,14 @@ async function initialiseMotion(currentPage: MotionPage) {
 							animatePageHeading(heading, 0.05 + index * 0.08),
 						);
 					},
+				});
+			});
+
+			// 文章列表（如标签页）：逐条入场 + 标题打字机型
+			document.querySelectorAll<HTMLElement>('.post-item').forEach((item) => {
+				scenes.push({
+					element: item,
+					reveal: () => animateLinkItems([item], 0, 0),
 				});
 			});
 		}

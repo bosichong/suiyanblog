@@ -33,7 +33,7 @@ import { SITE_DESCRIPTION, SITE_TITLE, SITE_AUTHOR, SPONSOR_CONFIG } from '../co
 			}
 
 			/* 正文段落样式，不影响 .page-heading 的标题区 */
-			article p {
+			article p:not(.page-heading__eyebrow):not(.page-heading__description) {
 				line-height: var(--leading-body);
 				margin-bottom: var(--space-4);
 				color: var(--text-color);
@@ -41,6 +41,11 @@ import { SITE_DESCRIPTION, SITE_TITLE, SITE_AUTHOR, SPONSOR_CONFIG } from '../co
 
 			article p:last-child {
 				margin-bottom: 0;
+			}
+
+			/* 标题区小标签保持灰色，不受正文颜色影响 */
+			article .page-heading__eyebrow {
+				color: var(--color-ink-muted);
 			}
 
 			.sponsor-copy {
@@ -397,6 +402,9 @@ import { SITE_DESCRIPTION, SITE_TITLE, SITE_AUTHOR, SPONSOR_CONFIG } from '../co
 					<details>
 						<summary>博客优化日志</summary>
 						<ul>
+							<li>
+								<strong>2026-12-12</strong> 新增 caleb_blog 友链；About 页二级标题的英文小标签统一回灰色；修好友链卡片悬停时边框不跟随随机变色的问题；首页、标签页和归档页的文章列表统一为同一套悬停与入场效果，标题、日期和中间横线会一起变色并带扫描划线，标题也与首页一样有打字机与故障微动效；把全站偏刺眼的近白色文字和图标调成更柔和的浅灰，正文与标题对比度仍在 12:1 以上。
+							</li>
 							<li>
 								<strong>2026-12-11</strong> 全站换成黑色终端主题，配色改成黑白灰加一点绿色点缀；加载动画、404 和评论区终端也跟着换了新配色；修好了图片查看页面看不清的关闭按钮；鼠标悬停时边框和链接会随机变色。
 							</li>

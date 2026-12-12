@@ -98,6 +98,7 @@ export const LINKS = [
   { site_name: '智言自语', site_url: 'https://zyzu.top/' },
   { site_name: '倦意博客', site_url: 'https://jyblog.com' },
   { site_name: "魏文超's Blog", site_url: 'https://www.weiwenchao.com/' },
+  { site_name: 'caleb_blog', site_url: 'https://caleb.is-a.dev/blog' },
 ];
 
 // 博客聚合平台
