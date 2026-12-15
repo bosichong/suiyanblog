@@ -159,7 +159,7 @@ export const PROJECTS = [
   },
   {
     name: 'python_rss_subscription',
-    description: '使用 Python 结合 feedparser 模块编写的终端私人 RSS 订阅程序。支持多源订阅、文章聚合展示、终端彩色输出，轻量简洁，适合命令行爱好者。',
+    description: '使用 Python 结合 feedparser 模块编写的图形化私人 RSS 订阅阅读器。支持多源订阅、并发采集、本地缓存、已读状态持久化与采集失败记录，单击预览即标记已读，界面简洁，适合 RSS 订阅爱好者。',
     repoUrls: [
       { label: 'GitHub', url: 'https://github.com/bosichong/python_rss_subscription' },
     ],
