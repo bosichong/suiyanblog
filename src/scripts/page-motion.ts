@@ -1303,15 +1303,6 @@ async function initialiseMotion(currentPage: MotionPage) {
 					element: month,
 					reveal: () => revealFrame(month),
 				});
-				month.querySelectorAll<HTMLElement>('.post-item').forEach((item) => {
-					scenes.push({
-						element: item,
-						reveal: () => {
-							revealFrame(month);
-							animateLinkItems([item], 0, 0);
-						},
-					});
-				});
 			});
 		} else {
 			document.querySelectorAll<HTMLElement>('[data-motion-scene]').forEach((element) => {
