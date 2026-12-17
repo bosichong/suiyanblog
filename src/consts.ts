@@ -41,7 +41,6 @@ export const SPONSOR_CONFIG = {
 export const MENU_ITEMS = [
   { name: 'Home', href: '/', icon: 'home' },
   // { name: 'Tags', href: '/tags', icon: 'tag' },
-  { name: 'Projects', href: '/projects', icon: 'folder-open' },
   { name: 'Links', href: '/links', icon: 'link-variant' },
   { name: 'About', href: '/about', icon: 'information-outline' },
 ];
@@ -287,6 +286,12 @@ export const SNS_LINKS = [
     name: 'GitHub',
     url: 'https://github.com/bosichong',
     icon: 'mdi:github'
+  },
+  {
+    name: 'Projects',
+    url: '/projects',
+    icon: 'mdi:folder-open',
+    target: '_self'
   },
   {
     name: 'Email',

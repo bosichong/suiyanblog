@@ -24,7 +24,7 @@ const today = new Date();
 		</div>
 		<div class="social-links">
 			{SNS_LINKS.map(link => (
-				<a href={link.url} target="_blank" rel="noopener noreferrer" aria-label={link.name}>
+				<a href={link.url} target={link.target || '_blank'} rel="noopener noreferrer" aria-label={link.name}>
 					<Icon name={link.icon} width={16} height={16} aria-hidden="true" />
 				</a>
 			))}

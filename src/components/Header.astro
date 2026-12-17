@@ -8,6 +8,7 @@ const pathSegments = Astro.url.pathname
 	.split('/')
 	.filter(Boolean);
 const displayPath = pathSegments.length > 0 ? `/${pathSegments.join('/')}` : '/';
+const displayPathMobile = pathSegments.length > 0 ? `/${pathSegments[pathSegments.length - 1]}` : '/';
 ---
 
 <header>
@@ -20,6 +21,7 @@ const displayPath = pathSegments.length > 0 ? `/${pathSegments.join('/')}` : '/'
 				<span class="is-maximize"></span>
 			</div>
 			<span class="window-title">{displayPath}</span>
+			<span class="window-title window-title-mobile">{displayPathMobile}</span>
 			<div class="window-actions">
 				<div class="internal-links" id="nav-menu">
 					{MENU_ITEMS.map(item => (
@@ -234,6 +236,10 @@ const displayPath = pathSegments.length > 0 ? `/${pathSegments.join('/')}` : '/'
 		}
 	}
 
+	.window-title-mobile {
+		display: none;
+	}
+
 	@media (max-width: 640px) {
 		.titlebar {
 			min-height: 38px;
@@ -246,6 +252,12 @@ const displayPath = pathSegments.length > 0 ? `/${pathSegments.join('/')}` : '/'
 		.window-controls span {
 			width: 6px;
 			height: 6px;
+		}
+		.window-title {
+			display: none;
+		}
+		.window-title-mobile {
+			display: block;
 		}
 		.internal-links a,
 		.search-link {
