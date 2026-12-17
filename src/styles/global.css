@@ -14,14 +14,14 @@
 	color-scheme: dark;
 
 	/* === 颜色：暗场纸张、冷灰白墨色、终端信号色 === */
-	--color-canvas: #0a0b0c;
-	--color-paper: #111315;
-	--color-paper-muted: #171a1c;
+	--color-canvas: #000000;
+	--color-paper: #1e1e1e;
+	--color-paper-muted: #2c2c2e;
 	--color-ink: #cfd5d9;
 	--color-ink-soft: #98a0a6;
 	--color-ink-muted: #767d83;
-	--color-rule: #282d31;
-	--color-rule-soft: #1d2225;
+	--color-rule: #3a3a3c;
+	--color-rule-soft: #2c2c2e;
 	--color-accent: #b3bbc1;
 	--color-accent-strong: #e2e7ea;
 	--color-accent-soft: #1f2427;
@@ -82,21 +82,21 @@
 	--radius-pill: 999px;
 
 	/* === 阴影与动效 === */
-	--shadow-paper: 0 1px 0 #1d2225, 0 24px 60px rgba(0, 0, 0, 0.55);
+	--shadow-paper: 0 1px 0 rgba(255, 255, 255, 0.06), 0 24px 60px rgba(0, 0, 0, 0.6);
 	--shadow-control: 0 2px 10px rgba(0, 0, 0, 0.55);
-	--shadow-overlay: 0 28px 80px rgba(0, 0, 0, 0.7);
+	--shadow-overlay: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(0, 0, 0, 0.55);
 	--duration-fast: 140ms;
 	--duration-base: 220ms;
 	--duration-slow: 320ms;
-	--glitch-red: #ff5f56;
+	--glitch-red: #ff5f57;
 	--glitch-cyan: #3ecf8e;
-	--glitch-amber: #e8b339;
+	--glitch-amber: #febc2e;
 	--glitch-magenta: #e678c8;
 	--glitch-violet: #9a82ff;
 	--glitch-blue: #5ca0ff;
-	--terminal-signal: #3ecf8e;
-	--terminal-signal-soft: rgba(62, 207, 142, 0.1);
-	--terminal-signal-line: rgba(62, 207, 142, 0.28);
+	--terminal-signal: #30d158;
+	--terminal-signal-soft: rgba(48, 209, 88, 0.12);
+	--terminal-signal-line: rgba(48, 209, 88, 0.3);
 	--glitch-duration-micro: 150ms;
 	--glitch-duration-rgb: 190ms;
 	--glitch-duration-page: 280ms;
@@ -109,7 +109,7 @@
 	/* === 兼容别名：逐步供现有组件迁移 === */
 	--bg: var(--color-canvas);
 	--bg-soft: var(--color-paper-muted);
-	--bg-overlay: #1c2023;
+	--bg-overlay: #2c2c2e;
 	--text: var(--color-ink);
 	--text-soft: var(--color-ink-soft);
 	--text-muted: var(--color-ink-muted);
@@ -147,7 +147,7 @@ body {
 	text-align: left;
 	background-color: var(--color-canvas);
 	background-image:
-		linear-gradient(rgba(10, 11, 12, 0.82), rgba(13, 15, 17, 0.88)),
+		linear-gradient(rgba(0, 0, 0, 0.86), rgba(18, 18, 20, 0.9)),
 		url("/assets/stardust.png");
 	word-wrap: break-word;
 	overflow-wrap: break-word;
@@ -162,43 +162,40 @@ body {
 }
 
 main {
+	flex: 1 0 auto;
 	width: var(--content-width);
 	max-width: calc(100% - 2em);
-	margin: auto;
+	margin: 0 auto;
 	padding: var(--space-12) var(--space-4);
 }
 
-/* === 纸张布局：灰底 + 居中白色圆角卡片 === */
+/* === 页面布局：终端窗口 === */
 .app-layout {
 	min-height: 100vh;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	padding: var(--space-8) var(--space-5);
+	padding: var(--space-6) var(--space-4);
 }
 
 .main-container {
 	position: relative;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
 	width: 100%;
-	max-width: var(--shell-width);
+	max-width: calc(var(--content-width) + 2 * var(--space-4));
+	min-height: calc(100vh - 2 * var(--space-6));
 	background: var(--color-paper);
-	border: 1px solid var(--border);
-	border-radius: var(--radius-square);
-	box-shadow: var(--shadow-paper);
+	border: 1px solid var(--color-rule);
+	border-radius: 12px;
+	box-shadow: var(--shadow-overlay);
 	overflow: hidden;
-}
-
-html.motion-active .main-container {
-	border-color: transparent;
 }
 
 html.motion-loading,
 html.motion-loading body {
 	overflow: hidden;
-}
-
-html.motion-active.motion-shell-drawn .main-container {
-	border-color: var(--border);
 }
 
 .main-container.is-motion-impact {
@@ -623,12 +620,10 @@ hr::before {
 		line-height: var(--leading-body);
 	}
 	.app-layout {
-		padding: 0;
+		padding: var(--space-3);
 	}
 	.main-container {
-		border: none;
-		border-radius: 0;
-		box-shadow: none;
+		min-height: calc(100vh - 2 * var(--space-3));
 	}
 	main {
 		padding: var(--page-gutter);

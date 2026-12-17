@@ -5,7 +5,6 @@
 	role="status"
 	aria-live="polite"
 	aria-label="页面正在加载"
-	aria-hidden="true"
 >
 	<div class="suiyan-loader__window">
 		<div class="suiyan-loader__chrome">
@@ -53,20 +52,10 @@
 		place-items: center;
 		padding: 24px;
 		background:
-			radial-gradient(circle at 50% 42%, rgba(62, 207, 142, 0.05), transparent 44%),
-			rgba(10, 11, 12, 0.94);
-		opacity: 0;
-		visibility: hidden;
-		pointer-events: none;
-		transition:
-			opacity var(--duration-slow) ease,
-			visibility var(--duration-slow) ease;
-	}
-
-	.suiyan-loader.is-active {
-		opacity: 1;
-		visibility: visible;
-		pointer-events: auto;
+			radial-gradient(circle at 50% 42%, rgba(10, 132, 255, 0.06), transparent 44%),
+			rgba(0, 0, 0, 0.78);
+		backdrop-filter: blur(10px);
+		transition: opacity 640ms ease, visibility 640ms ease;
 	}
 
 	.suiyan-loader.is-leaving {
@@ -86,14 +75,11 @@
 		color: var(--color-ink);
 		transform-origin: top left;
 		will-change: transform, opacity;
-	}
-
-	.suiyan-loader.is-active .suiyan-loader__window {
-		animation: suiyan-loader-arrive var(--duration-slow) var(--ease-standard);
+		animation: suiyan-loader-arrive 760ms cubic-bezier(0.16, 1, 0.3, 1);
 	}
 
 	.suiyan-loader.is-leaving .suiyan-loader__window {
-		animation: suiyan-loader-leave var(--duration-slow) var(--ease-exit) forwards;
+		animation: suiyan-loader-leave 640ms cubic-bezier(0.4, 0, 1, 1) forwards;
 	}
 
 	.suiyan-loader__chrome {
@@ -222,7 +208,7 @@
 
 	.suiyan-loader__line.is-result {
 		color: var(--color-accent-strong);
-		text-shadow: 0 0 12px rgba(62, 207, 142, 0.18);
+		text-shadow: 0 0 12px rgba(48, 209, 88, 0.18);
 	}
 
 	.suiyan-loader__line.is-typing::after {
@@ -391,22 +377,14 @@
 		const loader = document.querySelector('[data-page-loader]');
 		if (!loader) return;
 
-		const shouldAlwaysShow =
-			document.body.dataset.pageLoaderShow === 'always';
-		const minimumVisibleDuration = shouldAlwaysShow ? 1000 : 0;
-		loader.dataset.minimumVisibleDuration = String(minimumVisibleDuration);
-		loader.dataset.startedAt = String(performance.now());
-
 		try {
 			const glitchArrival = Number(
 				window.sessionStorage.getItem('suiyan:glitch-arrival') ?? 0,
 			);
 			if (Date.now() - glitchArrival < 2000) {
 				window.sessionStorage.removeItem('suiyan:glitch-arrival');
-				if (!shouldAlwaysShow) {
-					loader.remove();
-					return;
-				}
+				loader.remove();
+				return;
 			}
 		} catch {
 			// sessionStorage 不可用时继续使用正常加载器。
@@ -434,75 +412,14 @@
 		const footer = loader.querySelector('[data-terminal-footer]');
 		if (!output || !status || !footer) return;
 
-		const SHOW_DELAY = 150;
-		let resourcesReady = false;
-		let playbackStopped = false;
-		let generation = 0;
-		let showTimer;
-		let pageBusyObserver;
-		const playbackTimers = new Set();
-		const playbackResolvers = new Map();
+		loader.dataset.startedAt = String(performance.now());
+		const runId = 1;
 		const wait = (milliseconds) =>
-			new Promise((resolve) => {
-				const timer = window.setTimeout(() => {
-					playbackTimers.delete(timer);
-					playbackResolvers.delete(timer);
-					resolve();
-				}, milliseconds);
-				playbackTimers.add(timer);
-				playbackResolvers.set(timer, resolve);
-			});
+			new Promise((resolve) => window.setTimeout(resolve, milliseconds));
 		const canContinue = (currentRunId) =>
-			!playbackStopped &&
-			!resourcesReady &&
 			loader.isConnected &&
 			!loader.classList.contains('is-leaving') &&
-			currentRunId === generation;
-
-		const stopPlayback = () => {
-			playbackStopped = true;
-			generation += 1;
-			if (showTimer !== undefined) {
-				window.clearTimeout(showTimer);
-				showTimer = undefined;
-			}
-			playbackTimers.forEach((timer) => {
-				window.clearTimeout(timer);
-				playbackResolvers.get(timer)?.();
-			});
-			playbackTimers.clear();
-			playbackResolvers.clear();
-			pageBusyObserver?.disconnect();
-			pageBusyObserver = undefined;
-			setPageBusy(false);
-		};
-
-		const setPageBusy = (busy) => {
-			const appLayout = document.querySelector('.app-layout');
-			if (!(appLayout instanceof HTMLElement)) return false;
-			appLayout.inert = busy;
-			if (busy) {
-				appLayout.setAttribute('aria-busy', 'true');
-			} else {
-				appLayout.removeAttribute('aria-busy');
-			}
-			return true;
-		};
-
-		const watchPageBusy = () => {
-			if (setPageBusy(true)) return;
-			pageBusyObserver = new MutationObserver(() => {
-				if (!setPageBusy(true)) return;
-				pageBusyObserver?.disconnect();
-				pageBusyObserver = undefined;
-			});
-			pageBusyObserver.observe(document.body, {
-				childList: true,
-				subtree: true,
-			});
-		};
-
-		watchPageBusy();
+			currentRunId === runId;
 
 		const createLine = (className = '') => {
 			const line = document.createElement('div');
@@ -648,62 +565,13 @@
 			return true;
 		};
 
-		const loop = async () => {
-			while (!resourcesReady && !playbackStopped) {
-				const runId = ++generation;
-				const completed = await play(runId);
-				if (!completed || !canContinue(runId)) return;
-				await wait(260);
-			}
+		const run = async () => {
+			const completed = await play(runId);
+			if (!completed || !canContinue(runId)) return;
+			loader.dataset.cycleComplete = 'true';
+			loader.dispatchEvent(new CustomEvent('suiyan:loader-cycle-complete'));
 		};
 
-		const handleResourcesReady = (event) => {
-			if (resourcesReady) return;
-			resourcesReady = true;
-			stopPlayback();
-			const detail = event instanceof CustomEvent ? event.detail : undefined;
-			status.textContent = detail?.timedOut
-				? '核心资源加载超时，继续绘制'
-				: detail?.degraded
-					? '部分资源异常，继续绘制'
-					: '核心资源已就绪';
-			footer.textContent = 'agent ready · begin drawing';
-		};
-
-		window.addEventListener('suiyan:core-resources-ready', handleResourcesReady, {
-			once: true,
-		});
-
-		if (window.__suiyanCoreResourcesReady) {
-			handleResourcesReady(
-				new CustomEvent('suiyan:core-resources-ready', {
-					detail: window.__suiyanCoreResourcesReady,
-				}),
-			);
-			return;
-		}
-
-		const showLoader = () => {
-			if (resourcesReady || playbackStopped) return;
-			loader.classList.add('is-active');
-			loader.setAttribute('aria-hidden', 'false');
-			window.requestAnimationFrame(() => {
-				window.requestAnimationFrame(() => {
-					if (loader.isConnected) {
-						loader.dataset.visibleAt = String(performance.now());
-					}
-				});
-			});
-			void loop();
-		};
-
-		if (shouldAlwaysShow) {
-			showLoader();
-		} else {
-			showTimer = window.setTimeout(() => {
-				showTimer = undefined;
-				showLoader();
-			}, SHOW_DELAY);
-		}
+		void run();
 	})();
 </script>

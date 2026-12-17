@@ -11,77 +11,87 @@ const today = new Date();
 ---
 
 <footer data-motion-footer>
-	<div class="footer-content">
+	<div class="footer-bar">
+		<div class="footer-copy">
+			<p class="footer-text">
+				<span
+					class="copyright"
+					data-typewriter={typewriter || undefined}
+					data-typewriter-reserve={typewriter || undefined}
+				>&copy; 2017-{today.getFullYear()} {SITE_TITLE_EN}</span>
+			</p>
+			<p class="footer-note">服务器还在喘气，站长还在写。</p>
+		</div>
 		<div class="social-links">
 			{SNS_LINKS.map(link => (
 				<a href={link.url} target="_blank" rel="noopener noreferrer" aria-label={link.name}>
-					<Icon name={link.icon} width={20} height={20} aria-hidden="true" />
+					<Icon name={link.icon} width={16} height={16} aria-hidden="true" />
 				</a>
 			))}
 		</div>
-		<p class="footer-text">
-			<span
-				class="copyright"
-				data-typewriter={typewriter || undefined}
-				data-typewriter-reserve={typewriter || undefined}
-			>&copy; 2017-{today.getFullYear()} {SITE_TITLE_EN}</span>
-		</p>
-		<p class="footer-note">服务器还在喘气，站长还在写。</p>
 	</div>
 	<script data-goatcounter="https://suiyan.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
 </footer>
 <style>
 	footer {
-		padding: var(--space-10) var(--space-4) var(--space-16);
-		background: transparent;
+		width: 100%;
+		margin: 0;
+		padding: 0;
+		background: var(--color-paper-muted);
 		color: var(--color-ink-muted);
-		text-align: center;
+		text-align: left;
 	}
-	.footer-content {
+	.footer-bar {
 		display: flex;
-		flex-direction: column;
 		align-items: center;
-		gap: var(--space-4);
+		justify-content: space-between;
+		gap: var(--space-3) var(--space-5);
+		flex-wrap: wrap;
+		padding: 9px 14px;
+		border-top: 1px solid var(--color-rule);
+		background: var(--color-paper-muted);
+	}
+	.footer-copy {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+		min-width: 0;
+	}
+	.footer-text,
+	.footer-note {
+		margin: 0;
+		font-family: var(--font-mono);
+		font-size: 10px;
+		line-height: 1.5;
+		letter-spacing: 0.03em;
+	}
+	.footer-note {
+		color: var(--color-ink-muted);
+		font-style: italic;
 	}
 	.social-links {
 		display: flex;
-		justify-content: center;
 		align-items: center;
-		gap: var(--space-1);
+		gap: 2px;
+		margin-left: auto;
 	}
 	.social-links a {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		width: var(--touch-target);
-		height: var(--touch-target);
+		width: 28px;
+		height: 28px;
 		text-decoration: none;
 		color: var(--color-ink-muted);
-		border-radius: var(--radius-pill);
+		border-radius: var(--radius-control);
 		transition:
 			color var(--duration-fast) ease,
 			background-color var(--duration-fast) ease;
 	}
 	.social-links a:hover {
-		background: var(--accent-soft);
+		background: var(--color-paper);
 		color: var(--hover-accent);
-	}
-	.footer-text {
-		margin: 0;
-		font-size: var(--text-small);
-		line-height: var(--leading-ui);
-		text-align: center;
-		text-indent: 0;
-		letter-spacing: 0.02em;
-	}
-	.footer-note {
-		margin: calc(var(--space-2) * -1) 0 0;
-		color: var(--color-ink-muted);
-		font-size: var(--text-caption);
-		font-style: italic;
-		line-height: var(--leading-ui);
-		text-align: center;
 	}
 	.footer-text a {
 		text-decoration: none;
@@ -90,5 +100,21 @@ const today = new Date();
 	}
 	.footer-text a:hover {
 		color: var(--hover-accent);
+	}
+	@media (max-width: 640px) {
+		.footer-bar {
+			align-items: flex-start;
+			padding: 8px 12px;
+		}
+		.footer-text,
+		.footer-note {
+			font-size: 9px;
+			letter-spacing: 0.02em;
+		}
+		.footer-copy {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 2px;
+		}
 	}
 </style>

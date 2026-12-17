@@ -2,23 +2,35 @@
 import { MENU_ITEMS } from '../consts';
 import HeaderLink from './HeaderLink.astro';
 import { Icon } from 'astro-icon/components';
+
+const pathSegments = Astro.url.pathname
+	.replace(import.meta.env.BASE_URL, '')
+	.split('/')
+	.filter(Boolean);
+const displayPath = pathSegments.length > 0 ? `/${pathSegments.join('/')}` : '/';
 ---
 
 <header>
 	<a href="#main" class="skip-link">Skip to main content</a>
 	<nav>
-		<div class="nav-inner">
-			<div class="nav-left">
-				<a href="/search" class="search-link" aria-label="搜索" title="搜索" data-motion-nav-item>
-					<Icon name="mdi:magnify" width={18} height={18} aria-hidden="true" />
-				</a>
+		<div class="titlebar">
+			<div class="window-controls" aria-hidden="true">
+				<span class="is-close"></span>
+				<span class="is-minimize"></span>
+				<span class="is-maximize"></span>
 			</div>
-			<div class="internal-links" id="nav-menu">
-				{MENU_ITEMS.map(item => (
-					<HeaderLink href={item.href} aria-label={item.name} title={item.name} data-motion-nav-item>
-						<Icon name={`mdi:${item.icon}`} width={20} height={20} aria-hidden="true" />
-					</HeaderLink>
-				))}
+			<span class="window-title">{displayPath}</span>
+			<div class="window-actions">
+				<div class="internal-links" id="nav-menu">
+					{MENU_ITEMS.map(item => (
+						<HeaderLink href={item.href} aria-label={item.name} title={item.name} data-motion-nav-item>
+							<Icon name={`mdi:${item.icon}`} width={19} height={19} aria-hidden="true" />
+						</HeaderLink>
+					))}
+				</div>
+				<a href="/search" class="search-link" aria-label="搜索" title="搜索" data-motion-nav-item>
+					<Icon name="mdi:magnify" width={20} height={20} aria-hidden="true" />
+				</a>
 			</div>
 		</div>
 	</nav>
@@ -61,8 +73,11 @@ import { Icon } from 'astro-icon/components';
 </script>
 <style>
 	header {
+		width: 100%;
 		margin: 0;
-		padding: 0 var(--space-4);
+		padding: 0;
+		border-bottom: 1px solid var(--color-rule);
+		background: var(--color-paper-muted);
 	}
 	nav {
 		position: relative;
@@ -70,98 +85,103 @@ import { Icon } from 'astro-icon/components';
 		justify-content: center;
 		align-items: center;
 	}
-	.nav-inner {
-		position: relative;
+	.titlebar {
 		width: 100%;
-		max-width: var(--content-width);
-		min-height: var(--touch-target);
+		min-height: 42px;
 		display: flex;
-		justify-content: flex-start;
+		align-items: center;
+		gap: var(--space-4);
+		padding: 0 14px;
+	}
+	.window-controls {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		flex-shrink: 0;
+	}
+	.window-controls span {
+		display: block;
+		width: 7px;
+		height: 7px;
+		border: 1px solid var(--color-rule);
+		border-radius: var(--radius-pill);
+		background: transparent;
+	}
+	.window-controls .is-close {
+		background: #ff5f57;
+		border-color: #e0443e;
+	}
+	.window-controls .is-minimize {
+		background: #febc2e;
+		border-color: #dea123;
+	}
+	.window-controls .is-maximize {
+		background: #28c840;
+		border-color: #1aab29;
+	}
+	.window-title {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		color: var(--color-ink-muted);
+		font-family: var(--font-mono);
+		font-size: 12px;
+		line-height: 1;
+		letter-spacing: 0.02em;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.window-actions {
+		display: flex;
 		align-items: center;
 		gap: var(--space-1);
-	}
-	.nav-left {
-		position: absolute;
-		right: 0;
-		top: 50%;
-		transform: translateY(-50%);
-		display: flex;
-		align-items: center;
-		gap: 0.25rem;
-		z-index: 10;
+		flex-shrink: 0;
 	}
 	nav a {
 		color: var(--nav-text);
 		text-decoration: none;
 	}
-	.internal-links a {
-		position: relative;
-		width: var(--touch-target);
-		height: var(--touch-target);
-		justify-content: center;
-		border-bottom: 1px solid transparent;
-		transition:
-			color var(--duration-fast) ease,
-			border-color var(--duration-fast) ease,
-			background-color var(--duration-fast) ease;
-		display: inline-flex;
+	.internal-links {
+		display: flex;
+		gap: 0.125rem;
 		align-items: center;
 	}
-	.internal-links a:hover {
+	.internal-links a,
+	.search-link {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 34px;
+		height: 34px;
+		border-radius: var(--radius-control);
+		transition:
+			color var(--duration-fast) ease,
+			background-color var(--duration-fast) ease;
+	}
+	.internal-links a:hover,
+	.search-link:hover {
+		background-color: var(--color-paper);
 		color: var(--hover-accent);
 	}
 	.internal-links a.active {
 		color: var(--accent-dark);
 	}
-	.internal-links a::after {
+	.internal-links a.active::after {
 		content: "";
 		position: absolute;
-		left: 10px;
-		right: 10px;
-		bottom: 7px;
+		left: 8px;
+		right: 8px;
+		bottom: 3px;
 		height: 1px;
 		background: currentColor;
-		transform: scaleX(0);
-		transform-origin: left center;
-		transition: transform var(--duration-base) var(--ease-standard);
-	}
-	.internal-links a.active::after {
 		transform: scaleX(1);
 		animation: suiyan-nav-line-in 280ms var(--ease-standard);
 	}
-	.internal-links {
-		display: flex;
-		gap: var(--space-1);
-		align-items: center;
-	}
-	.search-link {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: var(--touch-target);
-		height: var(--touch-target);
-		border-radius: var(--radius-pill);
-		color: var(--nav-text);
-		transition:
-			background-color var(--duration-fast) ease,
-			color var(--duration-fast) ease;
-	}
-	.search-link:hover {
-		background-color: var(--accent-soft);
-		color: var(--hover-accent);
-	}
-	.search-link:focus-visible {
+	.search-link:focus-visible,
+	.internal-links a:focus-visible {
 		outline: var(--focus-ring);
 		outline-offset: 2px;
-	}
-	/* Mobile */
-	@media (max-width: 900px) {
-		.nav-left {
-			position: static;
-			transform: none;
-			order: 1;
-			margin-left: auto;
-		}
 	}
 
 	/* Skip link styles */
@@ -214,9 +234,28 @@ import { Icon } from 'astro-icon/components';
 		}
 	}
 
+	@media (max-width: 640px) {
+		.titlebar {
+			min-height: 38px;
+			gap: var(--space-3);
+			padding: 0 12px;
+		}
+		.window-controls {
+			gap: 6px;
+		}
+		.window-controls span {
+			width: 6px;
+			height: 6px;
+		}
+		.internal-links a,
+		.search-link {
+			width: 32px;
+			height: 32px;
+		}
+	}
+
 	@media (prefers-reduced-motion: reduce) {
-		.internal-links a::after {
-			transition: none;
+		.internal-links a.active::after {
 			animation: none;
 		}
 	}
