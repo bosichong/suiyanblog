@@ -118,6 +118,7 @@ export const BLOG_AGGREGATIONS = [
   { site_name: 'Blogosphere', site_url: 'https://blogosphere.app/' },
   { site_name: 'PersonalSit.es', site_url: 'https://personalsit.es/' },
   { site_name: 'Bear Blog', site_url: 'https://bearblog.dev/discover/' },
+  { site_name: '聚合阅读', site_url: 'https://lilog.cn/is/index.php' },
 ];
 
 // 开源项目列表
