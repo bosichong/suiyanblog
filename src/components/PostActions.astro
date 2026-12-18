@@ -13,6 +13,10 @@ const { postId, postPath, commentsEnabled = true } = Astro.props;
 // 将配置序列化为 JSON 供客户端使用
 const commentsConfig = JSON.stringify(COMMENTS_CONFIG);
 const showComments = !COMMENTS_CONFIG.disabled && commentsEnabled;
+// 根据关闭来源选择对应的提示文案：全站关闭优先，否则为单篇文章关闭
+const closedNotice = COMMENTS_CONFIG.disabled
+	? COMMENTS_CONFIG.closedNotices.siteWide
+	: COMMENTS_CONFIG.closedNotices.post;
 ---
 
 <div
@@ -22,9 +26,10 @@ const showComments = !COMMENTS_CONFIG.disabled && commentsEnabled;
 	data-post-path={postPath}
 	data-config={commentsConfig}
 	data-comments-closed={showComments ? 'false' : 'true'}
-	aria-busy="true"
+	aria-busy={showComments ? 'true' : 'false'}
 >
 	<div class="comment-content" id="comment-content">
+		{showComments && (
 		<div
 			class="comment-terminal"
 			data-comment-loader
@@ -81,10 +86,11 @@ const showComments = !COMMENTS_CONFIG.disabled && commentsEnabled;
 				)
 			}
 		</div>
+		)}
 		{showComments && <div class="comment-app" id="twikoo-comment" hidden></div>}
 		{
 			!showComments && (
-				<div class="comment-unavailable comment-lost" data-comment-lost role="alert" hidden>
+				<div class="comment-unavailable comment-lost" data-comment-lost role="alert">
 					<Icon
 						name="mdi:comment-off-outline"
 						width={22}
@@ -93,10 +99,8 @@ const showComments = !COMMENTS_CONFIG.disabled && commentsEnabled;
 						class="comment-unavailable-icon"
 					/>
 					<div>
-						<p class="comment-unavailable-title">评论数据已经被黑，数据丢失。</p>
-						<p class="comment-unavailable-description">
-							评论系统当前处于关闭状态，数据恢复任务已终止。
-						</p>
+						<p class="comment-unavailable-title">{closedNotice.title}</p>
+						<p class="comment-unavailable-description">{closedNotice.description}</p>
 					</div>
 				</div>
 			)

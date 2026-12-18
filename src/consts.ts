@@ -318,5 +318,18 @@ export const COMMENTS_CONFIG = {
   twikoo: {
     envId: 'https://twikoo.suiyan.cc/.netlify/functions/twikoo',
   },
+  // 评论关闭时的提示文案：全站关闭与单篇文章关闭分别配置，便于单独修改
+  closedNotices: {
+    // 全站关闭（COMMENTS_CONFIG.disabled = true）时展示
+    siteWide: {
+      title: '评论功能已关闭',
+      description: '本站暂不开放评论。',
+    },
+    // 单篇文章关闭（frontmatter 中 comments: false）时展示
+    post: {
+      title: '评论功能已关闭',
+      description: '本篇文章暂不开放评论。',
+    },
+  },
 };
 
