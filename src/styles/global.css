@@ -147,8 +147,7 @@ body {
 	text-align: left;
 	background-color: var(--color-canvas);
 	background-image:
-		linear-gradient(rgba(0, 0, 0, 0.86), rgba(18, 18, 20, 0.9)),
-		url("/assets/stardust.png");
+		linear-gradient(rgba(0, 0, 0, 0.86), rgba(18, 18, 20, 0.9));
 	word-wrap: break-word;
 	overflow-wrap: break-word;
 	color: var(--text-color);
