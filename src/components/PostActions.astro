@@ -35,7 +35,7 @@ const closedNotice = COMMENTS_CONFIG.disabled
 			data-comment-loader
 			role="status"
 			aria-live="polite"
-			aria-label="AI Agent 正在恢复评论数据"
+			aria-label="正在连接评论数据服务器"
 		>
 			<div class="suiyan-loader__window comment-terminal__window">
 				<div class="suiyan-loader__chrome">
@@ -44,7 +44,7 @@ const closedNotice = COMMENTS_CONFIG.disabled
 						<span class="is-yellow"></span>
 						<span class="is-green"></span>
 					</div>
-					<span class="suiyan-loader__title">suiyan://comment-recovery</span>
+					<span class="suiyan-loader__title">suiyan://comment-connect</span>
 					<span class="suiyan-loader__live" data-comment-live>AI</span>
 				</div>
 				<div class="suiyan-loader__body">
@@ -56,7 +56,7 @@ const closedNotice = COMMENTS_CONFIG.disabled
 					<div class="suiyan-loader__agent">
 						<span class="suiyan-loader__agent-mark">AI</span>
 						<span data-comment-terminal-status>
-							AI Agent 正在夺回并修复评论数据
+							正在连接评论数据服务器，数据加载可能较慢
 						</span>
 						<span class="suiyan-loader__typing" aria-hidden="true">
 							<i></i>
@@ -67,7 +67,7 @@ const closedNotice = COMMENTS_CONFIG.disabled
 				</div>
 				<div class="suiyan-loader__footer">
 					<span>suiyan.cc / comments</span>
-					<span data-comment-terminal-footer>recovery in progress</span>
+					<span data-comment-terminal-footer>connecting · please wait</span>
 				</div>
 			</div>
 			{
@@ -80,7 +80,7 @@ const closedNotice = COMMENTS_CONFIG.disabled
 					>
 						<strong>评论数据暂时无法加载</strong>
 						<p>
-							AI agent 与黑客争夺激烈，导致数据暂时无法加载，请过段时间再来猛烈刷新试试。
+							评论数据服务器响应较慢，数据暂时无法加载，请过段时间再来刷新试试。
 						</p>
 					</div>
 				)
@@ -530,12 +530,12 @@ const closedNotice = COMMENTS_CONFIG.disabled
 			const playbackStartedAt = performance.now();
 			attempt += 1;
 			output.replaceChildren();
-			status.textContent = 'AI Agent 正在从黑客手中夺回并修复评论数据';
-			footer.textContent = `recovery attempt ${attempt} · comments offline`;
+			status.textContent = '正在连接评论数据服务器，数据加载可能较慢，请耐心等待';
+			footer.textContent = `connecting attempt ${attempt} · please wait`;
 
 			if (
 				!(await typeLine(
-					`$ ai-agent --recover ./comments/${postId}`,
+					`$ suiyan --connect ./comments/${postId}`,
 					'is-command',
 					7,
 					runId,
@@ -547,7 +547,7 @@ const closedNotice = COMMENTS_CONFIG.disabled
 
 			if (
 				!appendLine(
-					'> [boot] 评论数据回收入口已启动，正在建立安全隧道',
+					'> [net] 正在连接评论数据服务器，建立安全通道',
 					'is-agent',
 					runId,
 				)
@@ -556,15 +556,15 @@ const closedNotice = COMMENTS_CONFIG.disabled
 			}
 			await wait(100);
 
-			if (!(await typeLine('$ scan --target comments --mode deep', 'is-command', 6, runId))) {
+			if (!(await typeLine('$ handshake --with comments-db', 'is-command', 6, runId))) {
 				return false;
 			}
 			await wait(80);
 
 			const scanSteps: Array<[string, string]> = [
-				['[scan] COMMENT_GET', '异常流量已定位'],
-				['[scan] comment-index', '篡改写入者已锁定'],
-				['[scan] reply-tree', '完整性缺口已标记'],
+				['[net] TCP 连接', '通道已建立'],
+				['[net] TLS 握手', '加密通道就绪'],
+				['[net] 身份验证', '访问令牌已签发'],
 			];
 
 			for (const [task, result] of scanSteps) {
@@ -581,10 +581,10 @@ const closedNotice = COMMENTS_CONFIG.disabled
 			}
 
 			const scanData: Array<[string, string]> = [
-				['[data] comments', '1,284 records / 34 orphan nodes'],
-				['[data] replies', '6,912 links / 3 malformed threads'],
-				['[data] submit-form', '14 fields / 1 unsafe handler'],
-				['[data] snapshot', 'sha256 9f3c:7a21 / mismatch'],
+				['[load] comments', '2,048 条评论加载中'],
+				['[load] replies', '6,912 条回复加载中'],
+				['[load] submit-form', '14 个字段待加载'],
+				['[load] snapshot', '数据快照校验中'],
 			];
 
 			for (const [label, value] of scanData) {
@@ -602,7 +602,7 @@ const closedNotice = COMMENTS_CONFIG.disabled
 
 			if (
 				!(await typeLine(
-					'$ cat ./recovery/comment-guard.ts',
+					'$ cat ./loader/comment-stream.ts',
 					'is-command',
 					6,
 					runId,
@@ -612,23 +612,23 @@ const closedNotice = COMMENTS_CONFIG.disabled
 			}
 			await wait(80);
 
-			const recoveryCode = [
-				'const snapshot = await vault.scan({',
+			const loadingCode = [
+				'const stream = await db.connect({',
 				"  target: 'comments',",
-				"  mode: 'deep',",
-				"  include: ['content', 'form', 'auth'],",
+				"  mode: 'patient',",
+				'  onProgress: report,',
 				'});',
-				'const sealed = await shield.restore(snapshot);',
+				'const data = await stream.fetch();',
 			];
 
-			for (const code of recoveryCode) {
+			for (const code of loadingCode) {
 				if (!appendLine(code, 'is-code', runId)) return false;
 				await wait(45);
 			}
 
 			if (
 				!appendLine(
-					'> [battle] 黑客正在覆写提交接口，AI Agent 已建立隔离围栏',
+					'> [wait] 数据正在赶来路上，请稍安勿躁 🐌',
 					'is-agent',
 					runId,
 				)
@@ -639,7 +639,7 @@ const closedNotice = COMMENTS_CONFIG.disabled
 
 			if (
 				!(await typeLine(
-					'$ isolate --pid 0x7F3A --lock comments',
+					'$ stream --comments --mode patient',
 					'is-command',
 					6,
 					runId,
@@ -650,9 +650,9 @@ const closedNotice = COMMENTS_CONFIG.disabled
 			await wait(90);
 
 			const defenseSteps: Array<[string, string]> = [
-				['[shield] rogue-writer', '恶意进程已隔离'],
-				['[shield] injected-script.js', '执行链已阻断'],
-				['[lock] COMMENT_SUBMIT', '提交接口权限已夺回'],
+				['[load] comment-content', '评论内容已到达'],
+				['[load] submit-form', '提交表单已就绪'],
+				['[load] avatar/reply/pagination', '派生数据已同步'],
 			];
 
 			for (const [task, result] of defenseSteps) {
@@ -669,9 +669,9 @@ const closedNotice = COMMENTS_CONFIG.disabled
 			}
 
 			const battleTelemetry: Array<[string, string]> = [
-				['[telemetry] packet-rate', '18,442 req/s'],
-				['[telemetry] blocked-writes', '7'],
-				['[telemetry] COMMENT_SUBMIT', 'owner -> suiyan'],
+				['[wait] progress', '68% … 稳步推进'],
+				['[wait] latency', '稍慢，但值得等待'],
+				['[wait] thanks', '感谢你的耐心 ⏳'],
 			];
 
 			for (const [label, value] of battleTelemetry) {
@@ -689,7 +689,7 @@ const closedNotice = COMMENTS_CONFIG.disabled
 
 			if (
 				!appendLine(
-					'> [battle] 对方尝试回滚补丁，只读验证快照已启用',
+					'> [wait] 数据正在稳步加载，请继续耐心等待',
 					'is-agent',
 					runId,
 				)
@@ -700,7 +700,7 @@ const closedNotice = COMMENTS_CONFIG.disabled
 
 			if (
 				!(await typeLine(
-					'$ repair --rebuild content,form,auth',
+					'$ render --comments --ready',
 					'is-command',
 					6,
 					runId,
@@ -711,9 +711,9 @@ const closedNotice = COMMENTS_CONFIG.disabled
 			await wait(90);
 
 			const repairSteps: Array<[string, string]> = [
-				['[repair] comment-content', '内容已消毒并恢复'],
-				['[repair] submit-form', '字段与校验已重建'],
-				['[repair] avatar/reply/pagination', '派生索引已修复'],
+				['[render] comment-content', '评论内容渲染中'],
+				['[render] submit-form', '提交表单渲染中'],
+				['[render] avatar/reply/pagination', '界面元素渲染中'],
 			];
 
 			for (const [task, result] of repairSteps) {
@@ -731,7 +731,7 @@ const closedNotice = COMMENTS_CONFIG.disabled
 
 			if (
 				!appendLine(
-					'> [verify] 正在校验评论内容、提交表单与鉴权链路',
+					'> [render] 即将完成渲染，评论区马上就好',
 					'is-agent',
 					runId,
 				)
@@ -741,7 +741,7 @@ const closedNotice = COMMENTS_CONFIG.disabled
 			await wait(140);
 
 			const verifySteps: Array<[string, string]> = [
-				['[verify] security-hash', '数据签名一致'],
+				['[verify] data integrity', '数据完整'],
 				['[verify] content + form', '等待界面握手'],
 			];
 
@@ -760,7 +760,7 @@ const closedNotice = COMMENTS_CONFIG.disabled
 
 			if (
 				!appendLine(
-					'> AI Agent 已夺回控制权，评论区即将恢复',
+					'> 数据加载完成，评论区即将呈现 🎉',
 					'is-result',
 					runId,
 				)
@@ -771,8 +771,8 @@ const closedNotice = COMMENTS_CONFIG.disabled
 
 			const elapsed = performance.now() - playbackStartedAt;
 			if (attempt === 1 && elapsed < COMMENT_RECOVERY_MIN_DURATION) {
-				status.textContent = '第一轮数据回收完成，正在确认最终安全状态';
-				footer.textContent = 'minimum playback guard · securing handshake';
+				status.textContent = '第一轮数据加载完成，正在确认最终状态';
+				footer.textContent = 'minimum playback guard · securing connection';
 				await wait(COMMENT_RECOVERY_MIN_DURATION - elapsed);
 			}
 			await wait(120);
@@ -824,8 +824,8 @@ const closedNotice = COMMENTS_CONFIG.disabled
 			}
 
 			output.replaceChildren();
-			status.textContent = '评论数据夺回成功，正在恢复评论区';
-			footer.textContent = 'agent success · comments restored';
+			status.textContent = '评论数据库连接成功，正在渲染数据';
+			footer.textContent = 'db connected · comments rendering';
 			if (live) {
 				live.textContent = 'OK';
 				live.style.color = 'var(--terminal-signal)';
@@ -833,9 +833,9 @@ const closedNotice = COMMENTS_CONFIG.disabled
 			}
 
 			const finalLines: Array<[string, string]> = [
-				['> 评论数据夺回成功，最终完整性校验通过', 'is-result'],
-				['[sync] comments + submit-form  ✓ all clear', 'is-scan'],
-				['> AI Agent 已撤离，评论区恢复完成', 'is-agent'],
+				['> 🎉 评论数据库连接成功！', 'is-result'],
+				['[render] 开始渲染评论数据 ✨', 'is-scan'],
+				['> 感谢你的耐心等待，评论区马上呈现 💖', 'is-agent'],
 			];
 
 			finalLines.forEach(([text, className], index) => {
@@ -845,7 +845,7 @@ const closedNotice = COMMENTS_CONFIG.disabled
 				line.style.animationDelay = `${index * 90}ms`;
 			});
 
-			revealTimer = window.setTimeout(revealComments, reduceMotion ? 160 : 500);
+			revealTimer = window.setTimeout(revealComments, reduceMotion ? 160 : 1000);
 		};
 
 		const finishClosed = () => {
@@ -905,9 +905,9 @@ const closedNotice = COMMENTS_CONFIG.disabled
 			commentsReady = true;
 
 			if (status) {
-				status.textContent = '评论接口已接通，AI Agent 正在完成本轮数据回收';
+				status.textContent = '评论数据已接通，正在完成本轮加载';
 			}
-			if (footer) footer.textContent = 'handshake ready · finishing recovery pass';
+			if (footer) footer.textContent = 'connection ready · finishing render';
 
 			if (reduceMotion) finishSuccess();
 		};
@@ -920,16 +920,15 @@ const closedNotice = COMMENTS_CONFIG.disabled
 			if (output) {
 				output.replaceChildren();
 				const errorLine = createLine('is-result');
-				if (errorLine) errorLine.textContent = '[error] comment handshake timeout';
+				if (errorLine) errorLine.textContent = '[error] comment server timeout';
 				const agentLine = createLine('is-agent');
 				if (agentLine) {
-					agentLine.textContent =
-						'> AI Agent 仍在对评论数据执行保护，暂缓释放评论界面';
+					agentLine.textContent = '> 数据连接暂时中断，请稍后刷新重试';
 				}
 			}
 
-			if (status) status.textContent = '数据链路暂时中断，等待下一次刷新';
-			if (footer) footer.textContent = 'recovery timeout · refresh to retry';
+			if (status) status.textContent = '数据加载暂时中断，等待下一次刷新';
+			if (footer) footer.textContent = 'connection timeout · refresh to retry';
 			if (live) live.textContent = 'OFF';
 			if (timeoutNotice) timeoutNotice.hidden = false;
 			container.removeAttribute('aria-busy');
@@ -943,9 +942,9 @@ const closedNotice = COMMENTS_CONFIG.disabled
 			if (output) {
 				output.replaceChildren();
 				[
-					['$ ai-agent --recover ./comments', 'is-command'],
-					['> AI Agent 正在夺回并修复评论数据', 'is-agent'],
-					['[status] 等待评论内容与提交表单完成加载', 'is-scan'],
+					['$ suiyan --connect comments-db', 'is-command'],
+					['> 正在连接评论数据服务器，请耐心等待', 'is-agent'],
+					['[status] 评论数据加载中，即将呈现', 'is-scan'],
 				].forEach(([text, className]) => {
 					const line = createLine(className);
 					if (line) line.textContent = text;

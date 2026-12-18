@@ -49,6 +49,29 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
+		animation: back-to-top-flash var(--duration-slow) var(--ease-standard);
+	}
+
+	@keyframes back-to-top-flash {
+		0% {
+			box-shadow: 0 0 0 0 var(--terminal-signal-line);
+			border-color: var(--terminal-signal);
+		}
+
+		55% {
+			box-shadow: 0 0 0 7px var(--terminal-signal-line);
+			border-color: var(--terminal-signal);
+		}
+
+		100% {
+			box-shadow: var(--shadow-control);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.back-to-top.show {
+			animation: none;
+		}
 	}
 </style>
 
