@@ -85,7 +85,7 @@ export const LINKS = [
   { site_name: '刘果', site_url: 'https://www.liu-guo.com/' },
   { site_name: '槐序的序章', site_url: 'https://prologue.dev/' },
   { site_name: '荒野菲克', site_url: 'https://ficor.net/' },
-  { site_name: 'LiMhy_Blog', site_url: 'https://i.lilog.cn/' },
+  { site_name: 'LiMhy_Blog', site_url: 'https://lilog.cn' },
   { site_name: '允赫先森', site_url: 'https://www.3v.hk/' },
   { site_name: '刘郎阁', site_url: 'https://liuz.cn/' },
   { site_name: '土木坛子', site_url: 'https://tumutanzi.com/' },
