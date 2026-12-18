@@ -1275,7 +1275,15 @@ async function initialiseMotion(currentPage: MotionPage) {
 			months.forEach((month) => {
 				scenes.push({
 					element: month,
-					reveal: () => revealFrame(month),
+					reveal: () => {
+						revealFrame(month);
+						// 月份框架显现时排期文章标题打字机，避免标题空白到动效结束才一次性写回
+						month
+							.querySelectorAll<HTMLElement>('[data-typewriter]')
+							.forEach((text, index) =>
+								scheduleTypewriter(text, 0.15 + index * 0.08),
+						);
+					},
 				});
 			});
 		} else {
