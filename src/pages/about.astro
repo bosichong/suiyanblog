@@ -2,7 +2,15 @@
 import BaseHead from '../components/BaseHead.astro';
 import SiteShell from '../components/SiteShell.astro';
 import PostActions from '../components/PostActions.astro';
-import { SITE_DESCRIPTION, SITE_TITLE, SITE_AUTHOR, SPONSOR_CONFIG } from '../consts';
+import {
+	SITE_DESCRIPTION,
+	SITE_TITLE,
+	SITE_AUTHOR,
+	SPONSOR_CONFIG,
+	ABOUT_CONFIG,
+} from '../consts';
+
+const { aboutMe, now } = ABOUT_CONFIG;
 ---
 
 <!doctype html>
@@ -238,51 +246,36 @@ import { SITE_DESCRIPTION, SITE_TITLE, SITE_AUTHOR, SPONSOR_CONFIG } from '../co
 				<section data-motion-frame data-motion-section>
 					<header class="page-heading">
 						<p class="page-heading__eyebrow">
-							<span class="sr-only">ABOUT / 关于我</span>
-							<span aria-hidden="true">ABOUT / 关于我</span>
+							<span class="sr-only">{aboutMe.eyebrow}</span>
+							<span aria-hidden="true">{aboutMe.eyebrow}</span>
 						</p>
 						<h2>
-							<span class="sr-only">关于我</span>
-							<span aria-hidden="true">关于我</span>
+							<span class="sr-only">{aboutMe.title}</span>
+							<span aria-hidden="true">{aboutMe.title}</span>
 						</h2>
 					</header>
 			<ul>
-				<li>
-					我写下一些碎言片语，记录一些奇怪的想法和生活点滴。
-				</li>
-				<li>
-					喜欢折腾技术和博客，喜欢研究各种新鲜事物，也喜欢写代码。
-				</li>
-				<li>
-					喜欢阅读和写作，喜欢分享和交流，也喜欢独处和思考。
-				</li>
-				<li>
-					喜欢游戏和动漫，喜欢音乐和电影，也喜欢旅行和美食。
-				</li>
-
+				{aboutMe.items.map(item => (
+					<li set:html={item}></li>
+				))}
 			</ul>
 				</section>
 
 				<section data-motion-frame data-motion-section>
 					<header class="page-heading">
 						<p class="page-heading__eyebrow">
-							<span class="sr-only">NOW / 在干嘛 / Fuck？</span>
-							<span aria-hidden="true" data-typewriter>NOW / 在干嘛 / Fuck？ </span>
+							<span class="sr-only">{now.eyebrow}</span>
+							<span aria-hidden="true" data-typewriter>{now.eyebrow}</span>
 						</p>
 						<h2>
-							<span class="sr-only">在干嘛 / Fuck？</span>
-							<span aria-hidden="true" data-typewriter>在干嘛 / Fuck？</span>
+							<span class="sr-only">{now.title}</span>
+							<span aria-hidden="true" data-typewriter>{now.title}</span>
 						</h2>
 					</header>
 					<ul>
-						<li>📚 刚刚读完《白夜行》</li>
-						<li>📖 正在读《恶意》</li>
-						<li>🎯 下一本准备《半小时讲透逻辑学》</li>
-						<li>🎮 正在进行的项目: 《我的博客》游戏的大结局持续开发中。</li>
-						<li>🦀 打算学习新的编程语言Rust……</li>
-						<li>🐕 雷打不动的每日遛狗......</li>
-						<li>🧹 不断地践行博客的断舍离，看到多余的功能和设计会<s>毫不犹豫的删除</s>。</li>
-						<li>🚀 想开发很多应用，消耗很多的token。</li>
+						{now.items.map(item => (
+							<li set:html={item}></li>
+						))}
 					</ul>
 				</section>
 

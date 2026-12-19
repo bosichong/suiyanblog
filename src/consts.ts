@@ -7,4 +7,5 @@ export * from './config/projects';
 export * from './config/social';
 export * from './config/navigation';
 export * from './config/sponsor';
+export * from './config/about';
 export * from './config/comments';

@@ -73,6 +73,7 @@
 | `navigation.ts` | 导航菜单项 |
 | `sponsor.ts` | 赞赏页面配置 |
 | `comments.ts` | 评论系统配置 |
+| `about.ts` | 关于页内容配置（关于我、在干嘛等区块） |
 
 ## 图片与资源约定
 
