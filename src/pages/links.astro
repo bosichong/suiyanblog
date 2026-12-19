@@ -11,24 +11,31 @@ import {
 	BLOG_AGGREGATION_DESCRIPTION,
 	BLOG_AGGREGATIONS,
 	SITE_DESCRIPTION,
-	SITE_TITLE
+	SITE_TITLE,
+	SITE_INFO_CONFIG,
 } from '../consts';
 
+const {
+	eyebrow,
+	title,
+	description,
+	fields,
+	copyLabel,
+	copyAllLabel,
+	copyAllStatusLabel,
+} = SITE_INFO_CONFIG;
+
 const friendLinkSite = {
-	name: SITE_TITLE,
-	url: 'https://www.suiyan.cc/',
-	description: SITE_DESCRIPTION,
-	avatar: 'https://www.suiyan.cc/assets/images/avatar.jpg',
-	rss: 'https://www.suiyan.cc/feed.xml',
+	name: fields[0].value,
+	url: fields[1].value,
+	description: fields[2].value,
+	avatar: fields[3].value,
+	rss: fields[4].value,
 };
 
-const friendLinkSiteText = [
-	`站点名称：${friendLinkSite.name}`,
-	`站点地址：${friendLinkSite.url}`,
-	`一句话介绍：${friendLinkSite.description}`,
-	`头像地址：${friendLinkSite.avatar}`,
-	`RSS 地址：${friendLinkSite.rss}`,
-].join('\n');
+const friendLinkSiteText = fields
+	.map(({ label, value }) => `${label}：${value}`)
+	.join('\n');
 
 ---
 
@@ -431,16 +438,16 @@ const friendLinkSiteText = [
 			<section class="site-info-section" id="site-info" data-motion-frame>
 				<header class="page-heading">
 					<p class="page-heading__eyebrow">
-						<span class="sr-only">LINK / 本站信息</span>
-						<span aria-hidden="true" data-typewriter>LINK / 本站信息</span>
+						<span class="sr-only">{eyebrow}</span>
+						<span aria-hidden="true" data-typewriter>{eyebrow}</span>
 					</p>
 					<h2>
-						<span class="sr-only">本站信息</span>
-						<span aria-hidden="true" data-typewriter>本站信息</span>
+						<span class="sr-only">{title}</span>
+						<span aria-hidden="true" data-typewriter>{title}</span>
 					</h2>
 					<p class="page-heading__description">
-						<span class="sr-only">申请交换友链时，可以将以下信息添加到你的友链页面，在评论留下你的站点名称和链接即可。</span>
-						<span aria-hidden="true" data-typewriter>申请交换友链时，可以将以下信息添加到你的友链页面，在评论留下你的站点名称和链接即可。</span>
+						<span class="sr-only">{description}</span>
+						<span aria-hidden="true" data-typewriter>{description}</span>
 					</p>
 				</header>
 
@@ -461,74 +468,28 @@ const friendLinkSiteText = [
 					</div>
 
 					<dl class="site-info-fields">
-						<div class="site-info-field">
-							<dt>站点名称</dt>
-							<dd>
-								<code>{friendLinkSite.name}</code>
-								<button
-									class="site-info-copy"
-									type="button"
-									data-copy-value={friendLinkSite.name}
-									data-copy-label="站点名称"
-								>复制</button>
-							</dd>
-						</div>
-						<div class="site-info-field">
-							<dt>站点地址</dt>
-							<dd>
-								<code>{friendLinkSite.url}</code>
-								<button
-									class="site-info-copy"
-									type="button"
-									data-copy-value={friendLinkSite.url}
-									data-copy-label="站点地址"
-								>复制</button>
-							</dd>
-						</div>
-						<div class="site-info-field">
-							<dt>站点简介</dt>
-							<dd>
-								<code>{friendLinkSite.description}</code>
-								<button
-									class="site-info-copy"
-									type="button"
-									data-copy-value={friendLinkSite.description}
-									data-copy-label="站点简介"
-								>复制</button>
-							</dd>
-						</div>
-						<div class="site-info-field">
-							<dt>头像地址</dt>
-							<dd>
-								<code>{friendLinkSite.avatar}</code>
-								<button
-									class="site-info-copy"
-									type="button"
-									data-copy-value={friendLinkSite.avatar}
-									data-copy-label="头像地址"
-								>复制</button>
-							</dd>
-						</div>
-						<div class="site-info-field">
-							<dt>RSS 地址</dt>
-							<dd>
-								<code>{friendLinkSite.rss}</code>
-								<button
-									class="site-info-copy"
-									type="button"
-									data-copy-value={friendLinkSite.rss}
-									data-copy-label="RSS 地址"
-								>复制</button>
-							</dd>
-						</div>
+						{fields.map(({ label, value }) => (
+							<div class="site-info-field">
+								<dt>{label}</dt>
+								<dd>
+									<code>{value}</code>
+									<button
+										class="site-info-copy"
+										type="button"
+										data-copy-value={value}
+										data-copy-label={label}
+									>{copyLabel}</button>
+								</dd>
+							</div>
+						))}
 					</dl>
 
 					<button
 						class="site-info-copy site-info-copy--all"
 						type="button"
 						data-copy-value={friendLinkSiteText}
-						data-copy-label="本站友链信息"
-					>复制全部本站信息</button>
+						data-copy-label={copyAllStatusLabel}
+					>{copyAllLabel}</button>
 				</div>
 				<p class="site-info-status" data-copy-status role="status" aria-live="polite"></p>
 			</section>

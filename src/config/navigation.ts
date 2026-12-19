@@ -1,0 +1,7 @@
+// 导航菜单项
+export const MENU_ITEMS = [
+  { name: 'Home', href: '/', icon: 'home' },
+  // { name: 'Tags', href: '/tags', icon: 'tag' },
+  { name: 'Links', href: '/links', icon: 'link-variant' },
+  { name: 'About', href: '/about', icon: 'information-outline' },
+];

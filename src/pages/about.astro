@@ -607,6 +607,16 @@ import { SITE_DESCRIPTION, SITE_TITLE, SITE_AUTHOR, SPONSOR_CONFIG } from '../co
 		</SiteShell>
 		<script>
 			import '../scripts/page-motion';
+
+			// FAQ 手风琴：展开一项时收起其余
+			document.querySelectorAll('.faq-list details').forEach((details) => {
+				details.addEventListener('toggle', () => {
+					if (!details.open) return;
+					document.querySelectorAll('.faq-list details').forEach((other) => {
+						if (other !== details) other.open = false;
+					});
+				});
+			});
 		</script>
 	</body>
 </html>
