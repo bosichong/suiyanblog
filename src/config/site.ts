@@ -9,6 +9,6 @@ export const HOME_POSTS_COUNT = 16;
 export const HOME_MESSAGE = [
 	'数字拼成的碎片，像一段故障的代码。',
 	'AI 生成太多虚假的繁荣，',
-	'而现实只有一次，真实无法被替代。',
+	'而人生只有一次，真实无法被替代。',
 	'凡真实的，必会相遇。',
 ];
