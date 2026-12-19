@@ -964,13 +964,7 @@ async function initialiseMotion(currentPage: MotionPage) {
 				});
 			});
 		} else if (currentPage === 'links') {
-			const sections = document.querySelectorAll<HTMLElement>(
-				'.link-section, .site-info-section',
-			);
-			const siteInfoCard = document.querySelector<HTMLElement>('.site-info-card');
-			const siteInfoItems = siteInfoCard?.querySelectorAll<HTMLElement>(
-				'.site-info-identity, .site-info-field, .site-info-copy--all',
-			);
+			const sections = document.querySelectorAll<HTMLElement>('.link-section');
 
 			sections.forEach((section) => {
 				const heading = section.querySelector<HTMLElement>('.page-heading');
@@ -996,24 +990,6 @@ async function initialiseMotion(currentPage: MotionPage) {
 						});
 					});
 
-				if (section.classList.contains('site-info-section') && siteInfoCard) {
-					scenes.push({
-						element: siteInfoCard,
-						reveal: () => {
-							reveal(siteInfoCard, 0, {
-								duration: 0.34,
-								distance: 7,
-							});
-							siteInfoItems?.forEach((item, index) =>
-								reveal(item, 0.04 + index * 0.025, {
-									duration: 0.28,
-									distance: 4,
-								}),
-							);
-						},
-					});
-				}
-
 				const next = section.nextElementSibling;
 				if (next instanceof HTMLElement && next.classList.contains('divider')) {
 					scenes.push({
@@ -1027,6 +1003,14 @@ async function initialiseMotion(currentPage: MotionPage) {
 					});
 				}
 			});
+
+			const notice = document.querySelector<HTMLElement>('.link-notice');
+			if (notice) {
+				scenes.push({
+					element: notice,
+					reveal: () => scanFrame(notice, 0.08),
+				});
+			}
 		} else if (currentPage === 'projects') {
 			const header = document.querySelector<HTMLElement>('[data-motion-project-header]');
 			const cards = document.querySelectorAll<HTMLElement>('[data-motion-project-card]');

@@ -1,4 +1,3 @@
-import { SITE_DESCRIPTION, SITE_TITLE } from './site';
 
 // 友链页与博客聚合区块标题描述
 export const LINKS_PAGE_TITLE = '记忆碎片';
@@ -82,22 +81,5 @@ export const BLOG_AGGREGATIONS = [
   { site_name: '聚合阅读', site_url: 'https://lilog.cn/is/index.php' },
 ];
 
-// 友链页「本站信息」区块配置
-export const SITE_INFO_CONFIG = {
-  // 区块标题与说明文案
-  eyebrow: 'LINK / 本站信息',
-  title: '本站信息',
-  description: '申请交换链接时，可以将以下信息添加到你的友链页面，在评论留下你的站点名称和链接即可。',
-  // 本站信息字段：label 为展示与复制提示文案，value 为字段值（顺序与页面展示一致）
-  fields: [
-    { label: '站点名称', value: SITE_TITLE },
-    { label: '站点地址', value: 'https://www.suiyan.cc/' },
-    { label: '站点简介', value: SITE_DESCRIPTION },
-    { label: '头像地址', value: 'https://www.suiyan.cc/assets/images/avatar.jpg' },
-    { label: 'RSS 地址', value: 'https://www.suiyan.cc/feed.xml' },
-  ],
-  // 复制按钮与状态提示文案
-  copyLabel: '复制',
-  copyAllLabel: '复制全部本站信息',
-  copyAllStatusLabel: '本站友链信息',
-};
+// 友链页提示
+export const LINKS_NOTICE = '本站不接受任何主动链接交换的请求，本页面的链接均为站长个人喜好。—— J.sky';

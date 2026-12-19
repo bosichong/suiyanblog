@@ -1,7 +1,6 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
 import SiteShell from '../components/SiteShell.astro';
-import PostActions from '../components/PostActions.astro';
 import { Icon } from 'astro-icon/components';
 import {
 	LINKS_PAGE_TITLE,
@@ -10,32 +9,10 @@ import {
 	BLOG_AGGREGATION_TITLE,
 	BLOG_AGGREGATION_DESCRIPTION,
 	BLOG_AGGREGATIONS,
+	LINKS_NOTICE,
 	SITE_DESCRIPTION,
 	SITE_TITLE,
-	SITE_INFO_CONFIG,
 } from '../consts';
-
-const {
-	eyebrow,
-	title,
-	description,
-	fields,
-	copyLabel,
-	copyAllLabel,
-	copyAllStatusLabel,
-} = SITE_INFO_CONFIG;
-
-const friendLinkSite = {
-	name: fields[0].value,
-	url: fields[1].value,
-	description: fields[2].value,
-	avatar: fields[3].value,
-	rss: fields[4].value,
-};
-
-const friendLinkSiteText = fields
-	.map(({ label, value }) => `${label}：${value}`)
-	.join('\n');
 
 ---
 
@@ -141,135 +118,16 @@ const friendLinkSiteText = fields
 				background: var(--border-color);
 			}
 
-			.site-info-section {
+			.link-notice {
 				margin-bottom: var(--space-12);
-			}
-
-			.site-info-card {
-				padding: var(--space-6);
-				border: 1px solid var(--border);
+				padding: var(--space-4) var(--space-5);
+				border: 1px dashed var(--border);
+				border-left: 3px solid var(--accent);
+				border-radius: var(--radius-square);
 				background: var(--color-paper-muted);
-			}
-
-			.site-info-identity {
-				display: grid;
-				grid-template-columns: 56px minmax(0, 1fr);
-				gap: var(--space-4);
-				align-items: center;
-				margin-bottom: var(--space-5);
-			}
-
-			.site-info-avatar {
-				display: block;
-				width: 56px;
-				height: 56px;
-				border: 1px solid var(--border);
-				border-radius: 50%;
-				background: var(--color-paper);
-				object-fit: cover;
-			}
-
-			.site-info-identity strong {
-				display: block;
-				margin-bottom: var(--space-1);
-				color: var(--heading-color);
-				font-size: var(--text-lead);
-				line-height: var(--leading-heading);
-			}
-
-			.site-info-fields {
-				margin: 0;
-				border-top: 1px solid var(--border-soft);
-			}
-
-			.site-info-field {
-				display: grid;
-				grid-template-columns: 4.75rem minmax(0, 1fr);
-				gap: var(--space-3);
-				align-items: center;
-				min-height: 3rem;
-				border-bottom: 1px solid var(--border-soft);
-			}
-
-			.site-info-field dt {
-				color: var(--footer-text);
-				font-size: var(--text-caption);
+				color: var(--color-ink-muted);
+				font-size: var(--text-small);
 				line-height: var(--leading-ui);
-			}
-
-			.site-info-field dd {
-				display: grid;
-				grid-template-columns: minmax(0, 1fr) auto;
-				gap: var(--space-3);
-				align-items: center;
-				min-width: 0;
-				margin: 0;
-			}
-
-			.site-info-field code {
-				display: block;
-				overflow: hidden;
-				color: var(--color-ink-soft);
-				font-family: var(--font-mono);
-				font-size: var(--text-caption);
-				line-height: var(--leading-ui);
-				text-overflow: ellipsis;
-				white-space: nowrap;
-			}
-
-			.site-info-copy {
-				display: inline-flex;
-				align-items: center;
-				justify-content: center;
-				min-height: var(--touch-target);
-				padding: var(--space-2) var(--space-3);
-				border: 1px solid var(--border);
-				border-radius: var(--radius-control);
-				background: transparent;
-				color: var(--accent);
-				font: inherit;
-				font-size: var(--text-caption);
-				line-height: var(--leading-ui);
-				transition:
-					border-color var(--duration-fast) ease,
-					background-color var(--duration-fast) ease,
-					color var(--duration-fast) ease;
-				cursor: pointer;
-			}
-
-			.site-info-copy:hover {
-				border-color: var(--hover-accent);
-				background: var(--accent-soft);
-				color: var(--hover-accent);
-			}
-
-			.site-info-copy:focus-visible,
-			.site-info-copy.is-copied {
-				border-color: var(--accent);
-				background: var(--accent-soft);
-				color: var(--accent-dark);
-			}
-
-			.site-info-copy:focus-visible {
-				outline: var(--focus-ring);
-				outline-offset: 2px;
-			}
-
-			.site-info-copy--all {
-				width: 100%;
-				margin-top: var(--space-4);
-			}
-
-			.site-info-status {
-				position: absolute;
-				width: 1px;
-				height: 1px;
-				padding: 0;
-				margin: -1px;
-				overflow: hidden;
-				clip: rect(0, 0, 0, 0);
-				white-space: nowrap;
-				border: 0;
 			}
 
 			/* 移动端 / 窄屏：恢复一行一个 */
@@ -299,34 +157,6 @@ const friendLinkSiteText = fields
 
 				.link-list a:hover {
 					color: var(--hover-accent);
-				}
-
-				.site-info-copy:not(.site-info-copy--all) {
-					display: none;
-				}
-
-				.site-info-field dd {
-					grid-template-columns: minmax(0, 1fr);
-				}
-			}
-
-			@media (max-width: 480px) {
-				.site-info-card {
-					padding: var(--space-5);
-				}
-
-				.site-info-field {
-					padding: var(--space-2) 0;
-				}
-
-				.site-info-copy {
-					justify-self: start;
-				}
-			}
-
-			@media (prefers-reduced-motion: reduce) {
-				.site-info-copy {
-					transition: none;
 				}
 			}
 		</style>
@@ -435,67 +265,9 @@ const friendLinkSiteText = fields
 
 			<hr class="divider" data-motion-divider aria-hidden="true" />
 
-			<section class="site-info-section" id="site-info" data-motion-frame>
-				<header class="page-heading">
-					<p class="page-heading__eyebrow">
-						<span class="sr-only">{eyebrow}</span>
-						<span aria-hidden="true" data-typewriter>{eyebrow}</span>
-					</p>
-					<h2>
-						<span class="sr-only">{title}</span>
-						<span aria-hidden="true" data-typewriter>{title}</span>
-					</h2>
-					<p class="page-heading__description">
-						<span class="sr-only">{description}</span>
-						<span aria-hidden="true" data-typewriter>{description}</span>
-					</p>
-				</header>
-
-				<div class="site-info-card" data-motion-scene>
-					<div class="site-info-identity">
-						<img
-							class="site-info-avatar"
-							src={friendLinkSite.avatar}
-							alt={`${friendLinkSite.name}站点头像`}
-							width="56"
-							height="56"
-							loading="lazy"
-							decoding="async"
-						/>
-						<div>
-							<strong>{friendLinkSite.name}</strong>
-						</div>
-					</div>
-
-					<dl class="site-info-fields">
-						{fields.map(({ label, value }) => (
-							<div class="site-info-field">
-								<dt>{label}</dt>
-								<dd>
-									<code>{value}</code>
-									<button
-										class="site-info-copy"
-										type="button"
-										data-copy-value={value}
-										data-copy-label={label}
-									>{copyLabel}</button>
-								</dd>
-							</div>
-						))}
-					</dl>
-
-					<button
-						class="site-info-copy site-info-copy--all"
-						type="button"
-						data-copy-value={friendLinkSiteText}
-						data-copy-label={copyAllStatusLabel}
-					>{copyAllLabel}</button>
-				</div>
-				<p class="site-info-status" data-copy-status role="status" aria-live="polite"></p>
+			<section class="link-notice" data-motion-frame>
+				<p>{LINKS_NOTICE}</p>
 			</section>
-
-			<hr aria-hidden="true" />
-			<PostActions postId="links" postPath="/links" />
 		</SiteShell>
 		<script is:inline>
 			(() => {
@@ -513,54 +285,6 @@ const friendLinkSiteText = fields
 				shuffleLists();
 				window.addEventListener('pageshow', (event) => {
 					if (event.persisted) shuffleLists();
-				});
-			})();
-		</script>
-		<script is:inline>
-			(() => {
-				const status = document.querySelector('[data-copy-status]');
-				const fallbackCopy = (text) => {
-					const textarea = document.createElement('textarea');
-					textarea.value = text;
-					textarea.setAttribute('readonly', '');
-					textarea.style.position = 'fixed';
-					textarea.style.opacity = '0';
-					document.body.appendChild(textarea);
-					textarea.select();
-					const copied = document.execCommand('copy');
-					textarea.remove();
-					if (!copied) throw new Error('Copy command failed');
-				};
-
-				const copyText = async (text) => {
-					if (navigator.clipboard?.writeText && window.isSecureContext) {
-						await navigator.clipboard.writeText(text);
-						return;
-					}
-					fallbackCopy(text);
-				};
-
-				document.querySelectorAll('[data-copy-value]').forEach((button) => {
-					button.addEventListener('click', async () => {
-						const originalLabel = button.textContent.trim();
-
-						try {
-							await copyText(button.dataset.copyValue.trim());
-							button.textContent = '已复制';
-							button.classList.add('is-copied');
-							if (status) status.textContent = `${button.dataset.copyLabel || '内容'}已复制`;
-							window.setTimeout(() => {
-								button.textContent = originalLabel;
-								button.classList.remove('is-copied');
-							}, 1600);
-						} catch {
-							button.textContent = '复制失败';
-							if (status) status.textContent = '复制失败，请手动选择文本。';
-							window.setTimeout(() => {
-								button.textContent = originalLabel;
-							}, 1600);
-						}
-					});
 				});
 			})();
 		</script>

@@ -21,7 +21,7 @@ document.addEventListener(
 	(event) => {
 		if (!(event.target instanceof Element)) return;
 	const element = event.target.closest<HTMLElement>(
-			'.link-list li, a, button, summary, li, .tag-item, .tag-link, .tag-badge, .project-card, .search-result-item, .site-info-copy, .ai-badge, .back-to-top, .sponsor-code',
+			'.link-list li, a, button, summary, li, .tag-item, .tag-link, .tag-badge, .project-card, .search-result-item, .ai-badge, .back-to-top, .sponsor-code',
 		);
 		if (!element) return;
 		// 友链卡片的边框画在 li 上，随机色也要写到 li，否则 a 拿不到而回落成默认白色
