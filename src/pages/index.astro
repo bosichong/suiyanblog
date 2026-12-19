@@ -111,6 +111,73 @@ const recentPosts = (await getPublishedBlogPosts())
 				text-align: left;
 				text-indent: 0;
 			}
+			/* 阶段一淡出（终端接管） */
+			.hero-avatar-link,
+			.hero-text {
+				transition:
+					opacity var(--duration-base) ease,
+					transform var(--duration-base) var(--ease-standard);
+			}
+
+			.hero.is-out .hero-avatar-link,
+			.hero.is-out .hero-text {
+				opacity: 0;
+				transform: translateY(-8px);
+				pointer-events: none;
+			}
+
+			/* 终端输出：无框，直接打印 */
+			.hero-terminal {
+				width: var(--content-width);
+				max-width: calc(100% - 2em);
+				margin: 0 auto var(--space-12);
+				padding: var(--space-5) var(--space-6) 0;
+				min-height: 7rem;
+			}
+
+			.hero-terminal[hidden] {
+				display: none;
+			}
+
+			.terminal-output {
+				font-family: var(--font-mono);
+				font-size: var(--text-small);
+				line-height: 1.7;
+				color: var(--color-ink-soft);
+			}
+
+			.terminal-line {
+				min-width: 0;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+
+			.terminal-line.is-command {
+				color: var(--accent);
+			}
+
+			.terminal-cursor {
+				display: inline-block;
+				width: 0.55em;
+				height: 1.05em;
+				margin-left: 2px;
+				vertical-align: text-bottom;
+				background: var(--accent-dark);
+				animation: suiyan-terminal-cursor 1s steps(1, end) infinite;
+			}
+
+			@keyframes suiyan-terminal-cursor {
+				0%,
+				49% {
+					opacity: 1;
+				}
+				50%,
+				100% {
+					opacity: 0;
+				}
+			}
+
 			@media (min-width: 721px) {
 				.hero {
 					margin-bottom: var(--space-16);
@@ -121,6 +188,23 @@ const recentPosts = (await getPublishedBlogPosts())
 				}
 				.hero-title {
 					font-size: 1.75rem;
+				}
+				.hero-terminal {
+					min-height: 8rem;
+				}
+				.terminal-output {
+					font-size: 0.875rem;
+				}
+			}
+
+			@media (max-width: 720px) {
+				.hero-terminal {
+					min-height: 5.5rem;
+					padding: var(--space-4) var(--space-4);
+				}
+				.terminal-output {
+					font-size: var(--text-caption);
+					line-height: 1.6;
 				}
 			}
 
@@ -351,6 +435,9 @@ const recentPosts = (await getPublishedBlogPosts())
 			}
 
 			@media (prefers-reduced-motion: reduce) {
+				.terminal-cursor {
+					animation: none;
+				}
 				.post-line::after {
 					display: none;
 				}
@@ -372,10 +459,6 @@ const recentPosts = (await getPublishedBlogPosts())
 					href="/"
 					class="hero-avatar-link"
 					data-motion-avatar
-					data-glitch-visual="avatar"
-					data-glitch-on="idle"
-					data-glitch-group="avatar"
-					data-glitch-introduce
 				>
 					<img src="/assets/images/avatar.jpg" alt={SITE_AUTHOR} class="hero-avatar" loading="eager" fetchpriority="high" decoding="async" width="80" height="80" />
 				</a>
@@ -385,24 +468,20 @@ const recentPosts = (await getPublishedBlogPosts())
 						<span
 							aria-hidden="true"
 							data-glitch-text="rgb"
-							data-glitch-on="mount"
-							data-glitch-after="ambient"
-							data-glitch-showcase="brand"
-							data-glitch-chance="0.7"
+							data-glitch-copy={SITE_TITLE}
 						>{SITE_TITLE}</span>
 					</p>
 					<p class="hero-desc">
 						<span class="sr-only">{SITE_DESCRIPTION}</span>
 						<span
 							aria-hidden="true"
-							data-typewriter
 							data-glitch-text="rgb"
-							data-glitch-on="idle"
-							data-glitch-group="intro"
-							data-glitch-introduce
-							data-glitch-idle-chance="0.78"
+							data-glitch-copy={SITE_DESCRIPTION}
 						>{SITE_DESCRIPTION}</span>
 					</p>
+				</div>
+				<div class="hero-terminal" data-hero-terminal hidden>
+					<div class="terminal-output" data-terminal-output role="status" aria-live="polite"></div>
 				</div>
 			</header>
 			<section class="category-section" data-motion-frame>
@@ -438,6 +517,7 @@ const recentPosts = (await getPublishedBlogPosts())
 		</SiteShell>
 		<script>
 			import '../scripts/page-motion';
+			import '../scripts/hero-terminal';
 		</script>
 	</body>
 </html>
