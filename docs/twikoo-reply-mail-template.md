@@ -35,6 +35,6 @@ Twikoo 的 `MAIL_SUBJECT` 不会替换 `${...}` 模板字段，因此这里使�
 
 ## 填写前确认
 
-- 在 Twikoo 管理面板中把 `SITE_NAME` 设为 `碎言`，把 `SITE_URL` 设为 `https://www.suiyan.cc`。
+- 在 Twikoo 管理面板中把 `SITE_NAME` 设为 `碎言`，把 `SITE_URL` 设为 `https://suiyan.cc`。
 - 本模板用于 `MAIL_TEMPLATE`，也就是“访客收到回复”的通知；不要填入 `MAIL_TEMPLATE_ADMIN`。
 - 模板中的站点头像使用 `${SITE_URL}/assets/images/avatar.jpg`。如果以后更换头像路径，需要同步修改模板。

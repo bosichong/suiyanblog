@@ -70,7 +70,7 @@ draft: true
 
 ## 链接
 
-- **博客地址**：https://www.suiyan.cc/
+- **博客地址**：https://suiyan.cc/
 - **GitHub**：https://github.com/bosichong/suiyanblog
 
 ---

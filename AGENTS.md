@@ -2,7 +2,7 @@
 
 基于 Astro 构建的个人博客，部署于 Vercel。
 
-- **博客地址**：https://www.suiyan.cc/
+- **博客地址**：https://suiyan.cc/
 - **GitHub**：https://github.com/bosichong/suiyanblog
 
 ## 修改与验证约定

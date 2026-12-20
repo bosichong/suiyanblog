@@ -7,7 +7,7 @@ export const SPONSOR_CONFIG = {
 🐕 一份狗粮 = 我家狗子终于闭嘴了，我也能在半夜安静敲键盘，不用跟它对嚎
 
 你的每一分打赏，都在阻止我转行去送外卖。大恩不言谢，祝你代码永无报错，摸鱼不被抓包！`,
-  sponsorCode: 'https://www.suiyan.cc/assets/images/zs.jpg',
+  sponsorCode: 'https://suiyan.cc/assets/images/zs.jpg',
   records: [
     { name: '熬夜可乐xiong', amount: '¥6.66', date: '2026-01-02', message: '新年快乐！' },
     { name: '密斯特Li', amount: '¥1.8', date: '2025-11-20', message: '坚持写博客不容易，支持一下' },

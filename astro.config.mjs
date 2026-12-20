@@ -7,7 +7,7 @@ import icon from 'astro-icon';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://www.suiyan.cc',
+	site: 'https://suiyan.cc',
 	trailingSlash: 'never',
 	image: {
     responsiveStyles: true,
