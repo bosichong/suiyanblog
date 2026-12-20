@@ -8,9 +8,9 @@
 
 ## 技术栈
 
-- **框架**：Astro 6
+- **框架**：Astro 7
 - **主题**：Ataraxia
-- **部署**：Vercel
+- **部署**：Cloudflare
 - **字体**：Atkinson Hyperlegible + 中文字体 fallback
 
 ## 本地预览

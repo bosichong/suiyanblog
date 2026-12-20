@@ -1,6 +1,6 @@
 # 碎言博客
 
-基于 Astro 构建的个人博客，部署于 Vercel。
+基于 Astro 构建的个人博客，部署于 Cloudflare。
 
 - **博客地址**：https://suiyan.cc/
 - **GitHub**：https://github.com/bosichong/suiyanblog
@@ -12,13 +12,13 @@
 
 ## 技术栈
 
-- Astro 6 + TypeScript（Node ≥ 22，见 `.nvmrc`）
+- Astro 7 + TypeScript（Node ≥ 22，见 `.nvmrc`）
 - MDX（`@astrojs/mdx`）— 文章支持 `.md` 与 `.mdx`
 - 集成：Sitemap、RSS、Iconify 图标、FlexSearch 站内搜索、文章图片大图预览
 - 字体：本地 Atkinson Hyperlegible Next / Mono
 - 评论：Twikoo（Netlify Functions），滚动到评论区附近后懒加载
 - 动效：Motion Mini + 自定义打字机 / 故障视觉脚本，兼容 `prefers-reduced-motion`
-- 部署：Vercel（`vercel.json`）
+- 部署：Cloudflare（构建命令 `pnpm run build`，输出目录 `dist`）
 
 ## 功能维护入口
 
@@ -95,7 +95,7 @@ npm run nb             # 新建博客文章（交互式脚手架）
 
 `npm run build` 实际执行两步：
 1. `node scripts/build-search-index.mjs` — 扫描 `src/content/blog/` 生成客户端搜索索引，跳过 `draft: true`
-2. `npx astro build` — 输出到 `dist/`，由 Vercel 接管
+2. `npx astro build` — 输出到 `dist/`，由 Cloudflare 接管
 
 ## 文章 frontmatter
 
