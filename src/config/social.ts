@@ -6,12 +6,6 @@ export const SNS_LINKS = [
     icon: 'mdi:github'
   },
   {
-    name: 'Projects',
-    url: '/projects',
-    icon: 'mdi:folder-open',
-    target: '_self'
-  },
-  {
     name: 'Email',
     url: 'mailto:285911@gmail.com',
     icon: 'mdi:email'

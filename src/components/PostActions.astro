@@ -6,17 +6,23 @@ interface Props {
 	postId: string;
 	postPath: string;
 	commentsEnabled?: boolean;
+	closedNotice?: { title?: string; description?: string };
 }
 
-const { postId, postPath, commentsEnabled = true } = Astro.props;
+const { postId, postPath, commentsEnabled = true, closedNotice } = Astro.props;
 
 // 将配置序列化为 JSON 供客户端使用
 const commentsConfig = JSON.stringify(COMMENTS_CONFIG);
 const showComments = !COMMENTS_CONFIG.disabled && commentsEnabled;
-// 根据关闭来源选择对应的提示文案：全站关闭优先，否则为单篇文章关闭
-const closedNotice = COMMENTS_CONFIG.disabled
+// 根据关闭来源选择对应的提示文案：全站关闭优先，否则为单篇文章关闭；
+// 单篇文章可自定义覆盖默认提示，未填写的字段回退到默认文案
+const closedNoticeConfig = COMMENTS_CONFIG.disabled
 	? COMMENTS_CONFIG.closedNotices.siteWide
-	: COMMENTS_CONFIG.closedNotices.post;
+	: {
+			title: closedNotice?.title || COMMENTS_CONFIG.closedNotices.post.title,
+			description:
+				closedNotice?.description || COMMENTS_CONFIG.closedNotices.post.description,
+		};
 ---
 
 <div
@@ -84,8 +90,8 @@ const closedNotice = COMMENTS_CONFIG.disabled
 						class="comment-unavailable-icon"
 					/>
 					<div>
-						<p class="comment-unavailable-title">{closedNotice.title}</p>
-						<p class="comment-unavailable-description">{closedNotice.description}</p>
+						<p class="comment-unavailable-title">{closedNoticeConfig.title}</p>
+						<p class="comment-unavailable-description">{closedNoticeConfig.description}</p>
 					</div>
 				</div>
 			)

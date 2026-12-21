@@ -86,6 +86,7 @@ export default defineConfig({
 					'information-outline',
 					'gender-female',
 					'folder-open',
+					'console-line',
 					'source-repository',
 					'rocket',
 					'open-in-new',

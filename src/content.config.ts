@@ -20,6 +20,13 @@ const blog = defineCollection({
 			ai_label: z.number().min(0).max(5).optional().default(0),
 			// 文章评论开关，设为 false 时仅关闭当前文章的评论区
 			comments: z.boolean().optional().default(true),
+			// 单篇自定义评论关闭提示：comments: false 时优先于默认提示，可只填 title 或 description
+			commentCloseNotice: z
+				.object({
+					title: z.string().optional(),
+					description: z.string().optional(),
+				})
+				.optional(),
 			// 草稿文章仅在本地内容集合中存在，不会生成页面或进入站点索引
 			draft: z.boolean().optional().default(false),
 		}),

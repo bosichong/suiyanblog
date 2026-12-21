@@ -15,7 +15,7 @@ type Props = CollectionEntry<'blog'>['data'] & {
 	postId?: string;
 };
 
-const { title, description, time, updatedDate, heroImage, heroImageAlt, tags, ai_label, comments, postId } = Astro.props;
+const { title, description, time, updatedDate, heroImage, heroImageAlt, tags, ai_label, comments, commentCloseNotice, postId } = Astro.props;
 ---
 
 <html lang="zh-CN">
@@ -511,6 +511,7 @@ const { title, description, time, updatedDate, heroImage, heroImageAlt, tags, ai
 							postId={postId || ''}
 							postPath={`/blog/${postId}`}
 							commentsEnabled={comments}
+							closedNotice={commentCloseNotice}
 						/>
 					</div>
 

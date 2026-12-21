@@ -25,7 +25,7 @@
 | 功能 | 主要文件 | 维护约定 |
 | --- | --- | --- |
 | 草稿控制 | `src/utils/posts.ts`、`src/content.config.ts`、`scripts/build-search-index.mjs` | 所有文章列表、详情页、标签页和 RSS 使用 `getPublishedBlogPosts()`；搜索索引脚本单独跳过 `draft: true` 的文章 |
-| 单篇评论开关 | `src/content.config.ts`、`src/components/PostActions.astro` | frontmatter 中 `comments: false` 只关闭当前文章；全站开关位于 `src/consts.ts` 的 `COMMENTS_CONFIG.disabled` |
+| 单篇评论开关 | `src/content.config.ts`、`src/components/PostActions.astro` | frontmatter 中 `comments: false` 只关闭当前文章；全站开关位于 `src/consts.ts` 的 `COMMENTS_CONFIG.disabled`；单篇关闭提示可用 `commentCloseNotice` 自定义（全站关闭时仍显示全站文案） |
 | 文章图片预览 | `src/components/ImageLightbox.astro`、`src/layouts/BlogPost.astro` | `BlogPost.astro` 已全局挂载；正文 `.article-body img` 与封面 `.hero-image img` 自动启用，无需在文章中额外添加组件 |
 | 站点统计 | `src/utils/blogStats.ts` | 只统计非草稿且发布时间不晚于当前时间的文章；归档页和赞赏页共用该工具 |
 | 页面动效 / 故障视觉 | `src/scripts/page-motion.ts`、`src/scripts/glitch.ts` | 通过 `data-motion-*`、`data-typewriter`、`data-glitch-*` 属性接入；新增动效时保留减少动态效果的降级路径 |
@@ -112,6 +112,10 @@ heroImage: '../../assets/images/2026/xxx.jpg'   # 可选
 heroImageAlt: '图片描述'                  # 可选
 ai_label: 0                              # 0-5，见下表
 comments: true                           # 可选，默认 true；false 关闭本篇评论
+commentCloseNotice:                       # 可选，自定义本篇评论关闭提示；comments: false 时生效，可只填 title 或 description
+  title: '评论已关闭'
+  description: '本篇文章暂不开放评论。'
+  # 也可单行流式写法：commentCloseNotice: {title: '...', description: '...'}
 draft: false                             # 可选，默认 false；true 不公开
 ---
 ```

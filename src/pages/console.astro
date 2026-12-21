@@ -1,0 +1,847 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import SiteShell from '../components/SiteShell.astro';
+import {
+	ABOUT_CONFIG,
+	BLOG_AGGREGATION_DESCRIPTION,
+	BLOG_AGGREGATION_TITLE,
+	BLOG_AGGREGATIONS,
+	LINKS,
+	LINKS_NOTICE,
+	LINKS_PAGE_DESCRIPTION,
+	LINKS_PAGE_TITLE,
+	PROJECTS,
+	PROJECTS_PAGE_DESCRIPTION,
+	PROJECTS_PAGE_TITLE,
+	SITE_AUTHOR,
+	SITE_DESCRIPTION,
+	SITE_TITLE,
+	SITE_TITLE_EN,
+	SNS_LINKS,
+	SPONSOR_CONFIG,
+} from '../consts';
+import {
+	TERMINAL_HELP_TEXT,
+	type ArchiveTerminalStats,
+	type TerminalSiteConfig,
+} from '../utils/archiveTerminal';
+import { calculateBlogStats } from '../utils/blogStats';
+import { getPublishedBlogPosts } from '../utils/posts';
+
+const stats = calculateBlogStats(await getPublishedBlogPosts());
+const siteOrigin = Astro.site ?? new URL('https://suiyan.cc/');
+const absoluteUrl = (url: string) => {
+	if (url.startsWith('mailto:') || /^https?:\/\//.test(url)) return url;
+	return new URL(url, siteOrigin).href;
+};
+const stripHtml = (text: string) => text.replace(/<[^>]*>/g, '');
+const rssLink = SNS_LINKS.find((link) => link.name === 'RSS')?.url ?? '/feed.xml';
+
+const terminalConfig: TerminalSiteConfig = {
+	site: {
+		title: SITE_TITLE,
+		titleEn: SITE_TITLE_EN,
+		description: SITE_DESCRIPTION,
+		author: SITE_AUTHOR,
+		url: siteOrigin.href,
+		rss: absoluteUrl(rssLink),
+	},
+	links: {
+		title: LINKS_PAGE_TITLE,
+		description: LINKS_PAGE_DESCRIPTION,
+		notice: LINKS_NOTICE,
+		items: LINKS.map((link) => ({
+			name: link.site_name,
+			url: link.site_url,
+			female: link.is_female === true,
+		})),
+	},
+	blogroll: {
+		title: BLOG_AGGREGATION_TITLE,
+		description: BLOG_AGGREGATION_DESCRIPTION,
+		items: BLOG_AGGREGATIONS.map((item) => ({
+			name: item.site_name,
+			url: item.site_url,
+		})),
+	},
+	projects: {
+		title: PROJECTS_PAGE_TITLE,
+		description: PROJECTS_PAGE_DESCRIPTION,
+		items: PROJECTS.map((project) => ({
+			name: project.name,
+			description: project.description,
+			techStack: project.techStack,
+			repos: project.repoUrls,
+			demoUrl: project.demoUrl,
+		})),
+	},
+	social: SNS_LINKS.map((link) => ({
+		name: link.name,
+		url: absoluteUrl(link.url),
+	})),
+	about: {
+		meTitle: ABOUT_CONFIG.aboutMe.title,
+		meItems: ABOUT_CONFIG.aboutMe.items.map(stripHtml),
+		nowTitle: ABOUT_CONFIG.now.title,
+		nowItems: ABOUT_CONFIG.now.items.map(stripHtml),
+	},
+	sponsor: {
+		title: SPONSOR_CONFIG.title,
+		description: SPONSOR_CONFIG.description,
+		code: SPONSOR_CONFIG.sponsorCode,
+		records: SPONSOR_CONFIG.records,
+	},
+};
+
+const terminalStats: ArchiveTerminalStats = {
+	siteTitle: SITE_TITLE,
+	runningDays: stats.runningDays,
+	postCount: stats.postCount,
+	totalCharacters: stats.totalCharacters,
+	averageCharacters: stats.averageCharacters,
+	averagePostsPerMonth: stats.averagePostsPerMonth,
+	yearCount: stats.yearCount,
+	activeMonthCount: stats.activeMonthCount,
+	tagCount: stats.tagCount,
+	firstPostDate: stats.firstPostDate ? stats.firstPostDate.toISOString() : null,
+	latestPostDate: stats.latestPostDate ? stats.latestPostDate.toISOString() : null,
+};
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<BaseHead
+			title={`控制台 | ${SITE_TITLE}`}
+			description={`${SITE_DESCRIPTION} - 在控制台终端中查询文章、站点信息、友链、项目与订阅`}
+			motionMode="reveal"
+		/>
+		<style is:global>
+			.app-layout:has(.terminal) {
+				height: 100vh;
+				height: 100dvh;
+				min-height: 0;
+			}
+
+			.main-container:has(.terminal) {
+				height: 100%;
+				min-height: 0;
+			}
+
+			main:has(> .terminal) {
+				display: flex;
+				flex: 1;
+				min-height: 0;
+				width: 100%;
+				max-width: calc(var(--content-width) + 2 * var(--space-4));
+				margin: 0;
+				padding: 0;
+			}
+
+			.terminal {
+				position: relative;
+				display: flex;
+				flex: 1;
+				flex-direction: column;
+				min-width: 0;
+				min-height: 0;
+				color: var(--color-ink);
+				font-family: var(--font-mono);
+				font-size: 0.875rem;
+				font-variant-ligatures: none;
+				line-height: 1.65;
+				touch-action: manipulation;
+			}
+
+			.terminal-body {
+				flex: 1;
+				min-height: 0;
+				padding: 16px 18px 0;
+				overflow-x: hidden;
+				overflow-y: auto;
+				overscroll-behavior: contain;
+				-webkit-overflow-scrolling: touch;
+				scrollbar-color: var(--color-rule) transparent;
+				scrollbar-width: thin;
+			}
+
+			.term-stream {
+				min-height: 0;
+			}
+
+			.term-line {
+				margin: 0;
+			}
+
+			.term-echo {
+				color: var(--terminal-signal);
+				font-weight: 600;
+			}
+
+			.term-prompt,
+			.prompt-label {
+				color: var(--terminal-signal);
+			}
+
+			.term-output {
+				margin: 0 0 14px;
+				padding: 0;
+				border: none;
+				border-radius: 0;
+				background: transparent;
+				font: inherit;
+				color: var(--color-ink-soft);
+				white-space: pre-wrap;
+				overflow-wrap: anywhere;
+			}
+
+			.term-output::first-line {
+				color: var(--color-ink);
+			}
+
+			.term-help {
+				display: flex;
+				flex-direction: column;
+			}
+
+			.term-help-line {
+				white-space: pre-wrap;
+				overflow-wrap: anywhere;
+			}
+
+			.term-help-title {
+				color: var(--terminal-signal);
+				font-weight: 600;
+			}
+
+			.term-help-cmd {
+				color: var(--terminal-signal);
+				font-weight: 600;
+			}
+
+			.term-help-game {
+				color: var(--glitch-blue);
+				font-weight: 600;
+			}
+
+			.term-help-desc {
+				color: var(--color-ink-muted);
+			}
+
+			.term-help-note {
+				color: var(--color-ink-muted);
+			}
+
+			.term-help-warn {
+				color: var(--glitch-red);
+				font-weight: 600;
+			}
+
+			.term-help-danger {
+				color: var(--glitch-orange, #ff984c);
+				font-weight: 600;
+			}
+
+			.term-clear-marker {
+				display: block;
+				height: 0;
+			}
+
+			.term-clear-filler {
+				display: block;
+				width: 100%;
+				flex-shrink: 0;
+			}
+
+			.term-candidates {
+				margin: 0 0 6px;
+				color: var(--color-ink-muted);
+				white-space: pre-wrap;
+			}
+
+			.term-output:last-child {
+				margin-bottom: 0;
+			}
+
+			.term-message {
+				margin: 0 0 14px;
+				color: var(--color-ink-soft);
+				white-space: pre-wrap;
+			}
+
+			.term-message.is-error {
+				color: var(--glitch-red);
+			}
+
+			.term-group {
+				margin: 12px 0 4px;
+				color: var(--terminal-signal);
+			}
+
+			.term-group:first-child {
+				margin-top: 0;
+			}
+
+			.term-list {
+				display: flex;
+				flex-direction: column;
+				gap: 2px;
+				margin: 4px 0 12px;
+			}
+
+			.term-post {
+				display: flex;
+				align-items: baseline;
+				gap: 12px;
+				min-width: 0;
+				color: var(--color-ink);
+				text-decoration: none;
+			}
+
+			.term-post:hover,
+			.term-post:focus-visible {
+				color: var(--terminal-signal);
+			}
+
+			.term-post:focus-visible {
+				outline: var(--focus-ring);
+				outline-offset: 0;
+			}
+
+			.term-index {
+				flex-shrink: 0;
+				min-width: 4ch;
+				color: var(--color-ink-muted);
+				font-size: 0.8125rem;
+				font-variant-numeric: tabular-nums;
+				user-select: none;
+			}
+
+			.term-mode-hint {
+				margin: 8px 0 0;
+				color: var(--glitch-amber);
+				font-size: 0.8125rem;
+				white-space: pre-wrap;
+			}
+
+			.prompt-mode {
+				color: var(--glitch-amber);
+				margin-right: 0.5ch;
+			}
+
+			.term-tree {
+				flex-shrink: 0;
+				color: var(--color-rule);
+				user-select: none;
+			}
+
+			.term-post-date {
+				flex-shrink: 0;
+				color: var(--color-ink-muted);
+				font-variant-numeric: tabular-nums;
+				font-size: 0.8125rem;
+			}
+
+			.term-post:hover .term-post-date,
+			.term-post:focus-visible .term-post-date {
+				color: inherit;
+			}
+
+			.term-post-title {
+				flex: 1;
+				min-width: 0;
+				white-space: pre-wrap;
+				overflow-wrap: anywhere;
+			}
+
+			.term-post-tags {
+				flex-shrink: 0;
+				color: var(--glitch-blue);
+				font-size: 0.8125rem;
+			}
+
+			.term-result {
+				flex-direction: column;
+				align-items: stretch;
+				gap: 2px;
+				margin-bottom: 6px;
+			}
+
+			.term-result-head {
+				display: flex;
+				align-items: baseline;
+				gap: 12px;
+				min-width: 0;
+			}
+
+			.term-desc {
+				color: var(--color-ink-muted);
+				font-size: 0.8125rem;
+				white-space: pre-wrap;
+				overflow-wrap: anywhere;
+			}
+
+			.term-result:hover .term-desc,
+			.term-result:focus-visible .term-desc {
+				color: inherit;
+				opacity: 0.8;
+			}
+
+			.term-section {
+				margin: 0 0 16px;
+			}
+
+			.term-section-title {
+				color: var(--terminal-signal);
+				margin-bottom: 2px;
+			}
+
+			.term-section-title + .term-meta {
+				margin-top: 0;
+			}
+
+			.term-meta {
+				color: var(--color-ink-muted);
+				font-size: 0.8125rem;
+				white-space: pre-wrap;
+				overflow-wrap: anywhere;
+			}
+
+			.term-entry {
+				display: flex;
+				align-items: baseline;
+				gap: 12px;
+				min-width: 0;
+				color: var(--color-ink);
+				text-decoration: none;
+			}
+
+			.term-entry:hover,
+			.term-entry:focus-visible {
+				color: var(--terminal-signal);
+			}
+
+			.term-entry:focus-visible {
+				outline: var(--focus-ring);
+				outline-offset: 2px;
+			}
+
+			.term-entry-name {
+				flex-shrink: 0;
+			}
+
+			.term-entry-female {
+				flex-shrink: 0;
+				color: var(--color-female);
+			}
+
+			.term-entry.is-female .term-entry-name {
+				color: var(--color-female);
+			}
+
+			.term-entry-url {
+				min-width: 0;
+				color: var(--color-ink-muted);
+				font-size: 0.8125rem;
+				overflow-wrap: anywhere;
+			}
+
+			.term-entry:hover .term-entry-url,
+			.term-entry:focus-visible .term-entry-url {
+				color: inherit;
+				opacity: 0.8;
+			}
+
+			.term-project {
+				margin-bottom: 10px;
+			}
+
+			.term-project:last-child {
+				margin-bottom: 0;
+			}
+
+			.term-project-desc {
+				color: var(--color-ink-soft);
+				white-space: pre-wrap;
+				overflow-wrap: anywhere;
+			}
+
+			.term-project-links {
+				display: flex;
+				flex-direction: column;
+				gap: 2px;
+				margin-top: 2px;
+			}
+
+			.term-notice {
+				margin-top: 6px;
+				color: var(--color-ink-muted);
+				font-size: 0.8125rem;
+				white-space: pre-wrap;
+			}
+
+			.term-sponsor-image {
+				margin: 0 0 14px;
+			}
+
+			.term-sponsor-image a {
+				display: inline-block;
+				line-height: 0;
+			}
+
+			.term-sponsor-image img {
+				display: block;
+				width: min(220px, 100%);
+				max-width: 100%;
+				border: 1px solid var(--color-rule);
+				border-radius: var(--radius-control);
+				background: var(--color-paper);
+			}
+
+			.term-sponsor-image a:hover img,
+			.term-sponsor-image a:focus-visible img {
+				border-color: var(--color-ink-muted);
+			}
+
+			.term-sponsor-image a:focus-visible {
+				outline: var(--focus-ring);
+				outline-offset: 2px;
+			}
+
+			.term-neofetch {
+				display: flex;
+				align-items: flex-start;
+				gap: 24px;
+				flex-wrap: wrap;
+			}
+
+			.term-logo {
+				margin: 0;
+				padding: 0;
+				border: none;
+				background: transparent;
+				color: var(--terminal-signal);
+				font: inherit;
+				line-height: 1.25;
+				white-space: pre;
+			}
+
+			.term-neofetch-info {
+				display: flex;
+				flex-direction: column;
+				min-width: 0;
+			}
+
+			.term-neofetch-key {
+				color: var(--terminal-signal);
+				font-weight: 600;
+			}
+
+			.term-neofetch-sep {
+				color: var(--color-ink-muted);
+			}
+
+			.term-matrix-canvas {
+				position: absolute;
+				inset: 0;
+				z-index: 6;
+				width: 100%;
+				height: 100%;
+				pointer-events: none;
+				transition: opacity 300ms ease;
+			}
+
+			.term-petals {
+				position: absolute;
+				inset: 0;
+				z-index: 5;
+				overflow: hidden;
+				pointer-events: none;
+			}
+
+			.term-petal {
+				position: absolute;
+				top: -1.5em;
+				line-height: 1;
+				opacity: 0;
+				animation: suiyan-term-petal-fall linear both;
+			}
+
+			@keyframes suiyan-term-petal-fall {
+				0% {
+					top: -1.5em;
+					opacity: 0;
+					transform: translateX(0) rotate(0deg);
+				}
+				12% {
+					opacity: 1;
+				}
+				100% {
+					top: 105%;
+					opacity: 0;
+					transform: translateX(var(--drift, 0px)) rotate(360deg);
+				}
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				.term-petal {
+					display: none;
+				}
+			}
+
+			.terminal-prompt {
+				display: block;
+				position: relative;
+				padding: 0 0 16px;
+				margin: 0;
+			}
+
+			.terminal-prompt.is-busy {
+				visibility: hidden;
+			}
+
+			.prompt-label {
+				white-space: nowrap;
+			}
+
+			.prompt-user {
+				color: var(--terminal-signal);
+			}
+
+			.prompt-sep {
+				color: var(--color-ink-muted);
+			}
+
+			.prompt-path {
+				color: var(--glitch-blue);
+			}
+
+			.prompt-sign {
+				color: var(--color-ink);
+			}
+
+			.prompt-line {
+				white-space: pre-wrap;
+				overflow-wrap: anywhere;
+			}
+
+			.prompt-cursor {
+				display: inline-block;
+				width: 1ch;
+				height: 1.25em;
+				vertical-align: text-bottom;
+				background: var(--terminal-signal);
+				color: var(--color-canvas);
+				text-align: center;
+				overflow: hidden;
+				animation: suiyan-term-cursor 1.05s steps(1, end) infinite;
+			}
+
+			.terminal.is-typing .prompt-cursor {
+				animation: none;
+			}
+
+			.terminal:not(.is-focused) .prompt-cursor {
+				background: transparent;
+				box-shadow: inset 0 0 0 1px var(--terminal-signal);
+				color: var(--color-ink);
+				animation: none;
+			}
+
+			@keyframes suiyan-term-cursor {
+				0%,
+				49% {
+					opacity: 1;
+				}
+				50%,
+				100% {
+					opacity: 0;
+				}
+			}
+
+			.prompt-ghost {
+				color: var(--color-ink-muted);
+				opacity: 0.55;
+			}
+
+			.term-completions {
+				position: absolute;
+				left: 0;
+				bottom: calc(100% - 2px);
+				z-index: 4;
+				min-width: min(340px, 100%);
+				max-width: 100%;
+				max-height: 240px;
+				overflow-y: auto;
+				scrollbar-width: thin;
+				padding: 4px 0;
+				border: 1px solid var(--color-rule);
+				background: var(--color-paper-muted);
+				box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+			}
+
+			.term-completions.is-below {
+				top: calc(100% - 2px);
+				bottom: auto;
+			}
+
+			.term-completion {
+				display: flex;
+				align-items: baseline;
+				gap: 12px;
+				padding: 2px 10px;
+				white-space: nowrap;
+			}
+
+			.term-completion.is-active {
+				background: var(--terminal-signal-soft);
+			}
+
+			.term-completion-cmd {
+				color: var(--terminal-signal);
+				font-weight: 600;
+			}
+
+			.term-completion-desc {
+				min-width: 0;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				color: var(--color-ink-muted);
+				font-size: 0.8125rem;
+			}
+
+			.term-completion.is-danger .term-completion-cmd,
+			.term-completion.is-danger .term-completion-desc {
+				color: var(--glitch-orange, #ff984c);
+			}
+
+			.term-completion.is-game .term-completion-cmd,
+			.term-completion.is-game .term-completion-desc {
+				color: var(--glitch-blue);
+			}
+
+			.prompt-input {
+				position: absolute;
+				left: 0;
+				top: 0;
+				width: 1px;
+				height: 1px;
+				padding: 0;
+				border: 0;
+				opacity: 0;
+				pointer-events: none;
+				font-size: 16px;
+			}
+
+			.term-echo .term-prompt {
+				color: var(--color-ink-muted);
+			}
+
+			.term-echo.is-danger,
+			.term-echo.is-danger .term-prompt,
+			.term-output.is-danger {
+				color: var(--glitch-orange, #ff984c);
+			}
+
+			.term-message.is-warning {
+				color: var(--glitch-amber);
+			}
+
+			.term-message.is-success {
+				color: var(--terminal-signal);
+			}
+
+
+			@media (max-width: 720px) {
+				.terminal-body {
+					padding: 12px 12px 0;
+				}
+
+				.term-neofetch {
+					flex-direction: column;
+					gap: 10px;
+				}
+
+				.terminal-prompt {
+					padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+				}
+
+				.prompt-input {
+					font-size: 16px;
+				}
+
+				.term-post {
+					gap: 8px;
+				}
+
+				.term-post-title,
+				.term-desc {
+					white-space: nowrap;
+					overflow: hidden;
+					text-overflow: ellipsis;
+				}
+
+				.term-post-tags {
+					display: none;
+				}
+			}
+		</style>
+	</head>
+	<body data-motion-page="console" data-page="archive-terminal">
+		<SiteShell>
+			<section
+				class="terminal"
+				aria-label="碎言控制台终端"
+				data-archive-terminal
+				data-archive-stats={JSON.stringify(terminalStats)}
+				data-archive-config={JSON.stringify(terminalConfig)}
+			>
+				<div class="terminal-body" data-term-scroll>
+					<div
+						class="term-stream"
+						data-term-output
+						role="log"
+						aria-live="polite"
+						aria-label="终端输出"
+					>
+						<noscript>
+							<div class="term-line term-echo"><span class="term-prompt">$</span> help</div>
+							<pre class="term-output">{TERMINAL_HELP_TEXT}</pre>
+						</noscript>
+					</div>
+					<form class="terminal-prompt" data-term-form>
+						<label class="prompt-label" for="terminal-input">
+							<span class="prompt-user">suiyan@archive</span><span class="prompt-sep">:</span><span class="prompt-path">~</span><span class="prompt-sign">$</span>{' '}<span class="prompt-mode" data-term-prompt-mode hidden></span>
+						</label>
+						<span class="prompt-line" aria-hidden="true">
+							<span data-term-before></span><span class="prompt-cursor" data-term-cursor></span><span data-term-after></span><span class="prompt-ghost" data-term-ghost></span>
+						</span>
+						<div id="term-completions" class="term-completions" data-term-completions role="listbox" aria-label="命令补全候选" hidden></div>
+						<input
+							id="terminal-input"
+							class="prompt-input"
+							data-term-input
+							type="text"
+							name="command"
+							autocomplete="off"
+							autocapitalize="off"
+							autocorrect="off"
+							spellcheck="false"
+							inputmode="text"
+							enterkeyhint="send"
+							aria-label="输入终端命令"
+							role="combobox"
+							aria-autocomplete="list"
+							aria-expanded="false"
+							aria-controls="term-completions"
+						/>
+					</form>
+					<div class="term-clear-filler" data-term-filler aria-hidden="true"></div>
+				</div>
+			</section>
+		</SiteShell>
+		<script>
+			import '../scripts/archive-terminal';
+		</script>
+	</body>
+</html>

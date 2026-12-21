@@ -6,12 +6,13 @@ import PageLoader from './PageLoader.astro';
 
 interface Props {
 	typewriter?: boolean;
+	loader?: boolean;
 }
 
-const { typewriter = false } = Astro.props;
+const { typewriter = false, loader = true } = Astro.props;
 ---
 
-<PageLoader />
+{loader && <PageLoader />}
 <div class="app-layout">
 	<div class="main-container">
 		<Header />

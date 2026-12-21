@@ -34,9 +34,6 @@ const displayPathMobile = pathSegments.length > 0 ? `/${pathSegments[pathSegment
 						</HeaderLink>
 					))}
 				</div>
-				<a href="/search" class="search-link" aria-label="搜索" title="搜索" data-motion-nav-item>
-					<Icon name="mdi:magnify" width={20} height={20} aria-hidden="true" />
-				</a>
 			</div>
 		</div>
 	</nav>
@@ -169,8 +166,7 @@ const displayPathMobile = pathSegments.length > 0 ? `/${pathSegments[pathSegment
 		gap: 0.125rem;
 		align-items: center;
 	}
-	.internal-links a,
-	.search-link {
+	.internal-links a {
 		position: relative;
 		display: inline-flex;
 		align-items: center;
@@ -182,8 +178,7 @@ const displayPathMobile = pathSegments.length > 0 ? `/${pathSegments[pathSegment
 			color var(--duration-fast) ease,
 			background-color var(--duration-fast) ease;
 	}
-	.internal-links a:hover,
-	.search-link:hover {
+	.internal-links a:hover {
 		background-color: var(--color-paper);
 		color: var(--hover-accent);
 	}
@@ -201,7 +196,6 @@ const displayPathMobile = pathSegments.length > 0 ? `/${pathSegments[pathSegment
 		transform: scaleX(1);
 		animation: suiyan-nav-line-in 280ms var(--ease-standard);
 	}
-	.search-link:focus-visible,
 	.internal-links a:focus-visible {
 		outline: var(--focus-ring);
 		outline-offset: 2px;
@@ -226,8 +220,7 @@ const displayPathMobile = pathSegments.length > 0 ? `/${pathSegments[pathSegment
 	}
 
 	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-		.internal-links a:hover svg,
-		.search-link:hover svg {
+		.internal-links a:hover svg {
 			animation: suiyan-nav-icon-glitch 120ms steps(2, end);
 		}
 	}
@@ -291,8 +284,7 @@ const displayPathMobile = pathSegments.length > 0 ? `/${pathSegments[pathSegment
 		.window-title-mobile {
 			display: flex;
 		}
-		.internal-links a,
-		.search-link {
+		.internal-links a {
 			width: 32px;
 			height: 32px;
 		}
