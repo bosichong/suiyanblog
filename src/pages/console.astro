@@ -148,9 +148,8 @@ const terminalStats: ArchiveTerminalStats = {
 				min-height: 0;
 				color: var(--color-ink);
 				font-family: var(--font-mono);
-				font-size: 0.875rem;
-				font-variant-ligatures: none;
-				line-height: 1.65;
+				font-size: var(--text-small);
+				line-height: 1.7;
 				touch-action: manipulation;
 			}
 
@@ -313,7 +312,6 @@ const terminalStats: ArchiveTerminalStats = {
 				flex-shrink: 0;
 				min-width: 4ch;
 				color: var(--color-ink-muted);
-				font-size: 0.8125rem;
 				font-variant-numeric: tabular-nums;
 				user-select: none;
 			}
@@ -321,7 +319,6 @@ const terminalStats: ArchiveTerminalStats = {
 			.term-mode-hint {
 				margin: 8px 0 0;
 				color: var(--glitch-amber);
-				font-size: 0.8125rem;
 				white-space: pre-wrap;
 			}
 
@@ -340,7 +337,6 @@ const terminalStats: ArchiveTerminalStats = {
 				flex-shrink: 0;
 				color: var(--color-ink-muted);
 				font-variant-numeric: tabular-nums;
-				font-size: 0.8125rem;
 			}
 
 			.term-post:hover .term-post-date,
@@ -358,7 +354,6 @@ const terminalStats: ArchiveTerminalStats = {
 			.term-post-tags {
 				flex-shrink: 0;
 				color: var(--glitch-blue);
-				font-size: 0.8125rem;
 			}
 
 			.term-result {
@@ -377,7 +372,6 @@ const terminalStats: ArchiveTerminalStats = {
 
 			.term-desc {
 				color: var(--color-ink-muted);
-				font-size: 0.8125rem;
 				white-space: pre-wrap;
 				overflow-wrap: anywhere;
 			}
@@ -403,7 +397,6 @@ const terminalStats: ArchiveTerminalStats = {
 
 			.term-meta {
 				color: var(--color-ink-muted);
-				font-size: 0.8125rem;
 				white-space: pre-wrap;
 				overflow-wrap: anywhere;
 			}
@@ -486,7 +479,6 @@ const terminalStats: ArchiveTerminalStats = {
 			.term-entry-url {
 				min-width: 0;
 				color: var(--color-ink-muted);
-				font-size: 0.8125rem;
 				overflow-wrap: anywhere;
 			}
 
@@ -520,7 +512,6 @@ const terminalStats: ArchiveTerminalStats = {
 			.term-notice {
 				margin-top: 6px;
 				color: var(--color-ink-muted);
-				font-size: 0.8125rem;
 				white-space: pre-wrap;
 			}
 
@@ -753,7 +744,6 @@ const terminalStats: ArchiveTerminalStats = {
 				overflow: hidden;
 				text-overflow: ellipsis;
 				color: var(--color-ink-muted);
-				font-size: 0.8125rem;
 			}
 
 			.term-completion.is-danger .term-completion-cmd,
@@ -799,6 +789,11 @@ const terminalStats: ArchiveTerminalStats = {
 
 
 			@media (max-width: 720px) {
+				.terminal {
+					font-size: var(--text-caption);
+					line-height: 1.6;
+				}
+
 				.terminal-body {
 					padding: 12px 12px 0;
 				}
