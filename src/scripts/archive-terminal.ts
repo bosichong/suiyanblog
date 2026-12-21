@@ -1828,7 +1828,7 @@ if (
 					'点击条目在新窗口打开，邮件将调用系统邮件客户端',
 				);
 				const list = document.createElement('div');
-				list.className = 'term-list';
+				list.className = 'term-list is-stacked';
 				section.append(list);
 				output.append(section);
 				scrollToBottom();
@@ -1838,7 +1838,7 @@ if (
 					if (stale(runId)) return;
 					const item = items[index];
 					const number = index + 1;
-					list.append(createEntry(item.name, item.url, false, number));
+					list.append(createEntry(item.name, item.url, false, number, true));
 					collected.push({ label: item.name, url: item.url });
 					scrollToBottom();
 					await sleep(14);
