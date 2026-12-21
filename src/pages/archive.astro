@@ -17,21 +17,36 @@ const minimalPosts = allPosts.map(post => ({
 	time: post.data.time,
 }));
 
-// 按年月分组文章
-const postsByMonth: { [key: string]: typeof minimalPosts } = {};
+// 按年份 / 月份分组，均按降序排列
+const yearGroups = new Map<string, Map<string, typeof minimalPosts>>();
 minimalPosts.forEach((post) => {
 	const date = new Date(post.time);
-	const year = date.getFullYear();
+	const year = String(date.getFullYear());
 	const month = String(date.getMonth() + 1).padStart(2, '0');
-	const key = `${year}/${month}`;
-	if (!postsByMonth[key]) {
-		postsByMonth[key] = [];
+	let months = yearGroups.get(year);
+	if (!months) {
+		months = new Map();
+		yearGroups.set(year, months);
 	}
-	postsByMonth[key].push(post);
+	const key = `${year}/${month}`;
+	const list = months.get(key) ?? [];
+	list.push(post);
+	months.set(key, list);
 });
 
-// 按年月降序排序
-const sortedMonths = Object.keys(postsByMonth).sort((a, b) => b.localeCompare(a));
+const archiveYears = Array.from(yearGroups.entries())
+	.sort(([a], [b]) => b.localeCompare(a))
+	.map(([year, months]) => {
+		const monthGroups = Array.from(months.entries()).sort(([a], [b]) =>
+			b.localeCompare(a),
+		);
+		return {
+			year,
+			count: monthGroups.reduce((total, [, posts]) => total + posts.length, 0),
+			months: monthGroups.map(([month, posts]) => ({ month, posts })),
+		};
+	});
+const latestYear = archiveYears[0]?.year ?? '';
 
 const lastUpdated = stats.latestPostDate ?? new Date();
 ---
@@ -68,6 +83,69 @@ const lastUpdated = stats.latestPostDate ?? new Date();
 			.archive-dates {
 				margin-top: var(--space-4);
 				margin-bottom: var(--space-6);
+			}
+
+			.archive-years {
+				display: flex;
+				flex-wrap: wrap;
+				gap: var(--space-1);
+				margin-bottom: var(--space-6);
+				border-bottom: 1px solid var(--border);
+			}
+
+			.archive-year-tab {
+				display: inline-flex;
+				align-items: baseline;
+				gap: var(--space-2);
+				padding: var(--space-3) var(--space-4);
+				margin-bottom: -1px;
+				border: none;
+				border-bottom: 2px solid transparent;
+				background: transparent;
+				color: var(--text-muted);
+				font-family: var(--font-display);
+				font-size: var(--text-h4);
+				font-weight: 600;
+				cursor: pointer;
+				white-space: nowrap;
+				transition:
+					color var(--duration-fast) ease,
+					border-color var(--duration-fast) ease;
+			}
+
+			.archive-year-tab:hover {
+				color: var(--hover-accent);
+			}
+
+			.archive-year-tab[aria-selected='true'] {
+				color: var(--accent-dark);
+				border-bottom-color: var(--accent);
+			}
+
+			.archive-year-tab:focus-visible {
+				outline: var(--focus-ring);
+				outline-offset: -2px;
+			}
+
+			.archive-year-count {
+				font-family: var(--font-mono);
+				font-size: var(--text-caption);
+				font-weight: 500;
+				color: var(--footer-text);
+				transition: color var(--duration-fast) ease;
+			}
+
+			.archive-year-tab[aria-selected='true'] .archive-year-count {
+				color: var(--accent);
+			}
+
+			.archive-empty {
+				margin: 0;
+				padding: var(--space-10) var(--space-6);
+				border: 1px dashed var(--border);
+				color: var(--text-muted);
+				font-size: var(--text-body);
+				text-align: center;
 			}
 
 			.archive-metrics {
@@ -282,6 +360,11 @@ const lastUpdated = stats.latestPostDate ?? new Date();
 				.archive-metrics {
 					grid-template-columns: repeat(2, minmax(0, 1fr));
 				}
+
+				.archive-year-tab {
+					padding: var(--space-2) var(--space-3);
+					font-size: var(--text-base);
+				}
 				
 				summary {
 					font-size: var(--text-lead);
@@ -387,44 +470,79 @@ const lastUpdated = stats.latestPostDate ?? new Date();
 					</dl>
 				</div>
 				
-				{sortedMonths.map((month, index) => (
-					<details name="archive" open={index === 0} data-motion-month data-motion-frame>
-						<summary>
-							<span>
-								<span class="month-badge">{month}</span>
-								<span class="post-count">{postsByMonth[month].length} 篇文章</span>
-							</span>
-						</summary>
-						{postsByMonth[month].map((post) => (
-							<a href={`/blog/${post.id}`} class="post-item" >
-								<span class="post-title">
-									<span class="sr-only">
-										{post.title}，{formatDateMedium(post.time)}
-									</span>
-									<span
-										aria-hidden="true"
-										data-typewriter
-										data-glitch-text="micro"
-										data-glitch-on="idle hover"
-										data-glitch-group="title"
-										data-glitch-introduce
-										data-glitch-idle-chance="0.78"
-										data-glitch-hover-chance="0.32"
-										data-glitch-cooldown="1800"
-									>{post.title}</span>
-								</span>
-								<div class="post-line" aria-hidden="true"></div>
-								<time class="post-date" datetime={post.time} aria-hidden="true">
-									{formatDateMedium(post.time)}
-								</time>
-							</a>
+				{archiveYears.length > 0 && (
+					<div
+						class="archive-years"
+						role="tablist"
+						aria-label="按年份查看归档"
+						data-motion-archive-years
+						data-motion-frame
+					>
+						{archiveYears.map(({ year, count }) => (
+							<button
+								type="button"
+								role="tab"
+								class="archive-year-tab"
+								data-year-tab={year}
+								aria-selected={year === latestYear}
+								tabindex={year === latestYear ? 0 : -1}
+							>
+								<span>{year}</span>
+								<span class="archive-year-count" aria-hidden="true">{count}</span>
+								<span class="sr-only">，共 {count} 篇文章</span>
+							</button>
 						))}
-					</details>
+					</div>
+				)}
+
+				{archiveYears.length === 0 && (
+					<p class="archive-empty">博主暂时还没有更新文章</p>
+				)}
+
+				{archiveYears.map(({ year, months }) => (
+					<div class="archive-year-panel" data-year-panel={year} hidden={year !== latestYear}>
+						{months.map(({ month, posts }, index) => (
+							<details name="archive" open={year === latestYear && index === 0} data-motion-month data-motion-frame>
+								<summary>
+									<span>
+										<span class="month-badge">{month}</span>
+										<span class="post-count">{posts.length} 篇文章</span>
+									</span>
+								</summary>
+								{posts.map((post) => (
+									<a href={`/blog/${post.id}`} class="post-item">
+										<span class="post-title">
+											<span class="sr-only">
+												{post.title}，{formatDateMedium(post.time)}
+											</span>
+											<span
+												aria-hidden="true"
+												data-typewriter
+												data-type-text={post.title}
+												data-glitch-text="micro"
+												data-glitch-on="idle hover"
+												data-glitch-group="title"
+												data-glitch-introduce
+												data-glitch-idle-chance="0.78"
+												data-glitch-hover-chance="0.32"
+												data-glitch-cooldown="1800"
+											>{post.title}</span>
+										</span>
+										<div class="post-line" aria-hidden="true"></div>
+										<time class="post-date" datetime={post.time} aria-hidden="true">
+											{formatDateMedium(post.time)}
+										</time>
+									</a>
+								))}
+							</details>
+						))}
+					</div>
 				))}
 			</section>
 		</SiteShell>
 		<script>
 			import '../scripts/page-motion';
+			import '../scripts/archive-tabs';
 		</script>
 	</body>
 </html>

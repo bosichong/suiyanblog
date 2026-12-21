@@ -1244,6 +1244,7 @@ async function initialiseMotion(currentPage: MotionPage) {
 			});
 		} else if (currentPage === 'archive') {
 			const header = document.querySelector('[data-motion-archive-header]');
+			const years = document.querySelector('[data-motion-archive-years]');
 			const months = document.querySelectorAll<HTMLElement>('[data-motion-month]');
 
 			if (header) {
@@ -1256,7 +1257,15 @@ async function initialiseMotion(currentPage: MotionPage) {
 					},
 				});
 			}
+			if (years) {
+				scenes.push({
+					element: years,
+					reveal: () => revealFrame(years),
+				});
+			}
 			months.forEach((month) => {
+				// 隐藏的年份面板不参与加载绘制
+				if (!month.offsetParent) return;
 				scenes.push({
 					element: month,
 					reveal: () => {
