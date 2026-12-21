@@ -41,7 +41,6 @@ const COMMANDS = [
 	'contact',
 	'rss',
 	'coffee',
-	'neofetch',
 	'today',
 	'matrix',
 	'linkle',
@@ -53,16 +52,15 @@ const COMMAND_SUMMARY: Record<string, string> = {
 	help: '显示帮助信息',
 	clear: '清空终端输出',
 	Boom: '千万不要输入这个命令！！！',
-	info: '查看站点基本信息',
+	info: '查看站点信息与终端系统信息',
 	about: '查看关于站长',
-	fuck: '查看站长在干嘛',
+	fuck: '查看站长在干嘛？',
 	links: '查看友链列表',
 	blogroll: '查看博客聚合平台',
 	projects: '查看开源项目',
 	contact: '查看联系方式与社交链接',
 	rss: '查看 RSS 订阅地址',
 	coffee: '请站长喝咖啡（赞赏支持与赞赏记录）',
-	neofetch: '查看站点终端系统信息',
 	today: '查看历史上的今天发布的文章',
 	matrix: '来一场绿色字符雨',
 	linkle: '猜友链 · 记忆大考验',
@@ -73,16 +71,15 @@ const COMMAND_HELP: Record<string, string> = {
 	find: '用法: find <关键词>\n  在文章标题、描述、标签中搜索，返回匹配的文章列表。\n  支持 -h / --help。',
 	help: '用法: help [命令]\n  不带参数显示全部帮助；help ls 查看单个命令说明。',
 	clear: '用法: clear\n  清空当前屏幕（保留滚屏历史）。',
-	info: '用法: info\n  显示站点名称、描述、作者、地址、RSS 与运行概览。',
+	info: '用法: info\n  显示站点信息、作者、地址、RSS、运行概览与终端系统信息。',
 	about: '用法: about\n  显示关于站长。',
-	fuck: '用法: fuck\n  显示站长在干嘛。',
+	fuck: '用法: fuck\n  显示站长在干嘛？',
 	links: '用法: links [关键词]\n  列出友链；带关键词时按名称或网址筛选。',
 	blogroll: '用法: blogroll [关键词]\n  列出博客聚合平台；带关键词时按名称或网址筛选。',
 	projects: '用法: projects [关键词]\n  列出开源项目；带关键词时按项目名称筛选。',
 	contact: '用法: contact\n  显示联系方式与社交链接。',
 	rss: '用法: rss\n  显示 RSS 订阅地址。',
 	coffee: '用法: coffee\n  显示赞赏支持与赞赏记录。',
-	neofetch: '用法: neofetch\n  显示站点终端系统信息。',
 	today: '用法: today\n  查看历史上今天发布的文章。',
 	matrix: '用法: matrix\n  在终端里下一场绿色字符雨。',
 	linkle: '用法: linkle\n  猜友链 · 记忆大考验，5 题一局，输入 0 或按 Esc 退出。',
@@ -170,9 +167,28 @@ if (
 	window.addEventListener('pointerdown', requestSkip, { capture: true });
 	window.addEventListener('keydown', requestSkip, { capture: true });
 
+	const syncViewportHeight = () => {
+		const viewport = window.visualViewport;
+		if (!viewport) return;
+		const isMobile = window.matchMedia('(max-width: 767px)').matches;
+		if (isMobile) {
+			document.documentElement.style.setProperty(
+				'--term-vh',
+				`${Math.round(viewport.height)}px`,
+			);
+		} else {
+			document.documentElement.style.removeProperty('--term-vh');
+		}
+	};
+	syncViewportHeight();
+	window.addEventListener('resize', syncViewportHeight);
 	window.visualViewport?.addEventListener('resize', () => {
+		syncViewportHeight();
 		if (document.activeElement === input) keepPromptVisible();
 		updateClearLayout();
+	});
+	window.visualViewport?.addEventListener('scroll', () => {
+		if (document.activeElement === input) keepPromptVisible();
 	});
 	if ('ResizeObserver' in window) {
 		const clearObserver = new ResizeObserver(() => {
@@ -309,6 +325,12 @@ if (
 	const keepPromptVisible = () => {
 		window.requestAnimationFrame(() => {
 			followOutput = true;
+			if (
+				window.matchMedia('(max-width: 767px)').matches &&
+				window.scrollY !== 0
+			) {
+				window.scrollTo(0, 0);
+			}
 			scrollToBottom(true);
 		});
 	};
@@ -945,10 +967,10 @@ if (
 		focusInput(true);
 	};
 
-	const renderNeofetch = async (runId: number) => {
+	const renderInfo = async (runId: number) => {
 		const site = config.site;
 		if (!site) {
-			appendMessage('neofetch: 站点配置不可用', true);
+			appendMessage('info: 站点配置不可用', true);
 			return;
 		}
 		const container = document.createElement('div');
@@ -1155,6 +1177,7 @@ if (
 		url: string,
 		female = false,
 		number?: number,
+		stacked = false,
 	) => {
 		const link = document.createElement('a');
 		link.className = 'term-entry';
@@ -1163,28 +1186,38 @@ if (
 			link.target = '_blank';
 			link.rel = 'noopener noreferrer';
 		}
+		let head: HTMLElement = link;
+		if (stacked) {
+			link.classList.add('is-stacked');
+			head = document.createElement('span');
+			head.className = 'term-entry-head';
+		}
 		if (number) {
 			const indexSpan = document.createElement('span');
 			indexSpan.className = 'term-index';
 			indexSpan.textContent = `[${number}]`;
-			link.append(indexSpan);
+			head.append(indexSpan);
 		}
 		const nameSpan = document.createElement('span');
 		nameSpan.className = 'term-entry-name';
 		nameSpan.textContent = name;
-		link.append(nameSpan);
+		head.append(nameSpan);
 		if (female) {
 			link.classList.add('is-female');
 			const femaleMark = document.createElement('span');
 			femaleMark.className = 'term-entry-female';
 			femaleMark.textContent = '♀';
 			femaleMark.title = '女性博主';
-			link.append(femaleMark);
+			head.append(femaleMark);
 		}
 		const urlSpan = document.createElement('span');
 		urlSpan.className = 'term-entry-url';
 		urlSpan.textContent = url;
-		link.append(urlSpan);
+		if (stacked) {
+			link.append(head, urlSpan);
+		} else {
+			link.append(urlSpan);
+		}
 		return link;
 	};
 
@@ -1626,27 +1659,9 @@ if (
 			case 'find':
 				await runFind(args, runId);
 				break;
-			case 'info': {
-				const site = config.site;
-				if (!site) {
-					appendMessage('info: 站点配置不可用', true);
-					break;
-				}
-				await streamText(
-					[
-						'站点信息',
-						`  名称    ${site.title} (${site.titleEn})`,
-						`  描述    ${site.description}`,
-						`  作者    ${site.author}`,
-						`  地址    ${site.url}`,
-						`  RSS     ${site.rss}`,
-						`  运行    ${stats.runningDays ?? 0} 天 · ${stats.postCount ?? 0} 篇文章 · ${stats.totalCharacters ?? 0} 字`,
-					].join('\n'),
-					22,
-					runId,
-				);
+			case 'info':
+				await renderInfo(runId);
 				break;
-			}
 			case 'about': {
 				const about = config.about;
 				if (!about) {
@@ -1671,7 +1686,7 @@ if (
 				}
 				await streamText(
 					[
-						'在干嘛',
+						'在干嘛？',
 						...about.nowItems.map((item) => `  ${item}`),
 					].join('\n'),
 					22,
@@ -1707,7 +1722,7 @@ if (
 					section.append(empty);
 				} else {
 					const list = document.createElement('div');
-					list.className = 'term-list';
+					list.className = 'term-list is-stacked';
 					section.append(list);
 					for (let index = 0; index < matched.length; index++) {
 						if (stale(runId)) return;
@@ -1719,6 +1734,7 @@ if (
 								item.url,
 								'female' in item && item.female === true,
 								number,
+								true,
 							),
 						);
 						collected.push({ label: item.name, url: item.url });
@@ -1890,9 +1906,6 @@ if (
 				);
 				break;
 			}
-			case 'neofetch':
-				await renderNeofetch(runId);
-				break;
 			case 'today':
 				await runToday(runId);
 				break;

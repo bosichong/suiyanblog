@@ -9,6 +9,7 @@ const pathSegments = Astro.url.pathname
 	.filter(Boolean);
 const displayPath = pathSegments.length > 0 ? `/${pathSegments.join('/')}` : '/';
 const displayPathMobile = pathSegments.length > 0 ? `/${pathSegments[pathSegments.length - 1]}` : '/';
+const hideTitleCursor = pathSegments.length === 1 && pathSegments[0] === 'console';
 ---
 
 <header>
@@ -21,10 +22,10 @@ const displayPathMobile = pathSegments.length > 0 ? `/${pathSegments[pathSegment
 				<span class="is-maximize"></span>
 			</div>
 			<span class="window-title">
-				<span class="window-title-text">{displayPath}</span><span class="window-title-cursor" aria-hidden="true"></span>
+				<span class="window-title-text">{displayPath}</span>{!hideTitleCursor && <span class="window-title-cursor" aria-hidden="true"></span>}
 			</span>
 			<span class="window-title window-title-mobile">
-				<span class="window-title-text">{displayPathMobile}</span><span class="window-title-cursor" aria-hidden="true"></span>
+				<span class="window-title-text">{displayPathMobile}</span>{!hideTitleCursor && <span class="window-title-cursor" aria-hidden="true"></span>}
 			</span>
 			<div class="window-actions">
 				<div class="internal-links" id="nav-menu">

@@ -118,8 +118,9 @@ const terminalStats: ArchiveTerminalStats = {
 		/>
 		<style is:global>
 			.app-layout:has(.terminal) {
-				height: 100vh;
-				height: 100dvh;
+				box-sizing: border-box;
+				height: var(--term-vh, 100vh);
+				height: var(--term-vh, 100dvh);
 				min-height: 0;
 			}
 
@@ -416,6 +417,49 @@ const terminalStats: ArchiveTerminalStats = {
 				text-decoration: none;
 			}
 
+			.term-list.is-stacked {
+				gap: 8px;
+			}
+
+			.term-entry.is-stacked {
+				flex-direction: column;
+				align-items: flex-start;
+				gap: 0;
+				max-width: 100%;
+			}
+
+			.term-entry-head {
+				display: flex;
+				align-items: baseline;
+				gap: 8px;
+				width: 100%;
+				min-width: 0;
+			}
+
+			.term-entry.is-stacked .term-entry-name {
+				flex: 0 1 auto;
+				min-width: 0;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+
+			.term-entry.is-stacked .term-entry-female {
+				flex-shrink: 0;
+			}
+
+			.term-entry.is-stacked .term-entry-url {
+				display: block;
+				box-sizing: border-box;
+				width: 100%;
+				min-width: 0;
+				padding-left: calc(4ch + 8px);
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+				overflow-wrap: normal;
+			}
+
 			.term-entry:hover,
 			.term-entry:focus-visible {
 				color: var(--terminal-signal);
@@ -641,11 +685,13 @@ const terminalStats: ArchiveTerminalStats = {
 				animation: none;
 			}
 
-			.terminal:not(.is-focused) .prompt-cursor {
-				background: transparent;
-				box-shadow: inset 0 0 0 1px var(--terminal-signal);
-				color: var(--color-ink);
-				animation: none;
+			@media (hover: hover) {
+				.terminal:not(.is-focused) .prompt-cursor {
+					background: transparent;
+					box-shadow: inset 0 0 0 1px var(--terminal-signal);
+					color: var(--color-ink);
+					animation: none;
+				}
 			}
 
 			@keyframes suiyan-term-cursor {
