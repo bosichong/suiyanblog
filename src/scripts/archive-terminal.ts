@@ -1608,7 +1608,8 @@ if (
 		for (let index = 0; index < matched.length; index++) {
 			if (stale(runId)) return;
 			const post = matched[index];
-			list.append(createPostRow(post, true, '', index + 1));
+			const treeMark = index === matched.length - 1 ? '└─' : '├─';
+			list.append(createPostRow(post, false, treeMark, index + 1));
 			collected.push({ label: post.title, url: post.url });
 			scrollToBottom();
 			await sleep(14);
