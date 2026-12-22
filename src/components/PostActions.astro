@@ -37,43 +37,40 @@ const closedNoticeConfig = COMMENTS_CONFIG.disabled
 	<div class="comment-content" id="comment-content">
 		{showComments && (
 		<div
-			class="comment-terminal"
+			class="comment-loader"
 			data-comment-loader
 			role="status"
 			aria-live="polite"
-			aria-label="正在连接评论数据服务器"
+			aria-label="正在载入评论"
 		>
-			<div class="suiyan-loader__window comment-terminal__window">
-				<div class="suiyan-loader__chrome">
-					<div class="suiyan-loader__lights" aria-hidden="true">
-						<span class="is-red"></span>
-						<span class="is-yellow"></span>
-						<span class="is-green"></span>
-					</div>
-					<span class="suiyan-loader__title">suiyan://comment-connect</span>
-					<span class="suiyan-loader__live" data-comment-live>AI</span>
-				</div>
-				<div class="suiyan-loader__body">
-					<div
-						class="suiyan-loader__output"
-						data-comment-terminal-output
-						aria-hidden="true"
-					></div>
-					<div class="suiyan-loader__agent">
-						<span class="suiyan-loader__agent-mark">AI</span>
-						<span data-comment-terminal-status>
-							正在连接评论数据服务器，数据加载可能较慢
-						</span>
-						<span class="suiyan-loader__typing" aria-hidden="true">
-							<i></i>
-							<i></i>
-							<i></i>
-						</span>
+			<div class="comment-loader__head">
+				<span class="comment-loader__dots" aria-hidden="true">
+					<i></i>
+					<i></i>
+					<i></i>
+				</span>
+				<span class="comment-loader__title">suiyan://comments</span>
+				<span class="comment-loader__status" data-comment-status>正在载入评论</span>
+			</div>
+			<div class="comment-skeleton" aria-hidden="true">
+				<div class="comment-skeleton__item">
+					<span class="comment-skeleton__avatar"></span>
+					<div class="comment-skeleton__lines">
+						<span class="comment-skeleton__line is-short"></span>
+						<span class="comment-skeleton__line"></span>
+						<span class="comment-skeleton__line is-mid"></span>
 					</div>
 				</div>
-				<div class="suiyan-loader__footer">
-					<span>suiyan.cc / comments</span>
-					<span data-comment-terminal-footer>connecting · please wait</span>
+				<div class="comment-skeleton__item">
+					<span class="comment-skeleton__avatar"></span>
+					<div class="comment-skeleton__lines">
+						<span class="comment-skeleton__line is-short"></span>
+						<span class="comment-skeleton__line is-mid"></span>
+					</div>
+				</div>
+				<div class="comment-skeleton__form">
+					<span class="comment-skeleton__line is-short"></span>
+					<span class="comment-skeleton__box"></span>
 				</div>
 			</div>
 		</div>
@@ -109,43 +106,176 @@ const closedNoticeConfig = COMMENTS_CONFIG.disabled
 		min-height: 0;
 	}
 
-	.comment-terminal {
+	.comment-loader {
 		margin: var(--space-8) 0 var(--space-6);
+		overflow: hidden;
+		border: 1px solid var(--color-rule);
+		border-radius: var(--radius-control);
+		background: var(--color-paper);
 		transition:
 			opacity var(--duration-base) ease,
 			transform var(--duration-base) var(--ease-standard),
 			visibility var(--duration-base) ease;
 	}
 
-	.comment-terminal.is-leaving {
+	.comment-loader.is-leaving {
 		opacity: 0;
 		transform: translateY(-4px);
 		visibility: hidden;
 		pointer-events: none;
 	}
 
-	.comment-terminal__window {
-		box-sizing: border-box;
-		width: min(100%, 560px);
-		max-width: 100%;
-		margin-inline: auto;
-		box-shadow: none;
+	.comment-loader__head {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		min-height: 38px;
+		padding: 0 14px;
+		border-bottom: 1px solid var(--color-rule-soft);
+		background: var(--color-paper-muted);
+		color: var(--color-ink-muted);
+		font-family: var(--font-mono);
+		font-size: 11px;
+		letter-spacing: 0.02em;
 	}
 
-	.comment-terminal .suiyan-loader__body {
-		min-height: 335px;
+	.comment-loader__dots {
+		display: flex;
+		flex: none;
+		gap: 6px;
 	}
 
-	.comment-terminal .suiyan-loader__output {
-		height: 245px;
+	.comment-loader__dots i {
+		width: 6px;
+		height: 6px;
+		border-radius: var(--radius-pill);
+		background: var(--color-ink-muted);
+		opacity: 0.45;
 	}
 
-	.comment-terminal.is-timeout .suiyan-loader__live {
-		border-color: color-mix(in srgb, var(--glitch-red) 38%, var(--color-rule));
-		background: color-mix(in srgb, var(--glitch-red) 10%, var(--color-paper-muted));
+	.comment-loader__dots i:nth-child(1) {
+		background: var(--glitch-red);
+		opacity: 0.7;
+	}
+
+	.comment-loader__dots i:nth-child(2) {
+		background: var(--glitch-amber);
+		opacity: 0.7;
+	}
+
+	.comment-loader__dots i:nth-child(3) {
+		background: var(--terminal-signal);
+		opacity: 0.7;
+	}
+
+	.comment-loader__title {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.comment-loader__status {
+		flex: none;
+		color: var(--color-ink-soft);
+	}
+
+	.comment-loader.is-timeout .comment-loader__status {
 		color: var(--glitch-red);
 	}
 
+	.comment-loader.is-timeout .comment-skeleton__avatar,
+	.comment-loader.is-timeout .comment-skeleton__line,
+	.comment-loader.is-timeout .comment-skeleton__box {
+		animation: none;
+		background: color-mix(in srgb, var(--color-ink) 8%, var(--color-paper));
+		opacity: 0.6;
+	}
+
+	.comment-skeleton {
+		display: flex;
+		flex-direction: column;
+		gap: 18px;
+		padding: 18px 16px 20px;
+	}
+
+	.comment-skeleton__item {
+		display: flex;
+		gap: 12px;
+	}
+
+	.comment-skeleton__avatar,
+	.comment-skeleton__line,
+	.comment-skeleton__box {
+		display: block;
+		border-radius: var(--radius-control);
+		background: linear-gradient(
+			90deg,
+			color-mix(in srgb, var(--color-ink) 6%, var(--color-paper)) 0%,
+			color-mix(in srgb, var(--color-ink) 13%, var(--color-paper)) 50%,
+			color-mix(in srgb, var(--color-ink) 6%, var(--color-paper)) 100%
+		);
+		background-size: 200% 100%;
+		animation: comment-skeleton-shimmer 1.8s ease-in-out infinite;
+	}
+
+	.comment-skeleton__avatar {
+		flex: none;
+		width: 36px;
+		height: 36px;
+		border-radius: var(--radius-pill);
+	}
+
+	.comment-skeleton__lines {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		gap: 9px;
+		min-width: 0;
+		padding-top: 3px;
+	}
+
+	.comment-skeleton__line {
+		height: 10px;
+	}
+
+	.comment-skeleton__line.is-short {
+		width: 28%;
+	}
+
+	.comment-skeleton__line.is-mid {
+		width: 68%;
+	}
+
+	.comment-skeleton__item:nth-child(2) .comment-skeleton__avatar,
+	.comment-skeleton__item:nth-child(2) .comment-skeleton__line {
+		animation-delay: 0.18s;
+	}
+
+	.comment-skeleton__form {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		padding-top: 16px;
+		border-top: 1px solid var(--color-rule-soft);
+	}
+
+	.comment-skeleton__box {
+		height: 76px;
+		animation-delay: 0.36s;
+	}
+
+	@keyframes comment-skeleton-shimmer {
+		from {
+			background-position: 200% 0;
+		}
+		to {
+			background-position: -200% 0;
+		}
+	}
+
+	.comment-loader[hidden],
 	.comment-app[hidden],
 	.comment-lost[hidden] {
 		display: none;
@@ -199,107 +329,28 @@ const closedNoticeConfig = COMMENTS_CONFIG.disabled
 	}
 
 	@media (max-width: 640px) {
-		.comment-terminal {
+		.comment-loader {
 			margin: var(--space-6) 0 var(--space-5);
 		}
 
-		.comment-terminal .suiyan-loader__chrome {
-			grid-template-columns: 56px minmax(0, 1fr) 54px;
-			min-height: 38px;
-			padding-inline: 12px;
-		}
-
-		.comment-terminal .suiyan-loader__lights {
-			gap: 6px;
-		}
-
-		.comment-terminal .suiyan-loader__lights span {
-			width: 6px;
-			height: 6px;
-		}
-
-		.comment-terminal .suiyan-loader__title {
-			font-size: 11px;
-		}
-
-		.comment-terminal .suiyan-loader__live {
-			padding: 1px 6px;
-			font-size: 9px;
-		}
-
-		.comment-terminal .suiyan-loader__body {
-			min-height: 285px;
-			padding: 14px;
-		}
-
-		.comment-terminal .suiyan-loader__output {
-			height: 200px;
-			font-size: 11px;
-			line-height: 1.65;
-		}
-
-		.comment-terminal .suiyan-loader__agent {
-			gap: 7px;
-			margin-top: 10px;
-			padding-top: 10px;
-			font-size: 10.5px;
-			line-height: 1.55;
-		}
-
-		.comment-terminal .suiyan-loader__agent > span:first-child,
-		.comment-terminal .suiyan-loader__agent-mark {
-			flex: none;
-		}
-
-		.comment-terminal [data-comment-terminal-status] {
-			min-width: 0;
-		}
-
-		.comment-terminal .suiyan-loader__agent-mark {
-			width: 22px;
-			height: 22px;
-			font-size: 8px;
-		}
-
-		.comment-terminal .suiyan-loader__footer {
-			gap: 10px;
-			padding: 8px 12px;
-			font-size: 9px;
-			letter-spacing: 0.02em;
-		}
-
-		.comment-terminal .suiyan-loader__footer span:first-child {
-			flex: none;
-			white-space: nowrap;
-		}
-
-		.comment-terminal .suiyan-loader__footer span:last-child {
-			min-width: 0;
-			overflow: hidden;
-			text-align: right;
-			text-overflow: ellipsis;
-			white-space: nowrap;
-		}
-	}
-
-	@media (max-width: 480px) {
-		.comment-terminal .suiyan-loader__chrome {
-			grid-template-columns: 48px minmax(0, 1fr) 48px;
-			padding-inline: 10px;
-		}
-
-		.comment-terminal .suiyan-loader__body {
-			min-height: 265px;
-			padding: 12px;
-		}
-
-		.comment-terminal .suiyan-loader__output {
-			height: 180px;
+		.comment-loader__head {
+			min-height: 36px;
+			padding: 0 12px;
 			font-size: 10.5px;
 		}
 
-		.comment-terminal .suiyan-loader__footer {
-			padding: 7px 10px;
+		.comment-skeleton {
+			gap: 15px;
+			padding: 15px 12px 16px;
+		}
+
+		.comment-skeleton__avatar {
+			width: 30px;
+			height: 30px;
+		}
+
+		.comment-skeleton__box {
+			height: 64px;
 		}
 
 		.comment-unavailable {
@@ -308,10 +359,17 @@ const closedNoticeConfig = COMMENTS_CONFIG.disabled
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.comment-terminal,
+		.comment-loader,
 		.comment-app {
 			transition: none;
 			transform: none;
+		}
+
+		.comment-skeleton__avatar,
+		.comment-skeleton__line,
+		.comment-skeleton__box {
+			animation: none;
+			background: color-mix(in srgb, var(--color-ink) 10%, var(--color-paper));
 		}
 
 		.comment-content.is-ready .comment-app {
@@ -330,23 +388,22 @@ const closedNoticeConfig = COMMENTS_CONFIG.disabled
 	// ---------- 全局状态（跨导航重置） ----------
 	window.__commentState = window.__commentState || { loaded: false, observer: null };
 
-	interface CommentRecoveryController {
+	interface CommentLoaderController {
 		complete: () => void;
 		destroy: () => void;
 	}
 
-	const COMMENT_RECOVERY_MIN_DURATION = 5_000;
-	const COMMENT_RECOVERY_TIMEOUT = 30_000;
+	const COMMENT_LOAD_TIMEOUT = 30_000;
 	const PROFILE_INPUT_NAMES = new Set(['mail', 'link']);
 	const composingProfileInputs = new WeakSet<HTMLInputElement>();
-	let activeCommentRecovery: CommentRecoveryController | null = null;
-	
+	let activeCommentLoader: CommentLoaderController | null = null;
+
 	// 视图过渡导航后重置状态，避免跨页面污染。
 	// 同时清除 twikoo 全局实例，确保下次加载时重新初始化。
 	document.addEventListener('astro:after-swap', () => {
 		window.__commentState.loaded = false;
-		activeCommentRecovery?.destroy();
-		activeCommentRecovery = null;
+		activeCommentLoader?.destroy();
+		activeCommentLoader = null;
 		if (window.__commentState.observer) {
 			window.__commentState.observer.disconnect();
 			window.__commentState.observer = null;
@@ -355,410 +412,60 @@ const closedNoticeConfig = COMMENTS_CONFIG.disabled
 		// 重新初始化观察器
 		initObserver();
 	});
-	
+
 	// ---------- 初始化 IntersectionObserver ----------
 	function initObserver() {
 		const content = document.getElementById('comment-content');
 		const section = document.getElementById('comment-section');
 		if (!content || !section) return;
-		
+
 		// 如果已经加载过，不再观察
 		if (window.__commentState.loaded) return;
-		
+
 		const observer = new IntersectionObserver((entries) => {
 			entries.forEach(entry => {
 				if (entry.isIntersecting && !window.__commentState.loaded) {
 					window.__commentState.loaded = true;
 					observer.disconnect();
-					
+
+					if (section.dataset.commentsClosed === 'true') {
+						content.removeAttribute('aria-busy');
+						return;
+					}
+
 					// 获取配置
 					const configStr = section.getAttribute('data-config') || '{}';
 					const config = JSON.parse(configStr);
 					const postPath = section.getAttribute('data-post-path') || '';
-
-					if (section.dataset.commentsClosed === 'true') {
-						loadClosedCommentRecovery(content, postPath);
-					} else {
-						loadTwikoo(content, config, postPath);
-					}
+					loadTwikoo(content, config, postPath);
 				}
 			});
 		}, {
 			rootMargin: '200px 0px',
 			threshold: 0
 		});
-		
+
 		observer.observe(content);
 		window.__commentState.observer = observer;
 	}
-	
-	// ---------- 评论区恢复动画 ----------
-	function createCommentRecovery(
+
+	// ---------- 评论区加载状态 ----------
+	function createCommentLoader(
 		container: HTMLElement,
 		loader: HTMLElement,
-		commentApp: HTMLElement | null,
-		path: string,
-		commentsClosed = false,
-	): CommentRecoveryController {
-		const output = loader.querySelector<HTMLElement>('[data-comment-terminal-output]');
-		const status = loader.querySelector<HTMLElement>('[data-comment-terminal-status]');
-		const footer = loader.querySelector<HTMLElement>('[data-comment-terminal-footer]');
-		const live = loader.querySelector<HTMLElement>('[data-comment-live]');
-		const lostNotice = container.querySelector<HTMLElement>('[data-comment-lost]');
+		commentApp: HTMLElement,
+	): CommentLoaderController {
+		const status = loader.querySelector<HTMLElement>('[data-comment-status]');
 		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		const postId = path.split('/').filter(Boolean).pop() || 'comments';
-		const playbackTimers = new Set<number>();
-		const playbackResolvers = new Map<number, () => void>();
-		let generation = 0;
-		let attempt = 0;
-		let commentsReady = commentsClosed;
 		let finished = false;
 		let revealTimer: number | undefined;
 		let timeoutTimer: number | undefined;
 
-		const wait = (milliseconds: number) =>
-			new Promise<void>((resolve) => {
-				const timer = window.setTimeout(() => {
-					playbackTimers.delete(timer);
-					playbackResolvers.delete(timer);
-					resolve();
-				}, milliseconds);
-				playbackTimers.add(timer);
-				playbackResolvers.set(timer, resolve);
-			});
+		const reveal = () => {
+			if (finished) return;
+			finished = true;
+			window.clearTimeout(timeoutTimer);
 
-		const stopPlayback = () => {
-			generation += 1;
-			playbackTimers.forEach((timer) => window.clearTimeout(timer));
-			playbackResolvers.forEach((resolve) => resolve());
-			playbackTimers.clear();
-			playbackResolvers.clear();
-		};
-
-		const canContinue = (runId: number) =>
-			!finished && runId === generation && loader.isConnected;
-
-		const createLine = (className = '') => {
-			if (!output) return null;
-			const line = document.createElement('div');
-			line.className = `suiyan-loader__line ${className}`.trim();
-			output.append(line);
-			output.scrollTop = output.scrollHeight;
-			return line;
-		};
-
-		const typeLine = async (
-			text: string,
-			className: string,
-			speed: number,
-			runId: number,
-		) => {
-			const line = createLine(`${className} is-typing`);
-			if (!line) return false;
-			const content = document.createElement('span');
-			line.append(content);
-			const characters = Array.from(text);
-
-			for (const character of characters) {
-				if (!canContinue(runId)) return false;
-				content.textContent += character;
-				await wait(speed);
-			}
-
-			line.classList.remove('is-typing');
-			if (output) output.scrollTop = output.scrollHeight;
-			return true;
-		};
-
-		const appendLine = (
-			text: string,
-			className: string,
-			runId: number,
-			render?: (line: HTMLElement) => void,
-		) => {
-			if (!canContinue(runId)) return false;
-			const line = createLine(className);
-			if (!line) return false;
-			line.textContent = text;
-			render?.(line);
-			if (output) output.scrollTop = output.scrollHeight;
-			return true;
-		};
-
-		const play = async (runId: number) => {
-			if (!output || !status || !footer) return false;
-			const playbackStartedAt = performance.now();
-			attempt += 1;
-			output.replaceChildren();
-			status.textContent = '正在连接评论数据服务器，数据加载可能较慢，请耐心等待';
-			footer.textContent = `connecting attempt ${attempt} · please wait`;
-
-			if (
-				!(await typeLine(
-					`$ suiyan --connect ./comments/${postId}`,
-					'is-command',
-					7,
-					runId,
-				))
-			) {
-				return false;
-			}
-			await wait(80);
-
-			if (
-				!appendLine(
-					'> [net] 正在连接评论数据服务器，建立安全通道',
-					'is-agent',
-					runId,
-				)
-			) {
-				return false;
-			}
-			await wait(100);
-
-			if (!(await typeLine('$ handshake --with comments-db', 'is-command', 6, runId))) {
-				return false;
-			}
-			await wait(80);
-
-			const scanSteps: Array<[string, string]> = [
-				['[net] TCP 连接', '通道已建立'],
-				['[net] TLS 握手', '加密通道就绪'],
-				['[net] 身份验证', '访问令牌已签发'],
-			];
-
-			for (const [task, result] of scanSteps) {
-				if (
-					!appendLine(task, 'is-scan', runId, (line) => {
-						const state = document.createElement('strong');
-						state.textContent = `  ✓ ${result}`;
-						line.append(state);
-					})
-				) {
-					return false;
-				}
-				await wait(120);
-			}
-
-			const scanData: Array<[string, string]> = [
-				['[load] comments', '2,048 条评论加载中'],
-				['[load] replies', '6,912 条回复加载中'],
-				['[load] submit-form', '14 个字段待加载'],
-				['[load] snapshot', '数据快照校验中'],
-			];
-
-			for (const [label, value] of scanData) {
-				if (
-					!appendLine(label, 'is-scan', runId, (line) => {
-						const state = document.createElement('strong');
-						state.textContent = `  ${value}`;
-						line.append(state);
-					})
-				) {
-					return false;
-				}
-				await wait(120);
-			}
-
-			if (
-				!(await typeLine(
-					'$ cat ./loader/comment-stream.ts',
-					'is-command',
-					6,
-					runId,
-				))
-			) {
-				return false;
-			}
-			await wait(80);
-
-			const loadingCode = [
-				'const stream = await db.connect({',
-				"  target: 'comments',",
-				"  mode: 'patient',",
-				'  onProgress: report,',
-				'});',
-				'const data = await stream.fetch();',
-			];
-
-			for (const code of loadingCode) {
-				if (!appendLine(code, 'is-code', runId)) return false;
-				await wait(45);
-			}
-
-			if (
-				!appendLine(
-					'> [wait] 数据正在赶来路上，请稍安勿躁 🐌',
-					'is-agent',
-					runId,
-				)
-			) {
-				return false;
-			}
-			await wait(160);
-
-			if (
-				!(await typeLine(
-					'$ stream --comments --mode patient',
-					'is-command',
-					6,
-					runId,
-				))
-			) {
-				return false;
-			}
-			await wait(90);
-
-			const defenseSteps: Array<[string, string]> = [
-				['[load] comment-content', '评论内容已到达'],
-				['[load] submit-form', '提交表单已就绪'],
-				['[load] avatar/reply/pagination', '派生数据已同步'],
-			];
-
-			for (const [task, result] of defenseSteps) {
-				if (
-					!appendLine(task, 'is-scan', runId, (line) => {
-						const state = document.createElement('strong');
-						state.textContent = `  ✓ ${result}`;
-						line.append(state);
-					})
-				) {
-					return false;
-				}
-				await wait(140);
-			}
-
-			const battleTelemetry: Array<[string, string]> = [
-				['[wait] progress', '68% … 稳步推进'],
-				['[wait] latency', '稍慢，但值得等待'],
-				['[wait] thanks', '感谢你的耐心 ⏳'],
-			];
-
-			for (const [label, value] of battleTelemetry) {
-				if (
-					!appendLine(label, 'is-scan', runId, (line) => {
-						const state = document.createElement('strong');
-						state.textContent = `  ${value}`;
-						line.append(state);
-					})
-				) {
-					return false;
-				}
-				await wait(110);
-			}
-
-			if (
-				!appendLine(
-					'> [wait] 数据正在稳步加载，请继续耐心等待',
-					'is-agent',
-					runId,
-				)
-			) {
-				return false;
-			}
-			await wait(160);
-
-			if (
-				!(await typeLine(
-					'$ render --comments --ready',
-					'is-command',
-					6,
-					runId,
-				))
-			) {
-				return false;
-			}
-			await wait(90);
-
-			const repairSteps: Array<[string, string]> = [
-				['[render] comment-content', '评论内容渲染中'],
-				['[render] submit-form', '提交表单渲染中'],
-				['[render] avatar/reply/pagination', '界面元素渲染中'],
-			];
-
-			for (const [task, result] of repairSteps) {
-				if (
-					!appendLine(task, 'is-scan', runId, (line) => {
-						const state = document.createElement('strong');
-						state.textContent = `  ✓ ${result}`;
-						line.append(state);
-					})
-				) {
-					return false;
-				}
-				await wait(140);
-			}
-
-			if (
-				!appendLine(
-					'> [render] 即将完成渲染，评论区马上就好',
-					'is-agent',
-					runId,
-				)
-			) {
-				return false;
-			}
-			await wait(140);
-
-			const verifySteps: Array<[string, string]> = [
-				['[verify] data integrity', '数据完整'],
-				['[verify] content + form', '等待界面握手'],
-			];
-
-			for (const [task, result] of verifySteps) {
-				if (
-					!appendLine(task, 'is-scan', runId, (line) => {
-						const state = document.createElement('strong');
-						state.textContent = `  ✓ ${result}`;
-						line.append(state);
-					})
-				) {
-					return false;
-				}
-				await wait(130);
-			}
-
-			if (
-				!appendLine(
-					'> 数据加载完成，评论区即将呈现 🎉',
-					'is-result',
-					runId,
-				)
-			) {
-				return false;
-			}
-			await wait(160);
-
-			const elapsed = performance.now() - playbackStartedAt;
-			if (attempt === 1 && elapsed < COMMENT_RECOVERY_MIN_DURATION) {
-				status.textContent = '第一轮数据加载完成，正在确认最终状态';
-				footer.textContent = 'minimum playback guard · securing connection';
-				await wait(COMMENT_RECOVERY_MIN_DURATION - elapsed);
-			}
-			await wait(120);
-			return true;
-		};
-
-		const loop = async () => {
-			while (!finished) {
-				const runId = ++generation;
-				const completed = await play(runId);
-				if (!completed || !canContinue(runId)) return;
-				if (commentsReady) {
-					commentsClosed ? finishClosed() : finishSuccess();
-					return;
-				}
-				await wait(260);
-				if (commentsReady) {
-					commentsClosed ? finishClosed() : finishSuccess();
-					return;
-				}
-			}
-		};
-
-		const revealComments = () => {
-			if (finished !== true) return;
-			if (!commentApp) return;
 			container.removeAttribute('aria-busy');
 			commentApp.hidden = false;
 			container.classList.add('is-ready');
@@ -772,171 +479,25 @@ const closedNoticeConfig = COMMENTS_CONFIG.disabled
 			);
 		};
 
-		const finishSuccess = () => {
+		timeoutTimer = window.setTimeout(() => {
 			if (finished) return;
-			finished = true;
-			stopPlayback();
-			if (timeoutTimer !== undefined) window.clearTimeout(timeoutTimer);
-
-			if (!output || !status || !footer) {
-				revealComments();
-				return;
-			}
-
-			output.replaceChildren();
-			status.textContent = '评论数据库连接成功，正在渲染数据';
-			footer.textContent = 'db connected · comments rendering';
-			if (live) {
-				live.textContent = 'OK';
-				live.style.color = 'var(--terminal-signal)';
-				live.style.background = 'var(--terminal-signal-soft)';
-			}
-
-			const finalLines: Array<[string, string]> = [
-				['> 🎉 评论数据库连接成功！', 'is-result'],
-				['[render] 开始渲染评论数据 ✨', 'is-scan'],
-				['> 感谢你的耐心等待，评论区马上呈现 💖', 'is-agent'],
-			];
-
-			finalLines.forEach(([text, className], index) => {
-				const line = createLine(className);
-				if (!line) return;
-				line.textContent = text;
-				line.style.animationDelay = `${index * 90}ms`;
-			});
-
-			revealTimer = window.setTimeout(revealComments, reduceMotion ? 160 : 1000);
-		};
-
-		const finishClosed = () => {
-			if (finished) return;
-			finished = true;
-			stopPlayback();
-			if (timeoutTimer !== undefined) window.clearTimeout(timeoutTimer);
-
-			if (!output || !status || !footer) {
-				container.removeAttribute('aria-busy');
-				if (lostNotice) lostNotice.hidden = false;
-				return;
-			}
-
-			output.replaceChildren();
-			status.textContent = '评论数据恢复失败，安全链路已经断开';
-			footer.textContent = 'data lost · recovery terminated';
-			if (live) {
-				live.textContent = 'LOST';
-				live.style.color = 'var(--glitch-red)';
-				live.style.background =
-					'color-mix(in srgb, var(--glitch-red) 10%, var(--color-paper-muted))';
-			}
-
-			const finalLines: Array<[string, string]> = [
-				['> [critical] 评论数据签名已被覆盖', 'is-result'],
-				['[data] comments 0 / replies 0 / submit-form 0', 'is-scan'],
-				['> AI Agent 无法完成数据回收，评论数据已丢失', 'is-agent'],
-			];
-
-			finalLines.forEach(([text, className], index) => {
-				const line = createLine(className);
-				if (!line) return;
-				line.textContent = text;
-				line.style.animationDelay = `${index * 90}ms`;
-			});
-
 			loader.classList.add('is-timeout');
-			revealTimer = window.setTimeout(
-				() => {
-					container.removeAttribute('aria-busy');
-					if (lostNotice) lostNotice.hidden = false;
-					loader.classList.add('is-leaving');
-					revealTimer = window.setTimeout(
-						() => {
-							loader.hidden = true;
-						},
-						reduceMotion ? 0 : 220,
-					);
-				},
-				reduceMotion ? 160 : 550,
-			);
-		};
-
-		const complete = () => {
-			if (finished || commentsReady || commentsClosed) return;
-			commentsReady = true;
-
-			if (status) {
-				status.textContent = '评论数据已接通，正在完成本轮加载';
-			}
-			if (footer) footer.textContent = 'connection ready · finishing render';
-
-			if (reduceMotion) finishSuccess();
-		};
-
-		const timeout = () => {
-			if (finished) return;
-			finished = true;
-			stopPlayback();
-
-			if (output) {
-				output.replaceChildren();
-				const errorLine = createLine('is-result');
-				if (errorLine) errorLine.textContent = '[error] comment server timeout';
-				const agentLine = createLine('is-agent');
-				if (agentLine) {
-					agentLine.textContent = '> 数据连接暂时中断，请稍后刷新重试';
-				}
-			}
-
-			if (status) status.textContent = '数据加载暂时中断，等待下一次刷新';
-			if (footer) footer.textContent = 'connection timeout · refresh to retry';
-			if (live) live.textContent = 'OFF';
-			container.removeAttribute('aria-busy');
-			loader.classList.add('is-timeout');
-			loader.setAttribute('aria-label', '评论数据加载超时');
-		};
-
-		timeoutTimer = window.setTimeout(timeout, COMMENT_RECOVERY_TIMEOUT);
-
-		if (reduceMotion) {
-			if (output) {
-				output.replaceChildren();
-				[
-					['$ suiyan --connect comments-db', 'is-command'],
-					['> 正在连接评论数据服务器，请耐心等待', 'is-agent'],
-					['[status] 评论数据加载中，即将呈现', 'is-scan'],
-				].forEach(([text, className]) => {
-					const line = createLine(className);
-					if (line) line.textContent = text;
-				});
-			}
-			if (commentsClosed) finishClosed();
-		} else {
-			void loop();
-		}
+			loader.setAttribute('aria-label', '评论加载超时');
+			if (status) status.textContent = '加载超时，请稍后刷新重试';
+		}, COMMENT_LOAD_TIMEOUT);
 
 		return {
-			complete,
+			complete: () => {
+				if (finished) return;
+				if (status) status.textContent = '已就绪';
+				reveal();
+			},
 			destroy: () => {
 				finished = true;
-				stopPlayback();
-				if (timeoutTimer !== undefined) window.clearTimeout(timeoutTimer);
+				window.clearTimeout(timeoutTimer);
 				if (revealTimer !== undefined) window.clearTimeout(revealTimer);
 			},
 		};
-	}
-
-	// ---------- 评论关闭状态：只播放恢复失败动画 ----------
-	function loadClosedCommentRecovery(container: HTMLElement, path: string) {
-		const loader = container.querySelector<HTMLElement>('[data-comment-loader]');
-		if (!loader) return;
-
-		activeCommentRecovery = createCommentRecovery(
-			container,
-			loader,
-			null,
-			path,
-			true,
-		);
 	}
 
 	// ---------- 加载 Twikoo ----------
@@ -952,14 +513,9 @@ const closedNoticeConfig = COMMENTS_CONFIG.disabled
 		twikooDiv.addEventListener('focusout', handleProfileFocusOut, true);
 		twikooDiv.addEventListener('click', handleProfileSubmit, true);
 
-		const recovery = createCommentRecovery(
-			container,
-			loader,
-			twikooDiv,
-			path,
-		);
-		activeCommentRecovery = recovery;
-		
+		const loaderController = createCommentLoader(container, loader, twikooDiv);
+		activeCommentLoader = loaderController;
+
 		const script = document.createElement('script');
 		script.src = '/js/twikoo.min.js?v=2.0.20';
 		script.onload = () => {
@@ -973,7 +529,7 @@ const closedNoticeConfig = COMMENTS_CONFIG.disabled
 						envId: config.twikoo.envId,
 						el: '#twikoo-comment',
 						path: path,
-						onCommentLoaded: () => recovery.complete(),
+						onCommentLoaded: () => loaderController.complete(),
 					});
 				})
 				.catch((error) => {
@@ -981,8 +537,8 @@ const closedNoticeConfig = COMMENTS_CONFIG.disabled
 				});
 		};
 		script.onerror = () => {
-			const status = loader.querySelector<HTMLElement>('[data-comment-terminal-status]');
-			if (status) status.textContent = '评论恢复脚本连接失败，正在等待重试';
+			const status = loader.querySelector<HTMLElement>('[data-comment-status]');
+			if (status) status.textContent = '评论脚本加载失败';
 		};
 		document.head.appendChild(script);
 	}

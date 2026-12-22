@@ -386,6 +386,10 @@
 				loader.remove();
 				return;
 			}
+			if (window.sessionStorage.getItem('suiyan:page-loader-seen')) {
+				loader.remove();
+				return;
+			}
 		} catch {
 			// sessionStorage 不可用时继续使用正常加载器。
 		}
@@ -412,6 +416,11 @@
 		const footer = loader.querySelector('[data-terminal-footer]');
 		if (!output || !status || !footer) return;
 
+		try {
+			window.sessionStorage.setItem('suiyan:page-loader-seen', '1');
+		} catch {
+			// sessionStorage 不可用时忽略。
+		}
 		loader.dataset.startedAt = String(performance.now());
 		const runId = 1;
 		const wait = (milliseconds) =>

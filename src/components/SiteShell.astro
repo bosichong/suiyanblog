@@ -9,7 +9,7 @@ interface Props {
 	loader?: boolean;
 }
 
-const { typewriter = false, loader = true } = Astro.props;
+const { typewriter = false, loader = false } = Astro.props;
 ---
 
 {loader && <PageLoader />}
