@@ -1061,7 +1061,8 @@ if (
 		for (let index = 0; index < matched.length; index++) {
 			if (stale(runId)) return;
 			const post = matched[index];
-			list.append(createPostRow(post, true, '', index + 1));
+			const treeMark = index === matched.length - 1 ? '└─' : '├─';
+			list.append(createPostRow(post, false, treeMark, index + 1));
 			collected.push({ label: post.title, url: post.url });
 			scrollToBottom();
 			await sleep(14);
@@ -1796,10 +1797,10 @@ if (
 					desc.textContent = project.description;
 					block.append(heading, desc);
 					const links = document.createElement('div');
-					links.className = 'term-project-links';
+					links.className = 'term-list is-stacked';
 					(project.repos ?? []).forEach((repo) => {
 						number += 1;
-						links.append(createEntry(repo.label, repo.url, false, number));
+						links.append(createEntry(repo.label, repo.url, false, number, true));
 						collected.push({
 							label: `${project.name} · ${repo.label}`,
 							url: repo.url,
@@ -1807,7 +1808,7 @@ if (
 					});
 					if (project.demoUrl) {
 						number += 1;
-						links.append(createEntry('Demo', project.demoUrl, false, number));
+						links.append(createEntry('Demo', project.demoUrl, false, number, true));
 						collected.push({
 							label: `${project.name} · Demo`,
 							url: project.demoUrl,
