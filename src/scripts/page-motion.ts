@@ -1,7 +1,7 @@
 import { animate } from 'motion/mini';
 import type { AnimationPlaybackControls } from 'motion';
 
-type MotionPage = 'home' | 'links' | 'projects' | 'about' | 'article' | 'tags' | 'static';
+type MotionPage = 'home' | 'links' | 'projects' | 'about' | 'archive' | 'article' | 'tags' | 'static';
 
 type TypewriterJob = {
 	element: HTMLElement;
@@ -1240,6 +1240,43 @@ async function initialiseMotion(currentPage: MotionPage) {
 				scenes.push({
 					element,
 					reveal: () => reveal(element, 0, { duration: 0.42, distance: 8 }),
+				});
+			});
+		} else if (currentPage === 'archive') {
+			const header = document.querySelector('[data-motion-archive-header]');
+			const years = document.querySelector('[data-motion-archive-years]');
+			const months = document.querySelectorAll<HTMLElement>('[data-motion-month]');
+
+			if (header) {
+				scenes.push({
+					element: header,
+					reveal: () => {
+						revealFrame(header);
+						const heading = header.querySelector<HTMLElement>('.page-heading');
+						if (heading) animatePageHeading(heading, 0.04);
+					},
+				});
+			}
+			if (years) {
+				scenes.push({
+					element: years,
+					reveal: () => revealFrame(years),
+				});
+			}
+			months.forEach((month) => {
+				// 隐藏的年份面板不参与加载绘制
+				if (!month.offsetParent) return;
+				scenes.push({
+					element: month,
+					reveal: () => {
+						revealFrame(month);
+						// 月份框架显现时排期文章标题打字机，避免标题空白到动效结束才一次性写回
+						month
+							.querySelectorAll<HTMLElement>('[data-typewriter]')
+							.forEach((text, index) =>
+								scheduleTypewriter(text, 0.15 + index * 0.08),
+						);
+					},
 				});
 			});
 		} else {
