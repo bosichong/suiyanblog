@@ -83,11 +83,14 @@ const { title, description, time, updatedDate, heroImage, heroImageAlt, tags, ai
 			}
 			.prose :global(strong) {
 				font-weight: 700;
-				text-decoration: underline;
-				text-decoration-style: wavy;
-				text-decoration-thickness: 1px;
-				text-decoration-color: var(--accent);
-				text-underline-offset: 0.18em;
+				/* 用 SVG 波浪下划线代替 text-decoration-style: wavy，
+				   避免 iOS Safari 等移动端浏览器不渲染波浪样式。
+				   SVG 描边颜色需与 --color-accent (#b3bbc1) 保持一致 */
+				padding-bottom: 0.15em;
+				background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='3' viewBox='0 0 8 3'%3E%3Cpath d='M0 2 Q2 0.5 4 2 T8 2' fill='none' stroke='%23b3bbc1' stroke-width='1'/%3E%3C/svg%3E");
+				background-repeat: repeat-x;
+				background-position: 0 100%;
+				background-size: 8px 3px;
 			}
 
 			article {
