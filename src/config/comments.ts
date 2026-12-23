@@ -5,6 +5,8 @@ export const COMMENTS_CONFIG = {
   disabled: false,
   twikoo: {
     envId: 'https://twikoo.suiyan.cc/.netlify/functions/twikoo',
+    // 评论加载超时时间（毫秒），超时后显示「重新加载」按钮
+    loadTimeout: 30_000,
   },
   // 评论关闭时的提示文案：全站关闭与单篇文章关闭分别配置，便于单独修改
   closedNotices: {

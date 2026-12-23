@@ -51,6 +51,12 @@ const closedNoticeConfig = COMMENTS_CONFIG.disabled
 				</span>
 				<span class="comment-loader__title">suiyan://comments</span>
 				<span class="comment-loader__status" data-comment-status>正在载入评论</span>
+				<button
+					type="button"
+					class="comment-loader__retry"
+					data-comment-retry
+					hidden
+				>重新加载</button>
 			</div>
 			<div class="comment-skeleton" aria-hidden="true">
 				<div class="comment-skeleton__item">
@@ -183,6 +189,33 @@ const closedNoticeConfig = COMMENTS_CONFIG.disabled
 
 	.comment-loader.is-timeout .comment-loader__status {
 		color: var(--glitch-red);
+	}
+
+	.comment-loader__retry {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		padding: 3px 9px;
+		border: 1px solid var(--color-rule);
+		border-radius: var(--radius-control);
+		background: var(--color-paper);
+		color: var(--color-ink);
+		font-family: var(--font-mono);
+		font-size: 10.5px;
+		line-height: 1.4;
+		cursor: pointer;
+		transition:
+			border-color var(--duration-base) ease,
+			color var(--duration-base) ease;
+	}
+
+	.comment-loader__retry:hover {
+		border-color: var(--color-accent);
+		color: var(--color-accent);
+	}
+
+	.comment-loader__retry[hidden] {
+		display: none;
 	}
 
 	.comment-loader.is-timeout .comment-skeleton__avatar,
@@ -381,72 +414,78 @@ const closedNoticeConfig = COMMENTS_CONFIG.disabled
 
 <script>
 	// ============================================================
-	// 评论懒加载：使用 IntersectionObserver 监听评论区域，
-	// 当用户滚动到评论区域附近时自动加载 Twikoo 评论。
+	// 评论预加载：页面加载完成且浏览器空闲时启动 Twikoo 评论加载，
+	// 用户滚动到底部时评论通常已经就绪。
 	// ============================================================
 	
 	// ---------- 全局状态（跨导航重置） ----------
-	window.__commentState = window.__commentState || { loaded: false, observer: null };
+	window.__commentState = window.__commentState || { loaded: false };
 
 	interface CommentLoaderController {
 		complete: () => void;
+		fail: (message: string) => void;
 		destroy: () => void;
 	}
 
-	const COMMENT_LOAD_TIMEOUT = 30_000;
+	const DEFAULT_COMMENT_LOAD_TIMEOUT = 30_000;
 	const PROFILE_INPUT_NAMES = new Set(['mail', 'link']);
 	const composingProfileInputs = new WeakSet<HTMLInputElement>();
 	let activeCommentLoader: CommentLoaderController | null = null;
+	let commentLoadAttempt = 0;
 
 	// 视图过渡导航后重置状态，避免跨页面污染。
 	// 同时清除 twikoo 全局实例，确保下次加载时重新初始化。
 	document.addEventListener('astro:after-swap', () => {
 		window.__commentState.loaded = false;
+		commentLoadAttempt++;
 		activeCommentLoader?.destroy();
 		activeCommentLoader = null;
-		if (window.__commentState.observer) {
-			window.__commentState.observer.disconnect();
-			window.__commentState.observer = null;
-		}
 		delete (window as any).twikoo;
-		// 重新初始化观察器
-		initObserver();
+		// 重新初始化预加载
+		initCommentPreload();
 	});
 
-	// ---------- 初始化 IntersectionObserver ----------
-	function initObserver() {
+	// ---------- 页面加载后预加载评论 ----------
+	function startCommentLoad() {
 		const content = document.getElementById('comment-content');
 		const section = document.getElementById('comment-section');
 		if (!content || !section) return;
 
-		// 如果已经加载过，不再观察
+		// 如果已经加载过，不再重复触发
+		if (window.__commentState.loaded) return;
+		window.__commentState.loaded = true;
+
+		if (section.dataset.commentsClosed === 'true') {
+			content.removeAttribute('aria-busy');
+			return;
+		}
+
+		// 获取配置
+		const configStr = section.getAttribute('data-config') || '{}';
+		const config = JSON.parse(configStr);
+		const postPath = section.getAttribute('data-post-path') || '';
+		loadTwikoo(content, config, postPath);
+	}
+
+	function initCommentPreload() {
+		const content = document.getElementById('comment-content');
+		const section = document.getElementById('comment-section');
+		if (!content || !section) return;
 		if (window.__commentState.loaded) return;
 
-		const observer = new IntersectionObserver((entries) => {
-			entries.forEach(entry => {
-				if (entry.isIntersecting && !window.__commentState.loaded) {
-					window.__commentState.loaded = true;
-					observer.disconnect();
+		const schedule = () => {
+			if ('requestIdleCallback' in window) {
+				window.requestIdleCallback(() => startCommentLoad(), { timeout: 2000 });
+			} else {
+				window.setTimeout(startCommentLoad, 300);
+			}
+		};
 
-					if (section.dataset.commentsClosed === 'true') {
-						content.removeAttribute('aria-busy');
-						return;
-					}
-
-					// 获取配置
-					const configStr = section.getAttribute('data-config') || '{}';
-					const config = JSON.parse(configStr);
-					const postPath = section.getAttribute('data-post-path') || '';
-					loadTwikoo(content, config, postPath);
-				}
-			});
-		}, {
-			rootMargin: '200px 0px',
-			threshold: 0
-		});
-
-		observer.observe(content);
-		window.__commentState.observer = observer;
+		if (document.readyState === 'complete') {
+			schedule();
+		} else {
+			window.addEventListener('load', schedule, { once: true });
+		}
 	}
 
 	// ---------- 评论区加载状态 ----------
@@ -454,12 +493,26 @@ const closedNoticeConfig = COMMENTS_CONFIG.disabled
 		container: HTMLElement,
 		loader: HTMLElement,
 		commentApp: HTMLElement,
+		onRetry: (() => void) | undefined,
+		timeout: number,
 	): CommentLoaderController {
 		const status = loader.querySelector<HTMLElement>('[data-comment-status]');
+		const retryButton = loader.querySelector<HTMLButtonElement>('[data-comment-retry]');
 		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		let finished = false;
 		let revealTimer: number | undefined;
 		let timeoutTimer: number | undefined;
+
+		// 重置加载状态：首次加载与重试共用同一套流程
+		loader.classList.remove('is-timeout', 'is-leaving');
+		loader.hidden = false;
+		loader.setAttribute('aria-label', '正在载入评论');
+		container.setAttribute('aria-busy', 'true');
+		if (status) status.textContent = '正在载入评论';
+		if (retryButton) {
+			retryButton.hidden = true;
+			retryButton.onclick = onRetry ? () => onRetry() : null;
+		}
 
 		const reveal = () => {
 			if (finished) return;
@@ -471,6 +524,7 @@ const closedNoticeConfig = COMMENTS_CONFIG.disabled
 			container.classList.add('is-ready');
 			loader.setAttribute('aria-label', '评论区加载完成');
 			loader.classList.add('is-leaving');
+			if (retryButton) retryButton.hidden = true;
 			revealTimer = window.setTimeout(
 				() => {
 					loader.hidden = true;
@@ -479,12 +533,17 @@ const closedNoticeConfig = COMMENTS_CONFIG.disabled
 			);
 		};
 
+		const showRetry = () => {
+			loader.classList.add('is-timeout');
+			if (retryButton) retryButton.hidden = false;
+		};
+
 		timeoutTimer = window.setTimeout(() => {
 			if (finished) return;
-			loader.classList.add('is-timeout');
 			loader.setAttribute('aria-label', '评论加载超时');
-			if (status) status.textContent = '加载超时，请稍后刷新重试';
-		}, COMMENT_LOAD_TIMEOUT);
+			if (status) status.textContent = '加载超时，请点击重试';
+			showRetry();
+		}, timeout);
 
 		return {
 			complete: () => {
@@ -492,10 +551,17 @@ const closedNoticeConfig = COMMENTS_CONFIG.disabled
 				if (status) status.textContent = '已就绪';
 				reveal();
 			},
+			fail: (message: string) => {
+				if (finished) return;
+				window.clearTimeout(timeoutTimer);
+				if (status) status.textContent = message;
+				showRetry();
+			},
 			destroy: () => {
 				finished = true;
 				window.clearTimeout(timeoutTimer);
 				if (revealTimer !== undefined) window.clearTimeout(revealTimer);
+				if (retryButton) retryButton.onclick = null;
 			},
 		};
 	}
@@ -506,19 +572,34 @@ const closedNoticeConfig = COMMENTS_CONFIG.disabled
 		const twikooDiv = container.querySelector<HTMLElement>('#twikoo-comment');
 		if (!loader || !twikooDiv) return;
 
-		twikooDiv.addEventListener('compositionstart', handleProfileCompositionStart, true);
-		twikooDiv.addEventListener('compositionend', handleProfileCompositionEnd, true);
-		twikooDiv.addEventListener('input', handleProfileInput, true);
-		twikooDiv.addEventListener('focusin', handleProfileFocus, true);
-		twikooDiv.addEventListener('focusout', handleProfileFocusOut, true);
-		twikooDiv.addEventListener('click', handleProfileSubmit, true);
+		// 事件委托只绑定一次，重试时不重复绑定
+		if (twikooDiv.dataset.commentBound !== 'true') {
+			twikooDiv.dataset.commentBound = 'true';
+			twikooDiv.addEventListener('compositionstart', handleProfileCompositionStart, true);
+			twikooDiv.addEventListener('compositionend', handleProfileCompositionEnd, true);
+			twikooDiv.addEventListener('input', handleProfileInput, true);
+			twikooDiv.addEventListener('focusin', handleProfileFocus, true);
+			twikooDiv.addEventListener('focusout', handleProfileFocusOut, true);
+			twikooDiv.addEventListener('click', handleProfileSubmit, true);
+		}
 
-		const loaderController = createCommentLoader(container, loader, twikooDiv);
+		const attempt = ++commentLoadAttempt;
+		const timeout = Number(config.twikoo?.loadTimeout) || DEFAULT_COMMENT_LOAD_TIMEOUT;
+		const loaderController = createCommentLoader(container, loader, twikooDiv, () => {
+			retryLoad(container, config, path);
+		}, timeout);
 		activeCommentLoader = loaderController;
+
+		// 移除旧脚本，确保重试时重新下载并初始化
+		document
+			.querySelectorAll<HTMLScriptElement>('script[data-comment-script]')
+			.forEach((el) => el.remove());
 
 		const script = document.createElement('script');
 		script.src = '/js/twikoo.min.js?v=2.0.20';
+		script.dataset.commentScript = 'true';
 		script.onload = () => {
+			if (attempt !== commentLoadAttempt) return;
 			void Promise.resolve()
 				.then(() => {
 					const twikoo = (window as any).twikoo;
@@ -529,18 +610,34 @@ const closedNoticeConfig = COMMENTS_CONFIG.disabled
 						envId: config.twikoo.envId,
 						el: '#twikoo-comment',
 						path: path,
-						onCommentLoaded: () => loaderController.complete(),
+						onCommentLoaded: () => {
+							if (attempt === commentLoadAttempt) loaderController.complete();
+						},
 					});
 				})
 				.catch((error) => {
 					console.error('评论加载失败', error);
+					if (attempt !== commentLoadAttempt) return;
+					loaderController.fail('评论加载失败，请点击重试');
 				});
 		};
 		script.onerror = () => {
-			const status = loader.querySelector<HTMLElement>('[data-comment-status]');
-			if (status) status.textContent = '评论脚本加载失败';
+			if (attempt !== commentLoadAttempt) return;
+			loaderController.fail('评论脚本加载失败，请点击重试');
 		};
 		document.head.appendChild(script);
+	}
+
+	// ---------- 重试加载：清空当前渲染并重新初始化 ----------
+	function retryLoad(container: HTMLElement, config: any, path: string) {
+		activeCommentLoader?.destroy();
+		activeCommentLoader = null;
+
+		const twikooDiv = container.querySelector<HTMLElement>('#twikoo-comment');
+		if (twikooDiv) twikooDiv.innerHTML = '';
+		delete (window as any).twikoo;
+
+		loadTwikoo(container, config, path);
 	}
 
 	function getProfileInput(target: EventTarget | null) {
@@ -649,6 +746,6 @@ const closedNoticeConfig = COMMENTS_CONFIG.disabled
 	}
 	
 	// ---------- 页面加载时初始化 ----------
-	initObserver();
+	initCommentPreload();
 
 </script>
