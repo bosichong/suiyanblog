@@ -319,6 +319,16 @@ const closedNoticeConfig = COMMENTS_CONFIG.disabled
 		transform: translateY(5px);
 	}
 
+	/* 加载期间保留布局宽度与高度测量（Twikoo 需靠 scrollHeight 判断长评论折叠），
+	   但不占位、不可见，避免评论区与骨架屏同时占高 */
+	.comment-app.is-loading {
+		max-height: 0;
+		overflow: hidden;
+		opacity: 0;
+		transform: none;
+		pointer-events: none;
+	}
+
 	.comment-content.is-ready .comment-app {
 		animation: comment-app-reveal var(--duration-slow) var(--ease-standard) forwards;
 	}
@@ -521,6 +531,7 @@ const closedNoticeConfig = COMMENTS_CONFIG.disabled
 
 			container.removeAttribute('aria-busy');
 			commentApp.hidden = false;
+			commentApp.classList.remove('is-loading');
 			container.classList.add('is-ready');
 			loader.setAttribute('aria-label', '评论区加载完成');
 			loader.classList.add('is-leaving');
@@ -584,6 +595,10 @@ const closedNoticeConfig = COMMENTS_CONFIG.disabled
 		}
 
 		const attempt = ++commentLoadAttempt;
+		// 让容器在加载期间参与布局（仅视觉隐藏），否则 Twikoo 在 display:none 下
+		// 测得的 scrollHeight 为 0，长评论的折叠/展开按钮不会生成
+		twikooDiv.hidden = false;
+		twikooDiv.classList.add('is-loading');
 		const timeout = Number(config.twikoo?.loadTimeout) || DEFAULT_COMMENT_LOAD_TIMEOUT;
 		const loaderController = createCommentLoader(container, loader, twikooDiv, () => {
 			retryLoad(container, config, path);
