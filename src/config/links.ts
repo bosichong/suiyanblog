@@ -58,6 +58,7 @@ export const LINKS = [
   { site_name: 'caleb_blog', site_url: 'https://caleb.is-a.dev/blog' },
   { site_name: '陈杨树下', site_url: 'https://www.demochen.com' },
   { site_name: '流动', site_url: 'https://liudon.com/' },
+  { site_name: '闪界', site_url: 'https://flashj.cn/' },
 ];
 
 // 博客聚合平台
