@@ -78,6 +78,7 @@ export const LINKS: FriendLink[] = [
   { site_name: '流动', site_url: 'https://liudon.com/', is_tech: true, is_life: true, is_recommended: true },
   { site_name: '闪界', site_url: 'https://flashj.cn/', is_tech: true, is_life: true, is_thought: true, is_recommended: true },
   { site_name: '孤斗', site_url: 'https://d-d.design/', is_tech: true, is_life: true },
+  { site_name: 'Mayx的博客', site_url: 'https://mabbs.github.io/', is_tech: true, is_recommended: true },
 ];
 
 // 博客聚合平台
