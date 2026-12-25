@@ -1,0 +1,605 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import SiteShell from '../components/SiteShell.astro';
+import { CHANGELOG_CONFIG, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import {
+	formatTimelineMonthDay,
+	getChangelogSummary,
+	groupChangelogEntries,
+} from '../utils/changelog';
+
+const { eyebrow, title, description, entries, legacy } = CHANGELOG_CONFIG;
+const summary = getChangelogSummary(entries);
+const yearGroups = groupChangelogEntries(entries);
+const latestYear = yearGroups[0]?.year ?? '';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<BaseHead
+			title={`${title} | ${SITE_TITLE}`}
+			description={`${SITE_DESCRIPTION} - ${description}`}
+			motionMode="full"
+		/>
+		<style>
+			main {
+				width: var(--content-width);
+			}
+
+			.changelog-hero {
+				margin-bottom: var(--space-8);
+			}
+
+			.changelog-meta {
+				display: flex;
+				flex-wrap: wrap;
+				gap: var(--space-2) var(--space-5);
+				margin: var(--space-5) 0 0;
+				padding: 0;
+				color: var(--color-ink-muted);
+				font-family: var(--font-mono);
+				font-size: var(--text-caption);
+				line-height: var(--leading-ui);
+				text-align: left;
+				text-indent: 0;
+			}
+
+			.changelog-meta__item {
+				display: inline-flex;
+				align-items: baseline;
+				gap: var(--space-1);
+				white-space: nowrap;
+			}
+
+			.changelog-meta__item strong {
+				color: var(--color-ink-soft);
+				font-weight: 500;
+				font-variant-numeric: tabular-nums;
+			}
+
+			.year-jump {
+				display: flex;
+				align-items: center;
+				gap: var(--space-1);
+				overflow-x: auto;
+				margin-bottom: var(--space-8);
+				padding-bottom: var(--space-3);
+				border-bottom: 1px solid var(--border);
+				scrollbar-width: none;
+			}
+
+			.year-jump::-webkit-scrollbar {
+				display: none;
+			}
+
+			.year-jump a {
+				display: inline-flex;
+				align-items: baseline;
+				gap: var(--space-2);
+				padding: var(--space-2) var(--space-3);
+				border: 1px solid transparent;
+				border-radius: var(--radius-control);
+				color: var(--color-ink-muted);
+				font-family: var(--font-mono);
+				font-size: var(--text-small);
+				line-height: 1;
+				text-decoration: none;
+				white-space: nowrap;
+				transition:
+					color var(--duration-fast) ease,
+					border-color var(--duration-fast) ease,
+					background-color var(--duration-fast) ease;
+			}
+
+			.year-jump a:hover {
+				border-color: var(--hover-accent);
+				background: var(--accent-soft);
+				color: var(--hover-accent);
+			}
+
+			.year-jump a:focus-visible {
+				outline: var(--focus-ring);
+				outline-offset: 2px;
+			}
+
+			.year-jump__count {
+				color: var(--color-ink-muted);
+				font-size: 0.75rem;
+				font-variant-numeric: tabular-nums;
+				opacity: 0.72;
+				transition:
+					color var(--duration-fast) ease,
+					opacity var(--duration-fast) ease;
+			}
+
+			.year-jump a:hover .year-jump__count {
+				color: var(--hover-accent);
+				opacity: 0.9;
+			}
+
+			.timeline {
+				--timeline-date-column: 68px;
+				--timeline-rail-column: 32px;
+				--timeline-rail-center: 16px;
+				position: relative;
+				margin: 0;
+				padding: 0;
+			}
+
+			.timeline::before {
+				content: '';
+				position: absolute;
+				top: 0.75rem;
+				bottom: 0;
+				left: calc(
+					var(--timeline-date-column) + var(--timeline-rail-center)
+				);
+				width: 1px;
+				background: linear-gradient(
+					180deg,
+					var(--terminal-signal-line) 0%,
+					var(--border) 4%,
+					var(--border) 92%,
+					transparent 100%
+				);
+				pointer-events: none;
+			}
+
+			.timeline-year {
+				scroll-margin-top: var(--space-8);
+			}
+
+			.timeline-year + .timeline-year {
+				margin-top: var(--space-8);
+			}
+
+			.timeline-year__header {
+				display: grid;
+				grid-template-columns:
+					var(--timeline-date-column) var(--timeline-rail-column)
+					minmax(0, 1fr);
+				align-items: center;
+				margin-bottom: var(--space-4);
+			}
+
+			.timeline-year__label {
+				grid-column: 1;
+				margin: 0;
+				color: var(--color-accent-strong);
+				font-family: var(--font-display);
+				font-size: var(--text-h3);
+				font-variant-numeric: tabular-nums;
+				letter-spacing: -0.02em;
+				line-height: 1;
+				text-align: right;
+			}
+
+			.timeline-year__marker {
+				position: relative;
+				z-index: 1;
+				grid-column: 2;
+				justify-self: center;
+				width: 9px;
+				height: 9px;
+				border: 1px solid var(--terminal-signal);
+				background: var(--color-paper);
+				box-shadow:
+					0 0 0 4px var(--color-paper),
+					0 0 0 5px var(--terminal-signal-line);
+				transform: rotate(45deg);
+			}
+
+			.timeline-year__meta {
+				grid-column: 3;
+				padding-left: var(--space-4);
+				color: var(--color-ink-muted);
+				font-family: var(--font-mono);
+				font-size: var(--text-caption);
+				letter-spacing: var(--tracking-label);
+				line-height: var(--leading-ui);
+				text-transform: uppercase;
+			}
+
+			.timeline-entries {
+				display: grid;
+				gap: 0;
+				margin: 0;
+				padding: 0;
+				list-style: none;
+			}
+
+			.timeline-entry {
+				position: relative;
+				display: grid;
+				grid-template-columns:
+					var(--timeline-date-column) var(--timeline-rail-column)
+					minmax(0, 1fr);
+			}
+
+			.timeline-entry__date {
+				grid-column: 1;
+				padding: 0.18rem var(--space-3) 0 0;
+				color: var(--color-ink-muted);
+				font-family: var(--font-mono);
+				font-size: var(--text-caption);
+				font-variant-numeric: tabular-nums;
+				line-height: var(--leading-body);
+				text-align: right;
+				transition: color var(--duration-fast) ease;
+			}
+
+			.timeline-entry__marker {
+				position: relative;
+				z-index: 1;
+				grid-column: 2;
+				align-self: start;
+				justify-self: center;
+				width: 9px;
+				height: 9px;
+				margin-top: 0.62rem;
+				border: 1px solid var(--border);
+				border-radius: var(--radius-pill);
+				background: var(--color-paper);
+				transition:
+					border-color var(--duration-fast) ease,
+					background-color var(--duration-fast) ease,
+					box-shadow var(--duration-fast) ease;
+			}
+
+			.timeline-entry__body {
+				grid-column: 3;
+				margin-left: var(--space-4);
+				padding-bottom: var(--space-6);
+				border-bottom: 1px solid var(--border-soft);
+			}
+
+			.timeline-entry:last-child .timeline-entry__body {
+				padding-bottom: 0;
+				border-bottom-color: transparent;
+			}
+
+			.timeline-entry__text {
+				margin: 0;
+				color: var(--color-ink-soft);
+				font-size: var(--text-base);
+				line-height: var(--leading-body);
+				text-align: left;
+				text-indent: 0;
+				text-wrap: pretty;
+				transition: color var(--duration-fast) ease;
+			}
+
+			.timeline-entry__latest {
+				display: inline-flex;
+				align-items: center;
+				margin-right: var(--space-2);
+				padding: 0.08rem var(--space-2);
+				border: 1px solid var(--terminal-signal-line);
+				border-radius: var(--radius-control);
+				background: var(--terminal-signal-soft);
+				color: var(--terminal-signal);
+				font-family: var(--font-mono);
+				font-size: 0.6875rem;
+				font-weight: 600;
+				letter-spacing: 0.08em;
+				line-height: 1.6;
+				vertical-align: 0.08em;
+			}
+
+			.timeline-entry.is-latest .timeline-entry__date {
+				color: var(--terminal-signal);
+			}
+
+			.timeline-entry.is-latest .timeline-entry__marker {
+				border-color: var(--terminal-signal);
+				background: var(--terminal-signal);
+				box-shadow: 0 0 0 4px var(--terminal-signal-soft);
+			}
+
+			.timeline-entry.is-latest .timeline-entry__marker::after {
+				content: '';
+				position: absolute;
+				inset: -4px;
+				border: 1px solid var(--terminal-signal-line);
+				border-radius: inherit;
+				animation: suiyan-timeline-pulse 2.8s ease-out infinite;
+			}
+
+			@keyframes suiyan-timeline-pulse {
+				0%,
+				34% {
+					opacity: 0.72;
+					transform: scale(1);
+				}
+				100% {
+					opacity: 0;
+					transform: scale(2.15);
+				}
+			}
+
+			@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+				.timeline-entry:hover .timeline-entry__date {
+					color: var(--terminal-signal);
+				}
+
+				.timeline-entry:hover .timeline-entry__marker {
+					border-color: var(--terminal-signal);
+					background: var(--terminal-signal);
+					box-shadow: 0 0 0 4px var(--terminal-signal-soft);
+				}
+
+				.timeline-entry:hover .timeline-entry__text {
+					color: var(--color-ink);
+				}
+			}
+
+			.legacy-section {
+				margin-top: var(--space-12);
+				padding-top: var(--space-8);
+				border-top: 1px solid var(--border);
+			}
+
+			.legacy-section .page-heading {
+				margin-bottom: var(--space-5);
+			}
+
+			.legacy-sites {
+				display: flex;
+				flex-wrap: wrap;
+				gap: var(--space-2);
+				margin: var(--space-4) 0;
+				padding: 0;
+				list-style: none;
+			}
+
+			.legacy-sites li {
+				padding: var(--space-1) var(--space-3);
+				border: 1px solid var(--border);
+				color: var(--color-ink-soft);
+				font-family: var(--font-mono);
+				font-size: var(--text-small);
+				line-height: var(--leading-ui);
+			}
+
+			.legacy-copy {
+				margin: 0 0 var(--space-4);
+				color: var(--color-ink-soft);
+				font-size: var(--text-base);
+				line-height: var(--leading-body);
+				text-align: left;
+				text-indent: 0;
+			}
+
+			.legacy-section > .legacy-copy:last-child {
+				margin-bottom: 0;
+			}
+
+			.legacy-notes {
+				margin: var(--space-4) 0 var(--space-5);
+				padding-left: var(--space-6);
+				color: var(--color-ink-soft);
+				font-size: var(--text-base);
+				line-height: var(--leading-body);
+			}
+
+			.legacy-notes li {
+				padding-left: var(--space-2);
+				margin-bottom: var(--space-3);
+			}
+
+			.legacy-notes li:last-child {
+				margin-bottom: 0;
+			}
+
+			.legacy-notes li::marker {
+				color: var(--color-ink-muted);
+				font-family: var(--font-mono);
+			}
+
+			.legacy-section a {
+				color: var(--color-accent-strong);
+				text-decoration-color: var(--border);
+				transition:
+					color var(--duration-fast) ease,
+					text-decoration-color var(--duration-fast) ease;
+			}
+
+			.legacy-section a:hover {
+				color: var(--hover-accent);
+				text-decoration-color: currentColor;
+			}
+
+			@media (max-width: 720px) {
+				.changelog-hero {
+					margin-bottom: var(--space-6);
+				}
+
+				.changelog-meta {
+					gap: var(--space-1) var(--space-4);
+				}
+
+				.year-jump {
+					margin-bottom: var(--space-6);
+				}
+
+				.timeline {
+					--timeline-date-column: 46px;
+					--timeline-rail-column: 26px;
+					--timeline-rail-center: 13px;
+				}
+
+				.timeline-year__label {
+					font-size: var(--text-base);
+				}
+
+				.timeline-year__meta {
+					padding-left: var(--space-3);
+					font-size: 0.75rem;
+					letter-spacing: 0.03em;
+				}
+
+				.timeline-entry__date {
+					padding-right: var(--space-2);
+					font-size: 0.75rem;
+				}
+
+				.timeline-entry__body {
+					margin-left: var(--space-3);
+					padding-bottom: var(--space-5);
+				}
+
+				.timeline-entry__text {
+					font-size: 0.95rem;
+					line-height: 1.78;
+				}
+
+				.legacy-section {
+					margin-top: var(--space-10);
+					padding-top: var(--space-6);
+				}
+
+				.legacy-copy,
+				.legacy-notes {
+					font-size: 0.95rem;
+				}
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				.timeline-entry.is-latest .timeline-entry__marker::after {
+					animation: none;
+				}
+			}
+		</style>
+	</head>
+	<body data-motion-page="static">
+		<SiteShell>
+			<header class="page-heading changelog-hero" data-motion-scene>
+				<p class="page-heading__eyebrow">
+					<span class="sr-only">{eyebrow}</span>
+					<span aria-hidden="true" data-typewriter>{eyebrow}</span>
+				</p>
+				<h1>
+					<span class="sr-only">{title}</span>
+					<span aria-hidden="true" data-typewriter>{title}</span>
+				</h1>
+				<p class="page-heading__description">
+					<span class="sr-only">{description}</span>
+					<span aria-hidden="true" data-typewriter>{description}</span>
+				</p>
+				<p class="changelog-meta">
+					<span class="changelog-meta__item">
+						首次上线 <strong>{summary.firstDate.replaceAll('-', '.')}</strong>
+					</span>
+					<span class="changelog-meta__item">
+						累计 <strong>{summary.count}</strong> 条记录
+					</span>
+					<span class="changelog-meta__item">
+						最近更新 <strong>{summary.latestDate.replaceAll('-', '.')}</strong>
+					</span>
+				</p>
+			</header>
+
+			<nav class="year-jump" aria-label="按年份跳转" data-motion-scene>
+				{yearGroups.map(({ year, entries: yearEntries }) => (
+					<a
+						href={`#year-${year}`}
+						aria-label={`跳到 ${year} 年，共 ${yearEntries.length} 条记录`}
+					>
+						<span aria-hidden="true">{year}</span>
+						<span class="year-jump__count" aria-hidden="true">
+							{yearEntries.length}
+						</span>
+					</a>
+				))}
+			</nav>
+
+			<section class="timeline-section" aria-label="博客优化时间线" data-motion-scene>
+				<div class="timeline">
+					{yearGroups.map(({ year, entries: yearEntries }) => (
+						<section
+							class="timeline-year"
+							id={`year-${year}`}
+							aria-labelledby={`year-${year}-title`}
+						>
+							<header class="timeline-year__header">
+								<h2 class="timeline-year__label" id={`year-${year}-title`}>
+									{year}
+								</h2>
+								<span class="timeline-year__marker" aria-hidden="true"></span>
+								<span class="timeline-year__meta">
+									{yearEntries.length} 次更新
+								</span>
+							</header>
+
+							<ol class="timeline-entries">
+								{yearEntries.map((entry, index) => {
+									const isLatest = year === latestYear && index === 0;
+									const [dateYear = '', month = '', day = ''] =
+										entry.date.split('-');
+
+									return (
+										<li class:list={['timeline-entry', { 'is-latest': isLatest }]}>
+											<time class="timeline-entry__date" datetime={entry.date}>
+												<span aria-hidden="true">{formatTimelineMonthDay(entry.date)}</span>
+												<span class="sr-only">{dateYear} 年 {month} 月 {day} 日</span>
+											</time>
+											<span class="timeline-entry__marker" aria-hidden="true"></span>
+											<div class="timeline-entry__body">
+												<p class="timeline-entry__text">
+													{isLatest && (
+														<span class="timeline-entry__latest">LATEST</span>
+													)}
+													{entry.content}
+												</p>
+											</div>
+										</li>
+									);
+								})}
+							</ol>
+						</section>
+					))}
+				</div>
+			</section>
+
+			<section class="legacy-section" aria-labelledby="legacy-title" data-motion-scene>
+				<header class="page-heading">
+					<p class="page-heading__eyebrow">
+						<span class="sr-only">{legacy.eyebrow}</span>
+						<span aria-hidden="true" data-typewriter>{legacy.eyebrow}</span>
+					</p>
+					<h2 id="legacy-title">
+						<span class="sr-only">{legacy.title}</span>
+						<span aria-hidden="true" data-typewriter>{legacy.title}</span>
+					</h2>
+				</header>
+
+				<ul class="legacy-sites" aria-label="旧站域名">
+					{legacy.sites.map((site) => (
+						<li>{site}</li>
+					))}
+				</ul>
+				<p class="legacy-copy">{legacy.intro}</p>
+				<p class="legacy-copy">
+					通过<a href={legacy.archiveUrl} target="_blank" rel="noopener noreferrer">
+						{legacy.archiveUrl}
+					</a>{legacy.archiveNote}
+				</p>
+				<ol class="legacy-notes">
+					{legacy.notes.map((note) => (
+						<li>
+							<strong>{note.name}</strong> {note.content}
+						</li>
+					))}
+				</ol>
+				<p class="legacy-copy">{legacy.story}</p>
+				<p class="legacy-copy">
+					<strong>{legacy.closingSite}</strong> {legacy.closing}
+				</p>
+			</section>
+		</SiteShell>
+		<script>
+			import '../scripts/page-motion';
+		</script>
+	</body>
+</html>

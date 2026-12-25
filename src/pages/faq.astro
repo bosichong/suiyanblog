@@ -1,0 +1,305 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import SiteShell from '../components/SiteShell.astro';
+import { FAQ_CONFIG, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const { eyebrow, title, description, items } = FAQ_CONFIG;
+const faqItems = items.map((item, index) => ({
+	...item,
+	number: String(index + 1).padStart(2, '0'),
+}));
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<BaseHead
+			title={`${title} | ${SITE_TITLE}`}
+			description={`${SITE_DESCRIPTION} - ${description}`}
+			motionMode="full"
+		/>
+		<style>
+			main {
+				width: var(--content-width);
+			}
+
+			.faq-hero {
+				margin-bottom: var(--space-8);
+			}
+
+			.faq-meta {
+				display: flex;
+				flex-wrap: wrap;
+				gap: var(--space-2) var(--space-5);
+				margin: var(--space-5) 0 0;
+				padding: 0;
+				color: var(--color-ink-muted);
+				font-family: var(--font-mono);
+				font-size: var(--text-caption);
+				line-height: var(--leading-ui);
+				text-align: left;
+				text-indent: 0;
+			}
+
+			.faq-meta__item {
+				display: inline-flex;
+				align-items: baseline;
+				gap: var(--space-1);
+				white-space: nowrap;
+			}
+
+			.faq-meta strong {
+				color: var(--terminal-signal);
+				font-weight: 500;
+				font-variant-numeric: tabular-nums;
+			}
+
+			.faq-list {
+				margin: 0;
+				padding: 0;
+				border-top: 1px solid var(--border);
+			}
+
+			.faq-item {
+				background: transparent;
+				border-bottom: 1px solid var(--border);
+				transition:
+					background-color var(--duration-fast) ease,
+					box-shadow var(--duration-fast) ease;
+			}
+
+			.faq-item[open] {
+				background: var(--color-paper-muted);
+				box-shadow: inset 2px 0 0 var(--terminal-signal);
+			}
+
+			.faq-item summary {
+				display: grid;
+				grid-template-columns: 3.2rem minmax(0, 1fr) auto;
+				align-items: center;
+				gap: var(--space-4);
+				padding: var(--space-5) var(--space-4);
+				color: var(--color-ink-soft);
+				cursor: pointer;
+				font-family: var(--font-display);
+				font-size: var(--text-base);
+				font-weight: 600;
+				line-height: var(--leading-ui);
+				list-style: none;
+				user-select: none;
+				transition: color var(--duration-fast) ease;
+			}
+
+			.faq-item summary::-webkit-details-marker {
+				display: none;
+			}
+
+			.faq-item summary:focus-visible {
+				outline: var(--focus-ring);
+				outline-offset: -2px;
+			}
+
+			.faq-number {
+				color: var(--color-ink-muted);
+				font-family: var(--font-mono);
+				font-size: var(--text-caption);
+				font-weight: 500;
+				letter-spacing: var(--tracking-label);
+				transition: color var(--duration-fast) ease;
+			}
+
+			.faq-item[open] .faq-number {
+				color: var(--terminal-signal);
+			}
+
+			.faq-question {
+				min-width: 0;
+			}
+
+			.faq-item summary::after {
+				content: '+';
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: 22px;
+				height: 22px;
+				border: 1px solid var(--border);
+				border-radius: var(--radius-control);
+				color: var(--color-ink-muted);
+				font-family: var(--font-mono);
+				font-size: var(--text-small);
+				font-weight: 500;
+				line-height: 1;
+				transition:
+					color var(--duration-fast) ease,
+					border-color var(--duration-fast) ease,
+					background-color var(--duration-fast) ease;
+			}
+
+			.faq-item[open] summary::after {
+				content: '−';
+				border-color: var(--terminal-signal-line);
+				background: var(--terminal-signal-soft);
+				color: var(--terminal-signal);
+			}
+
+			.faq-answer {
+				display: grid;
+				grid-template-columns: 3.2rem minmax(0, 1fr);
+				gap: var(--space-4);
+				padding: 0 var(--space-4) var(--space-6);
+			}
+
+			.faq-item[open] .faq-answer {
+				animation: suiyan-faq-answer-in 220ms var(--ease-standard) both;
+			}
+
+			.faq-answer__label {
+				color: var(--color-ink-muted);
+				font-family: var(--font-mono);
+				font-size: var(--text-caption);
+				font-weight: 500;
+				letter-spacing: var(--tracking-label);
+				line-height: var(--leading-body);
+			}
+
+			.faq-answer p {
+				margin: 0;
+				color: var(--color-ink-soft);
+				font-size: var(--text-base);
+				line-height: var(--leading-body);
+				text-align: left;
+				text-indent: 0;
+				text-wrap: pretty;
+			}
+
+			.faq-answer a {
+				color: var(--color-accent-strong);
+				text-decoration-color: var(--border);
+				transition:
+					color var(--duration-fast) ease,
+					text-decoration-color var(--duration-fast) ease;
+			}
+
+			.faq-answer a:hover {
+				color: var(--hover-accent);
+				text-decoration-color: currentColor;
+			}
+
+			@keyframes suiyan-faq-answer-in {
+				from {
+					opacity: 0;
+					transform: translate3d(0, -4px, 0);
+				}
+				to {
+					opacity: 1;
+					transform: translate3d(0, 0, 0);
+				}
+			}
+
+			@media (hover: hover) {
+				.faq-item:not([open]):hover {
+					background: var(--accent-soft);
+				}
+
+				.faq-item summary:hover {
+					color: var(--hover-accent);
+				}
+
+				.faq-item summary:hover::after {
+					border-color: var(--hover-accent);
+					color: var(--hover-accent);
+				}
+			}
+
+			@media (max-width: 720px) {
+				.faq-hero {
+					margin-bottom: var(--space-6);
+				}
+
+				.faq-meta {
+					gap: var(--space-1) var(--space-4);
+				}
+
+				.faq-item summary {
+					grid-template-columns: 2rem minmax(0, 1fr) auto;
+					gap: var(--space-3);
+					padding: var(--space-4) var(--space-3);
+					font-size: 1rem;
+				}
+
+				.faq-answer {
+					grid-template-columns: 2rem minmax(0, 1fr);
+					gap: var(--space-3);
+					padding: 0 var(--space-3) var(--space-5);
+				}
+
+				.faq-answer p {
+					font-size: 0.95rem;
+					line-height: 1.78;
+				}
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				.faq-item[open] .faq-answer {
+					animation: none;
+				}
+			}
+		</style>
+	</head>
+	<body data-motion-page="static">
+		<SiteShell>
+			<header class="page-heading faq-hero" data-motion-scene>
+				<p class="page-heading__eyebrow">
+					<span class="sr-only">{eyebrow}</span>
+					<span aria-hidden="true" data-typewriter>{eyebrow}</span>
+				</p>
+				<h1>
+					<span class="sr-only">{title}</span>
+					<span aria-hidden="true" data-typewriter>{title}</span>
+				</h1>
+				<p class="page-heading__description">
+					<span class="sr-only">{description}</span>
+					<span aria-hidden="true" data-typewriter>{description}</span>
+				</p>
+				<p class="faq-meta">
+					<span class="faq-meta__item">
+						共 <strong>{faqItems.length}</strong> 个问题
+					</span>
+					<span class="faq-meta__item">点击问题展开答案</span>
+				</p>
+			</header>
+
+			<section class="faq-section" aria-label="常见问题列表" data-motion-scene>
+				<div class="faq-list">
+					{faqItems.map((item, index) => (
+						<details name="faq" class="faq-item" open={index === 0}>
+							<summary>
+								<span class="faq-number" aria-hidden="true">Q{item.number}</span>
+								<span class="faq-question">{item.question}</span>
+							</summary>
+							<div class="faq-answer">
+								<span class="faq-answer__label" aria-hidden="true">A</span>
+								<p set:html={item.answer}></p>
+							</div>
+						</details>
+					))}
+				</div>
+			</section>
+
+		</SiteShell>
+		<script>
+			import '../scripts/page-motion';
+
+			// 兼容不支持 details[name] 的浏览器：展开一项时收起其余
+			document.querySelectorAll('.faq-list details').forEach((details) => {
+				details.addEventListener('toggle', () => {
+					if (!details.open) return;
+					document.querySelectorAll('.faq-list details').forEach((other) => {
+						if (other !== details) other.open = false;
+					});
+				});
+			});
+		</script>
+	</body>
+</html>

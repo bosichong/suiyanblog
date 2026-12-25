@@ -8,4 +8,7 @@ export * from './config/social';
 export * from './config/navigation';
 export * from './config/sponsor';
 export * from './config/about';
+export * from './config/changelog';
+export * from './config/faq';
+export * from './config/aiLabel';
 export * from './config/comments';

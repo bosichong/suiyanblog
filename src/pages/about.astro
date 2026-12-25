@@ -60,6 +60,21 @@ const { aboutMe, now } = ABOUT_CONFIG;
 				white-space: pre-line;
 			}
 
+			.tool-group__title {
+				margin: var(--space-6) 0 var(--space-3);
+				padding-left: var(--space-3);
+				border-left: 2px solid var(--terminal-signal);
+				color: var(--color-accent-strong);
+				font-family: var(--font-display);
+				font-size: var(--text-lead);
+				font-weight: 600;
+				line-height: var(--leading-heading);
+			}
+
+			.tool-group__title:first-of-type {
+				margin-top: 0;
+			}
+
 			ul, ol {
 				padding-left: var(--space-8);
 				line-height: var(--leading-body);
@@ -90,86 +105,6 @@ const { aboutMe, now } = ABOUT_CONFIG;
 				border-radius: var(--radius-control);
 			}
 
-			details {
-				margin: 0;
-				background: transparent;
-				border: 1px solid var(--border);
-				border-radius: var(--radius-square);
-				overflow: hidden;
-				transition: border-color var(--duration-fast) ease;
-			}
-
-			details:hover {
-				border-color: var(--hover-accent);
-			}
-
-			details[open] {
-				border-color: var(--accent);
-			}
-
-			summary {
-				padding: var(--space-5) var(--space-6);
-				cursor: pointer;
-				font-size: var(--text-base);
-				font-weight: 600;
-				color: var(--heading-color);
-				user-select: none;
-				transition: background-color var(--duration-fast) ease;
-				display: flex;
-				justify-content: space-between;
-				align-items: center;
-			}
-
-			summary:focus-visible {
-				outline: var(--focus-ring);
-				outline-offset: -2px;
-			}
-
-			summary::-webkit-details-marker {
-				display: none;
-			}
-
-			summary::after {
-				content: '+';
-				font-size: 1.2rem;
-				transition: transform 0.3s ease;
-			}
-
-			details[open] summary::after {
-				content: '-';
-				transform: rotate(180deg);
-			}
-
-			details ul {
-				padding: var(--space-5) var(--space-6);
-				margin: 0;
-				border-top: 1px solid var(--border-color);
-			}
-
-			details details {
-				margin: var(--space-3) 0;
-				border-radius: var(--radius-square);
-			}
-
-			details details summary {
-				padding: var(--space-3) var(--space-5);
-				font-size: var(--text-small);
-			}
-
-			.faq-list {
-				display: grid;
-				gap: var(--space-3);
-			}
-
-			.faq-answer {
-				margin: 0;
-				padding: var(--space-5) var(--space-6);
-				border-top: 1px solid var(--border-color);
-				line-height: var(--leading-body);
-				text-align: left;
-				text-indent: 0;
-			}
-
 			code {
 				background: var(--color-paper-muted);
 				border: 1px solid var(--border-soft);
@@ -179,28 +114,6 @@ const { aboutMe, now } = ABOUT_CONFIG;
 				font-size: 0.9em;
 			}
 
-			.ai-label-list {
-				background: transparent;
-				padding: var(--space-6);
-				border-radius: var(--radius-square);
-				border: 1px solid var(--border);
-				border-left: 4px solid var(--accent);
-				margin-bottom: 0;
-			}
-
-			.ai-label-list li {
-				margin-bottom: var(--space-3);
-			}
-
-			.ai-label-list li:last-child {
-				margin-bottom: 0;
-			}
-
-			.ai-label-list strong {
-				color: var(--accent);
-				font-weight: 700;
-			}
-
 			@media (max-width: 720px) {
 				section {
 					padding: var(--space-6) 0;
@@ -208,18 +121,6 @@ const { aboutMe, now } = ABOUT_CONFIG;
 
 				ul, ol {
 					padding-left: var(--space-6);
-				}
-
-				summary {
-					padding: var(--space-4) var(--space-5);
-				}
-
-				details ul {
-					padding: var(--space-4) var(--space-5);
-				}
-
-				.faq-answer {
-					padding: var(--space-4) var(--space-5);
 				}
 			}
 		</style>
@@ -291,7 +192,7 @@ const { aboutMe, now } = ABOUT_CONFIG;
 						</h2>
 					</header>
 					<p>
-						碎言博客的名字，取自于碎言片语。很早就建立过很多杂七杂八的网站，具体页面底下有详细的博客更新日志。
+						碎言博客的名字，取自于碎言片语。很早就建立过很多杂七杂八的网站，完整的建站与改版记录都整理在博客优化日志里。
 					</p>
 					<ul>
 						<li><strong>Astro v7</strong> — 静态站点框架，博客源码开源于 <a href="https://github.com/bosichong/suiyanblog" target="_blank" rel="noopener noreferrer">GitHub</a>。</li>
@@ -314,7 +215,7 @@ const { aboutMe, now } = ABOUT_CONFIG;
 							<span aria-hidden="true" data-typewriter>技术栈和工具</span>
 						</h2>
 					</header>
-					<p>主要</p>
+					<h3 class="tool-group__title">主要</h3>
 					<ul>
 						<li><a href="https://www.python.org/" target="_blank" rel="noopener noreferrer">Python</a> — 简洁优雅的全能编程语言，数据分析与后端开发的主力。</li>
 						<li><a href="https://www.javascript.com/" target="_blank" rel="noopener noreferrer">JavaScript</a> — 浏览器与全栈开发的核心语言，Web 生态的基石。</li>
@@ -325,7 +226,7 @@ const { aboutMe, now } = ABOUT_CONFIG;
 						<li><a href="https://astro.build/" target="_blank" rel="noopener noreferrer">Astro</a> — 现代静态站点框架，用 Islands 架构打造高速 Web 体验。</li>
 						<li><a href="https://www.docker.com/" target="_blank" rel="noopener noreferrer">Docker</a> — 容器化平台，「一次构建，到处运行」。</li>
 					</ul>
-					<p>常用工具</p>
+					<h3 class="tool-group__title">常用工具</h3>
 					<ul>
 						<li><a href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer">Visual Studio Code</a> — 微软出品、免费开源的轻量级代码编辑器。</li>
 						<li><a href="https://openai.com/codex/" target="_blank" rel="noopener noreferrer">Codex</a> — OpenAI 的云端 AI 编程代理。</li>
@@ -339,23 +240,23 @@ const { aboutMe, now } = ABOUT_CONFIG;
 						<li><a href="https://www.cloudflare.com/" target="_blank" rel="noopener noreferrer">Cloudflare</a> — 博客的部署平台，静态站点托管与全球 CDN。</li>
 						<li><a href="https://weread.qq.com/" target="_blank" rel="noopener noreferrer">微信读书</a> — 腾讯的正版电子书阅读平台。</li>
 					</ul>
-					<p>游戏</p>
+					<h3 class="tool-group__title">游戏</h3>
 					<ul>
 						<li><a href="https://genshin.hoyoverse.com/" target="_blank" rel="noopener noreferrer">原神</a> — 米哈游的开放世界冒险游戏。</li>
 						<li><a href="https://www.diablo3.com/" target="_blank" rel="noopener noreferrer">Diablo III</a> — 暴雪出品的暗黑破坏神 III。</li>
 						<li><a href="https://diablo4.blizzard.com/" target="_blank" rel="noopener noreferrer">Diablo IV</a> — 暴雪出品的暗黑破坏神 IV。</li>
 					</ul>
-					<p>LLM</p>
+					<h3 class="tool-group__title">LLM</h3>
 					<ul>
 						<li><a href="https://www.deepseek.com/" target="_blank" rel="noopener noreferrer">DeepSeek</a> — 国产开源大模型，以推理与性价比著称。</li>
 						<li><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a> — OpenAI 推出的对话式大模型。</li>
 					</ul>
-					<p>代理</p>
+					<h3 class="tool-group__title">代理</h3>
 					<ul>
 						<li><a href="https://keleb.ih004.com/#/register?code=ec3M1gwR" target="_blank" rel="noopener noreferrer">可乐云</a> — 网络代理服务，用了几年了，便宜稳定！</li>
 						<li><a href="https://www.clashverge.dev/" target="_blank" rel="noopener noreferrer">Clash Verge</a> — 基于 Clash 内核的跨平台代理客户端。</li>
 					</ul>
-					<p>设备：</p>
+					<h3 class="tool-group__title">设备</h3>
 					<ul>
 						<li><strong>系统</strong>：Ubuntu 24.04.5 LTS</li>
 						<li><strong>CPU</strong>：Intel Xeon E5-2670 v2 @ 2.50GHz × 2（共 40 线程）</li>
@@ -365,241 +266,25 @@ const { aboutMe, now } = ABOUT_CONFIG;
 					</ul>
 				</section>
 
-				<section data-motion-frame data-motion-section>
+				<section id="more" data-motion-frame data-motion-section>
 					<header class="page-heading">
 						<p class="page-heading__eyebrow">
-							<span class="sr-only">AI LABEL / 创作等级标识</span>
-							<span aria-hidden="true" data-typewriter>AI LABEL / 创作等级标识</span>
+							<span class="sr-only">MORE / 更多</span>
+							<span aria-hidden="true" data-typewriter>MORE / 更多</span>
 						</p>
 						<h2>
-							<span class="sr-only">AI 创作等级标识</span>
-							<span aria-hidden="true" data-typewriter>AI 创作等级标识</span>
+							<span class="sr-only">更多</span>
+							<span aria-hidden="true" data-typewriter>更多</span>
 						</h2>
 					</header>
-					<p>
-						本站所有文章均标注 AI 创作等级，让读者清楚了解每篇文章的创作方式。
-					</p>
-					<ul class="ai-label-list">
-						<li><strong>HAND · 手写</strong> — 每一个字都由作者亲手敲出</li>
-						<li><strong>FIX · 修正</strong> — 人类生成内容，AI负责修正</li>
-						<li><strong>POLISH · 润色</strong> — 核心由作者完成，AI辅助</li>
-						<li><strong>DUET · 协奏</strong> — 人与AI共创，互相启发</li>
-						<li><strong>AUTO · 自动</strong> — AI主导生成，人类审核</li>
-						<li><strong>AUTO+ · 自主</strong> — 完全由 AI 独立创作，无人工参与</li>
+					<ul>
+						<li><a href="/console">控制台</a></li>
+						<li><a href="/archive">文章归档</a></li>
+						<li><a href="/tags">标签</a></li>
+						<li><a href="/changelog">博客优化日志</a></li>
+						<li><a href="/ai-label">AI 创作等级标识</a></li>
+						<li><a href="/faq">常见问题</a></li>
 					</ul>
-				</section>
-
-				<section data-motion-frame data-motion-section>
-					<header class="page-heading">
-						<p class="page-heading__eyebrow">
-							<span class="sr-only">FAQ / 常见问题</span>
-							<span aria-hidden="true" data-typewriter>FAQ / 常见问题</span>
-						</p>
-						<h2>
-							<span class="sr-only">常见问题</span>
-							<span aria-hidden="true" data-typewriter>FAQ</span>
-						</h2>
-					</header>
-					<div class="faq-list">
-						<details open>
-							<summary>博客和评论为什么有时候打不开，或者打开很慢？</summary>
-							<p class="faq-answer">
-								可能是站长平时说话太直，又得罪了哪位互联网侠客，站点正在被动挨打；也可能只是服务器在国外，信号还在跨越半个地球。建议过一会儿再试，或者去<a href="/sponsors">赞赏区</a>打赏一下站长，给他的反抗事业补充一点咖啡因。
-							</p>
-						</details>
-						<details>
-							<summary>文章可以转载吗？</summary>
-							<p class="faq-answer">
-								当然可以，知识不应该被困在服务器里。本站采用 CC BY-NC-SA 4.0 许可：可以搬，但别把作者名字搬丢，别拿去开店卖钱，分享时也请继续沿用同样的许可。
-							</p>
-						</details>
-						<details>
-							<summary>可以在文章下面留言吗？</summary>
-							<p class="faq-answer">
-								可以，欢迎把评论区当成互联网小茶馆。它大多数时候会自己加载出来，偶尔却会被黑客拉去加练，站长的 AI 只好继续在数据堆里抢篮板。遇到加载慢时请稍微耐心等待，别急着宣布评论区阵亡。有些文章可能会暂时或永久关闭评论，也或许博主很忙会暂时关闭全站评论，如果遇到这种情况还请谅解。
-							</p>
-						</details>
-						<details>
-							<summary>怎样订阅博客更新？</summary>
-							<p class="faq-answer">
-								使用 <a href="/feed.xml" target="_blank" rel="noopener noreferrer">RSS 订阅</a>最稳。它不像算法推荐那样神神叨叨，也不会偷偷研究你的爱好，新文章会老老实实送上门。
-							</p>
-						</details>
-						<details>
-							<summary>文章中的 AI 标识是什么意思？</summary>
-							<p class="faq-answer">
-								这不是给文章贴科幻标签，而是在交代“这篇文章是谁干的”。从作者亲手码字到 AI 独立发挥，一共 6 个等级，具体分工见上方说明。
-							</p>
-						</details>
-						<details>
-							<summary>如何支持这个博客？</summary>
-							<p class="faq-answer">
-								如果文章帮你省下了一点时间，可以去<a href="/sponsors">赞赏支持</a>页面请站长喝杯咖啡；如果暂时囊中羞涩，留言、分享或指出错别字也很有用。毕竟服务器要电，站长修 bug 也需要一点情绪价值。
-							</p>
-						</details>
-						<details>
-							<summary>可以申请友情链接吗？</summary>
-							<p class="faq-answer">
-								Links 页面中的链接都是博主常去的独立博客，少部分是友情链接。如需申请链接，可以在链接页面底下的评论处回复申请。
-							</p>
-						</details>
-						<details>
-							<summary>联系我</summary>
-							<p class="faq-answer">
-								方法都在页面底部的 SNS 图标里，发邮件、留言，或者顺着网线来找都行。只要不是来通知站长已经中奖，一般都会认真看。
-							</p>
-						</details>
-					</div>
-				</section>
-
-				<section data-motion-frame data-motion-section>
-					<header class="page-heading">
-						<p class="page-heading__eyebrow">
-							<span class="sr-only">CHANGELOG / 优化日志</span>
-							<span aria-hidden="true" data-typewriter>CHANGELOG / 优化日志</span>
-						</p>
-						<h2>
-							<span class="sr-only">博客优化日志</span>
-							<span aria-hidden="true" data-typewriter>博客优化日志</span>
-						</h2>
-					</header>
-					<details>
-						<summary>博客优化日志</summary>
-						<ul>
-							<li>
-								<strong>2026-12-25</strong> 重整友链与博客聚合列表：为博主加入女性、技术、生活、思想、推荐等可叠加图标及图例，桌面端改为双列展示；聚合平台支持推荐标记；新增可配置的终端绿字符闪动背景并适配减少动态效果；恢复首页底部归档入口。
-							</li>
-							<li>
-								<strong>2026-12-21</strong> 归档页升级为「控制台」终端：支持文章搜索、友链与项目查询、RSS、赞赏、历史上的今天、猜友链小游戏、字符雨和彩蛋命令；加入补全提示、链接序号浏览、移动端输入优化与加载动画，并移除独立搜索页。
-							</li>
-							<li>
-								<strong>2026-12-12</strong> 统一首页、标签页和归档页的文章列表悬停与入场效果；全站文字调成柔和浅灰，对比度保持 12:1 以上。
-							</li>
-							<li>
-								<strong>2026-12-11</strong> 全站换成黑色终端主题，黑白灰加绿色点缀；加载动画、404 和评论区同步更新配色；修好图片查看的关闭按钮；悬停时边框和链接会随机变色。
-							</li>
-							<li>
-								<strong>2026-12-10</strong> 重做 404 页面用终端动画；标签改为透明虚线样式；精简 Twikoo 通知邮件；新建文章固定空标签；统一全站标题为「英文分类 / 中文名称」模式，移除标题背景框；优化移动端友链复制交互。
-							</li>
-							<li>
-								<strong>2026-12-05</strong> 统一了文章页反馈图标并增加赞赏入口；完善关于页 FAQ 和 AI 创作等级；赞赏页与归档页增加文章统计，同时修复了关于页文字动画。
-							</li>
-							<li>
-								<strong>2026-11-20</strong> 给部分页面加了动效，也给标题加了数字故障效果。
-							</li>
-							<li>
-								<strong>2026-11-03</strong> 继续精简样式和功能，清掉多余的东西，页面打开更快了。
-							</li>
-							<li>
-								<strong>2026-07-11</strong> 重新调整了亮色和暗色主题，颜色更清爽，内容层次也更清楚。顺手修好了暗色模式下的文字、按钮、表格和评论区配色问题。
-							</li>
-							<li>
-								<strong>2026-07-08</strong> 首页增加了几处小动效，切换页面后也能正常工作。友链页改成卡片布局，每张卡片会显示对方最近的 3 篇文章。
-							</li>
-							<li>
-								<strong>2026-06-28</strong> 友链页会展示每位朋友最近一个月发布的文章，每天自动更新。
-							</li>
-							<li>
-								<strong>2026-06-27</strong> 重做了导航栏和首页，增加头像与简介，换了更简洁的配色，也调整了手机端的显示效果。
-							</li>
-							<li>
-								<strong>2026-06-04</strong> 全面更新主题和页面过渡，增加阅读进度条，整体更顺滑。也照顾了不喜欢动画的读者。
-							</li>
-							<li>
-								<strong>2026-03-27</strong> 调整了文章列表和归档页，标题太长时会省略，日期显示得更简单，并更新了 RSS 和 AI 标识说明。
-							</li>
-							<li>
-								<strong>2026-03-26</strong> 把博客从 Next.js 换到了 Astro，418 篇旧文章和其他内容都保留了下来，页面打开更快了。
-							</li>
-							<li>
-								<strong>2026-03-20</strong> AI 创作标识从 4 级增加到 5 级，新增“人工写作、AI 修正”，并在关于页补充了说明。
-							</li>
-							<li>
-								<strong>2026-03-09</strong> 把关于内容从文章里独立出来，做成单独的关于页，并更新了导航和技术说明。
-							</li>
-							<li>
-								<strong>2026-02-12</strong> 新的极简亮色主题基本调整完成。
-							</li>
-							<li>
-								<strong>2026-01-31</strong> 放弃旧方案，重新做了一套极简主题。
-							</li>
-							<li>
-								<strong>2026-01-18</strong> 继续打磨主题细节，并给文章页加了“那年今日”，方便回看以前写过的东西。
-							</li>
-							<li>
-								<strong>2026-01-18</strong> 重整了界面和导航，新增标签详情页，简化友链页面，并更新了图标和站点地图。
-							</li>
-							<li>
-								<strong>2026-01-15</strong> 用 AI 协助整理了代码，把网站图标换成了会动的新图标。
-							</li>
-							<li>
-								<strong>2025-01-25</strong> 又调整了一阵子细节，当前主题基本定型。
-							</li>
-							<li>
-								<strong>2025-01-16</strong> 更新了一些主题细节，这一轮样式修改先告一段落。
-							</li>
-							<li>
-								<strong>2025-01-01</strong> 用 Next.js 重做了原来用 Python 写的博客。页面打开更快，发布文章也更省事，部署后就能直接访问。
-							</li>
-							<li>
-								<strong>2023-07-29</strong> 发现旧样式文件太大，拖慢了网站，删掉后页面轻快了很多，首页性能评分达到 99。
-							</li>
-							<li>
-								<strong>2023-06-16</strong> 用 daisyUI 和 Tailwind CSS 做了一套新主题。
-							</li>
-							<li>
-								<strong>2023-05-30</strong> 前几套主题都不太满意，这次的“复古跑马灯”风格终于顺眼了。
-							</li>
-							<li>
-								<strong>2023-05-09</strong> 网站再次改版，回到静态博客 3.0，并重做了几个主题。
-							</li>
-							<li>
-								<strong>2023-04-05</strong> 折腾一天，把网站换成了自己开发的碎言静态博客 2.0。
-							</li>
-							<li>
-								<strong>2020-01-07</strong> 把原来的 Django 博客换成了自己开发的第一版静态博客。
-							</li>
-							<li>
-								<strong>2017-12-22</strong> 增加了原创与转载标识、站点统计和热门文章。
-							</li>
-							<li>
-								<strong>2017-10-06</strong> 增加了标签云和文章归档。
-							</li>
-							<li>
-								<strong>2017-09-04</strong> 公安备案通过。接下来安心写博客、继续学 Python，也把 404 页面换成了腾讯公益寻亲页面。
-							</li>
-							<li>
-								<strong>2017-08-25</strong> 折腾一晚上，网站终于上线。自学 Python 和 Django 踩了不少坑，接下来一边等备案，一边整理建站经验。
-							</li>
-						</ul>
-					</details>
-					
-					<details>
-						<summary>旧版的陈年往事</summary>
-						<div>
-							<ul>
-								<li>2vv.net</li>
-								<li>sogame.net</li>
-								<li>17Python.com</li>
-							</ul>
-							<p>都已经注销了。这些大多发生在2000-2015年之间。</p>
-							<p>通过<a href="https://web.archive.org" target="_blank" rel="noopener noreferrer">https://web.archive.org</a> 来查询网页快照，进而查到了一下信息。</p>
-							<ol>
-								<li>
-									<strong>2vv.net</strong> 注册于2001年，最终于2007年左右逐渐逝去，具体是哪年停止续费的，由于太久远我也忘了。
-								</li>
-								<li>
-									<strong>sogame.net</strong> 注册于2004年，其域名停止续费的时间大约和2vv.net一样。
-								</li>
-							</ol>
-							<p>
-								2vv.net、sogame.net，那是我刚刚接触互联网的时候，那时候不会编程，不会Python也不会web方面的技能，程序都是买的。后来会了PHP，使用WordPress建过一个博客，被黑之后关了，数据也没保存。国内租用服务器的环境比较糟糕，备案等一套流程下来很费时间，而且使用服务器端SSR的话容易被黑，也容易被人攻击，一旦发生这类事情是很沮丧的，最后还是选择了GitHub部署静态博客，免去了很多的烦恼，这样可以专注写作博文了。
-							</p>
-							<p>
-								<strong>17python.com</strong> 2017-2020年吧，后来和阿里云一起停止了续费。2017年左右学习了Python，使用Django构建了一个博客，期间也有被黑过。三年后阿里云服务器到期，懒得续费，但数据保留了下来。之后使用Python编写了一个静态博客生成器，依托国内的码云Gitee提供的静态页面服务继续托管博客。后来因为国情，码云大部分时间都是关闭静态页面服务，且关键词替换屏蔽太严重，最后直接关掉了博客。
-							</p>
-						</div>
-					</details>
 				</section>
 			</article>
 			<hr aria-hidden="true" />
@@ -607,16 +292,6 @@ const { aboutMe, now } = ABOUT_CONFIG;
 		</SiteShell>
 		<script>
 			import '../scripts/page-motion';
-
-			// FAQ 手风琴：展开一项时收起其余
-			document.querySelectorAll('.faq-list details').forEach((details) => {
-				details.addEventListener('toggle', () => {
-					if (!details.open) return;
-					document.querySelectorAll('.faq-list details').forEach((other) => {
-						if (other !== details) other.open = false;
-					});
-				});
-			});
 		</script>
 	</body>
 </html>

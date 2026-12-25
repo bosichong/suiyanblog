@@ -1,0 +1,476 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import SiteShell from '../components/SiteShell.astro';
+import { AI_LABEL_CONFIG, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const { eyebrow, title, description, scaleStart, scaleEnd, levels } = AI_LABEL_CONFIG;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<BaseHead
+			title={`${title} | ${SITE_TITLE}`}
+			description={`${SITE_DESCRIPTION} - ${description}`}
+			motionMode="full"
+		/>
+		<style>
+			main {
+				width: var(--content-width);
+			}
+
+			.ai-hero {
+				margin-bottom: var(--space-8);
+			}
+
+			.ai-meta {
+				display: flex;
+				flex-wrap: wrap;
+				gap: var(--space-2) var(--space-5);
+				margin: var(--space-5) 0 0;
+				padding: 0;
+				color: var(--color-ink-muted);
+				font-family: var(--font-mono);
+				font-size: var(--text-caption);
+				line-height: var(--leading-ui);
+				text-align: left;
+				text-indent: 0;
+			}
+
+			.ai-meta__item {
+				display: inline-flex;
+				align-items: baseline;
+				gap: var(--space-1);
+				white-space: nowrap;
+			}
+
+			.ai-meta strong {
+				color: var(--terminal-signal);
+				font-weight: 500;
+				font-variant-numeric: tabular-nums;
+			}
+
+			.ai-scale {
+				--ai-progress: 0%;
+				display: grid;
+				grid-template-columns: auto minmax(120px, 1fr) auto;
+				align-items: center;
+				gap: var(--space-4);
+				margin: 0 0 var(--space-6);
+				padding: var(--space-4);
+				border: 1px solid var(--border);
+				background: var(--color-paper-muted);
+				color: var(--color-ink-muted);
+				font-family: var(--font-mono);
+				font-size: var(--text-caption);
+				letter-spacing: var(--tracking-label);
+				line-height: var(--leading-ui);
+				text-transform: uppercase;
+			}
+
+			.ai-scale__track {
+				position: relative;
+				height: 26px;
+				margin: 0 10px;
+			}
+
+			.ai-scale__rail,
+			.ai-scale__fill {
+				position: absolute;
+				top: 50%;
+				left: 0;
+				height: 2px;
+				transform: translateY(-50%);
+			}
+
+			.ai-scale__rail {
+				right: 0;
+				background: var(--border);
+			}
+
+			.ai-scale__fill {
+				width: var(--ai-progress);
+				background: linear-gradient(
+					90deg,
+					var(--color-accent-strong) 0%,
+					var(--terminal-signal) 100%
+				);
+				transition: width 460ms var(--ease-standard);
+			}
+
+			.ai-scale__nodes {
+				position: absolute;
+				inset: 0;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+			}
+
+			.ai-scale__nodes span {
+				position: relative;
+				z-index: 1;
+				width: 7px;
+				height: 7px;
+				border: 1px solid var(--border);
+				border-radius: var(--radius-pill);
+				background: var(--color-paper);
+				transition:
+					border-color var(--duration-fast) ease,
+					background-color var(--duration-fast) ease,
+					box-shadow var(--duration-fast) ease;
+			}
+
+			.ai-scale__nodes span.is-passed {
+				border-color: var(--terminal-signal);
+				background: var(--terminal-signal);
+				box-shadow: 0 0 0 3px var(--terminal-signal-soft);
+			}
+
+			.ai-scale__thumb {
+				position: absolute;
+				top: 50%;
+				left: var(--ai-progress);
+				z-index: 2;
+				width: 15px;
+				height: 15px;
+				border: 2px solid var(--terminal-signal);
+				border-radius: var(--radius-pill);
+				background: var(--color-paper);
+				box-shadow:
+					0 0 0 4px var(--terminal-signal-soft),
+					0 0 12px var(--terminal-signal-line);
+				transform: translate(-50%, -50%);
+				transition:
+					left 460ms var(--ease-standard),
+					box-shadow var(--duration-base) ease;
+			}
+
+			.ai-levels {
+				margin: 0;
+				padding: 0;
+				list-style: none;
+				border-top: 1px solid var(--border);
+			}
+
+			.ai-level {
+				border-bottom: 1px solid var(--border);
+				transition:
+					background-color var(--duration-fast) ease,
+					box-shadow var(--duration-fast) ease;
+			}
+
+			.ai-level.is-selected {
+				background: var(--terminal-signal-soft);
+				box-shadow: inset 2px 0 0 var(--terminal-signal);
+			}
+
+			.ai-level__button {
+				display: grid;
+				grid-template-columns: 3rem minmax(0, 1fr) 94px;
+				align-items: center;
+				gap: var(--space-5);
+				width: 100%;
+				padding: var(--space-5) var(--space-4);
+				appearance: none;
+				border: 0;
+				background: transparent;
+				box-sizing: border-box;
+				color: inherit;
+				cursor: pointer;
+				font: inherit;
+				text-align: left;
+				user-select: none;
+				transition: color var(--duration-fast) ease;
+			}
+
+			.ai-level__button:focus-visible {
+				outline: var(--focus-ring);
+				outline-offset: -2px;
+			}
+
+			.ai-level__number {
+				color: var(--color-ink-muted);
+				font-family: var(--font-display);
+				font-size: var(--text-h2);
+				font-variant-numeric: tabular-nums;
+				line-height: 1;
+				transition: color var(--duration-fast) ease;
+			}
+
+			.ai-level__content {
+				display: block;
+				min-width: 0;
+			}
+
+			.ai-level__title {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: baseline;
+				gap: var(--space-2);
+				margin: 0 0 var(--space-1);
+				color: var(--color-accent-strong);
+				font-size: var(--text-base);
+				line-height: var(--leading-heading);
+			}
+
+			.ai-level__code {
+				font-family: var(--font-mono);
+				font-weight: 600;
+				letter-spacing: 0.08em;
+			}
+
+			.ai-level__separator {
+				color: var(--color-ink-muted);
+				font-family: var(--font-mono);
+				font-weight: 400;
+			}
+
+			.ai-level__name {
+				font-family: var(--font-display);
+				font-weight: 600;
+			}
+
+			.ai-level__description {
+				display: block;
+				margin: 0;
+				color: var(--color-ink-soft);
+				font-size: var(--text-small);
+				line-height: var(--leading-body);
+				text-align: left;
+				text-indent: 0;
+			}
+
+			.ai-level__meter {
+				display: grid;
+				grid-template-columns: repeat(6, 1fr);
+				gap: 3px;
+				width: 94px;
+			}
+
+			.ai-level__meter span {
+				height: 3px;
+				background: var(--border-soft);
+				transition:
+					background-color var(--duration-fast) ease,
+					box-shadow var(--duration-fast) ease;
+			}
+
+			.ai-level__meter span.is-position {
+				background: var(--color-ink-muted);
+			}
+
+			.ai-level.is-selected .ai-level__number,
+			.ai-level.is-selected .ai-level__code {
+				color: var(--terminal-signal);
+			}
+
+			.ai-level.is-selected .ai-level__meter span.is-position {
+				background: var(--terminal-signal);
+				box-shadow: 0 0 6px var(--terminal-signal-line);
+			}
+
+			@media (hover: hover) {
+				.ai-level:not(.is-selected):hover {
+					background: var(--accent-soft);
+				}
+
+				.ai-level__button:hover .ai-level__number {
+					color: var(--terminal-signal);
+				}
+			}
+
+			@media (max-width: 720px) {
+				.ai-hero {
+					margin-bottom: var(--space-6);
+				}
+
+				.ai-meta {
+					gap: var(--space-1) var(--space-4);
+				}
+
+				.ai-scale {
+					grid-template-columns: 1fr;
+					gap: var(--space-2);
+					margin-bottom: var(--space-5);
+					padding: var(--space-3);
+				}
+
+				.ai-scale__track {
+					margin: var(--space-1) 10px;
+				}
+
+				.ai-scale__end {
+					text-align: right;
+				}
+
+				.ai-level__button {
+					grid-template-columns: 2rem minmax(0, 1fr);
+					align-items: start;
+					gap: var(--space-3);
+					padding: var(--space-4) var(--space-3);
+				}
+
+				.ai-level__number {
+					font-size: var(--text-h3);
+				}
+
+				.ai-level__meter {
+					grid-column: 2;
+					width: 78px;
+					margin-top: var(--space-1);
+				}
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				.ai-scale__fill,
+				.ai-scale__thumb,
+				.ai-scale__nodes span {
+					transition: none;
+				}
+			}
+		</style>
+	</head>
+	<body data-motion-page="static">
+		<SiteShell>
+			<header class="page-heading ai-hero" data-motion-scene>
+				<p class="page-heading__eyebrow">
+					<span class="sr-only">{eyebrow}</span>
+					<span aria-hidden="true" data-typewriter>{eyebrow}</span>
+				</p>
+				<h1>
+					<span class="sr-only">{title}</span>
+					<span aria-hidden="true" data-typewriter>{title}</span>
+				</h1>
+				<p class="page-heading__description">
+					<span class="sr-only">{description}</span>
+					<span aria-hidden="true" data-typewriter>{description}</span>
+				</p>
+				<p class="ai-meta">
+					<span class="ai-meta__item">
+						共 <strong>{levels.length}</strong> 个等级
+					</span>
+					<span class="ai-meta__item">0 — 5 级</span>
+				</p>
+			</header>
+
+			<section
+				class="ai-scale-section"
+				aria-labelledby="ai-scale-title"
+				data-motion-scene
+			>
+				<h2 id="ai-scale-title" class="sr-only">AI 创作等级刻度</h2>
+				<div class="ai-scale" data-ai-scale>
+					<span>{scaleStart}</span>
+					<div class="ai-scale__track" aria-hidden="true">
+						<span class="ai-scale__rail"></span>
+						<span class="ai-scale__fill"></span>
+						<div class="ai-scale__nodes">
+							{levels.map((item) => (
+								<span data-ai-level-node={item.level}></span>
+							))}
+						</div>
+						<span class="ai-scale__thumb"></span>
+					</div>
+					<span class="ai-scale__end">{scaleEnd}</span>
+				</div>
+
+				<ol class="ai-levels" aria-label="选择 AI 创作等级">
+					{levels.map((item) => (
+						<li
+							class:list={[
+								'ai-level',
+								{ 'is-selected': item.level === 0 },
+							]}
+						>
+							<button
+								type="button"
+								class="ai-level__button"
+								data-ai-level-option={item.level}
+								aria-pressed={item.level === 0 ? 'true' : 'false'}
+								aria-label={`第 ${item.level} 级：${item.code} / ${item.name}。${item.description}`}
+							>
+								<span class="ai-level__number" aria-hidden="true">
+									{item.level}
+								</span>
+								<span class="ai-level__content">
+									<span class="ai-level__title">
+										<span class="ai-level__code">{item.code}</span>
+										<span class="ai-level__separator" aria-hidden="true">
+											·
+										</span>
+										<span class="ai-level__name">{item.name}</span>
+									</span>
+									<span class="ai-level__description">
+										{item.description}
+									</span>
+								</span>
+								<span class="ai-level__meter" aria-hidden="true">
+									{levels.map((segment) => (
+										<span
+											class:list={[
+												{
+													'is-position':
+														segment.level === item.level,
+												},
+											]}
+										></span>
+									))}
+								</span>
+							</button>
+						</li>
+					))}
+				</ol>
+			</section>
+
+		</SiteShell>
+		<script>
+			import '../scripts/page-motion';
+
+			const scale = document.querySelector<HTMLElement>('[data-ai-scale]');
+			const options = Array.from(
+				document.querySelectorAll<HTMLButtonElement>('[data-ai-level-option]'),
+			);
+			const nodes = Array.from(
+				document.querySelectorAll<HTMLElement>('[data-ai-level-node]'),
+			);
+
+			if (scale && options.length > 0) {
+				const lastIndex = Math.max(options.length - 1, 1);
+
+				const selectLevel = (level: number) => {
+					const safeLevel = Math.max(0, Math.min(level, lastIndex));
+					scale.style.setProperty(
+						'--ai-progress',
+						`${safeLevel * (100 / lastIndex)}%`,
+					);
+
+					options.forEach((option) => {
+						const optionLevel = Number(option.dataset.aiLevelOption);
+						const isSelected = optionLevel === safeLevel;
+						option.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+						option
+							.closest<HTMLElement>('.ai-level')
+							?.classList.toggle('is-selected', isSelected);
+					});
+
+					nodes.forEach((node) => {
+						const nodeLevel = Number(node.dataset.aiLevelNode);
+						node.classList.toggle('is-passed', nodeLevel <= safeLevel);
+					});
+				};
+
+				options.forEach((option) => {
+					option.addEventListener('click', () => {
+						selectLevel(Number(option.dataset.aiLevelOption));
+					});
+				});
+
+				const initialOption =
+					options.find(
+						(option) => option.getAttribute('aria-pressed') === 'true',
+					) ?? options[0];
+				selectLevel(Number(initialOption.dataset.aiLevelOption ?? 0));
+			}
+		</script>
+	</body>
+</html>
