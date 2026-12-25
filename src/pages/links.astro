@@ -5,6 +5,7 @@ import { Icon } from 'astro-icon/components';
 import {
 	LINKS_PAGE_TITLE,
 	LINKS_PAGE_DESCRIPTION,
+	LINKS_PAGE_DESCRIPTION_LEAD,
 	LINKS,
 	BLOG_AGGREGATION_TITLE,
 	BLOG_AGGREGATION_DESCRIPTION,
@@ -13,7 +14,22 @@ import {
 	SITE_DESCRIPTION,
 	SITE_TITLE,
 } from '../consts';
+import type { BlogAggregation, FriendLink } from '../consts';
 
+const RECOMMENDED_ATTRIBUTE = { icon: 'mdi:thumb-up', label: '推荐', className: 'link-badge--recommended' } as const;
+const LINK_ATTRIBUTES = [
+	{ field: 'is_female', icon: 'mdi:gender-female', label: '女性', className: 'link-badge--female' },
+	{ field: 'is_tech', icon: 'mdi:code-tags', label: '技术', className: 'link-badge--tech' },
+	{ field: 'is_life', icon: 'mdi:coffee-outline', label: '生活', className: 'link-badge--life' },
+	{ field: 'is_thought', icon: 'mdi:brain', label: '思想', className: 'link-badge--thought' },
+	{ field: 'is_recommended', ...RECOMMENDED_ATTRIBUTE },
+] as const;
+
+const getLinkAttributes = (link: FriendLink) =>
+	LINK_ATTRIBUTES.filter((attribute) => link[attribute.field] === true);
+
+const getAggregationAttributes = (link: BlogAggregation) =>
+	link.is_recommended === true ? [RECOMMENDED_ATTRIBUTE] : [];
 ---
 
 <!doctype html>
@@ -37,13 +53,13 @@ import {
 				margin-bottom: 0;
 			}
 
-			/* 宽屏：三列卡片式网格 */
+			/* 宽屏：两列卡片式网格 */
 			.link-list {
 				list-style: none;
 				padding: 0;
 				margin: 0;
 				display: grid;
-				grid-template-columns: repeat(3, minmax(0, 1fr));
+				grid-template-columns: repeat(2, minmax(0, 1fr));
 				gap: var(--space-2);
 			}
 
@@ -95,8 +111,67 @@ import {
 				color: var(--color-female);
 			}
 
-			.female-icon {
+			.site-title {
+				flex: 0 1 auto;
+				min-width: 0;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+
+			.link-badges {
+				display: inline-flex;
+				align-items: center;
+				gap: var(--space-1);
 				flex-shrink: 0;
+			}
+
+			.link-badge {
+				display: inline-flex;
+				flex-shrink: 0;
+			}
+
+			.link-badge--female {
+				color: var(--color-female);
+			}
+
+			.link-badge--tech {
+				color: var(--glitch-blue);
+			}
+
+			.link-badge--life {
+				color: var(--glitch-cyan);
+			}
+
+			.link-badge--thought {
+				color: var(--glitch-violet);
+			}
+
+			.link-badge--recommended {
+				color: var(--glitch-amber);
+			}
+
+			.links-description {
+				display: flex;
+				flex-direction: column;
+				align-items: flex-start;
+				gap: var(--space-2);
+			}
+
+			.link-legend {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: var(--space-1) var(--space-3);
+				font-size: var(--text-caption);
+				line-height: var(--leading-ui);
+			}
+
+			.link-legend-item {
+				display: inline-flex;
+				align-items: center;
+				gap: 2px;
+				white-space: nowrap;
 			}
 
 			.external-icon {
@@ -174,47 +249,74 @@ import {
 							<span class="sr-only">{LINKS_PAGE_TITLE}</span>
 							<span aria-hidden="true" data-typewriter>{LINKS_PAGE_TITLE}</span>
 						</h2>
-						<p class="page-heading__description">
+							<p class="page-heading__description links-description">
 							<span class="sr-only">{LINKS_PAGE_DESCRIPTION}</span>
-							<span aria-hidden="true" data-typewriter>{LINKS_PAGE_DESCRIPTION}</span>
+								<span aria-hidden="true" data-typewriter>{LINKS_PAGE_DESCRIPTION_LEAD}</span>
+								<span class="link-legend" aria-hidden="true">
+									{LINK_ATTRIBUTES.map((attribute) => (
+										<span class:list={['link-legend-item', attribute.className]}>
+											<Icon
+												name={attribute.icon}
+												width={15}
+												height={15}
+												aria-hidden="true"
+											/>
+											<span>{attribute.label}</span>
+										</span>
+									))}
+								</span>
 						</p>
 					</header>
 					<ul class="link-list" data-shuffle-list>
-						{LINKS.map(link => (
-							<li data-motion-item>
-								<a href={link.site_url} target="_blank" rel="noopener noreferrer">
-									<span class="sr-only">
-										{link.site_name}{link.is_female ? '（女性博主）' : ''}
-									</span>
-									<span
-										class:list={['site-name', { 'site-name--female': link.is_female }]}
-										aria-hidden="true"
-									>
-										<span
-											data-glitch-text="micro"
-											data-glitch-on="idle hover"
-											data-glitch-idle-chance="0.78"
-											data-glitch-hover-chance="0.3"
-											data-glitch-cooldown="1800"
-										>{link.site_name}</span>
-										{link.is_female && (
-											<Icon
-												name="mdi:gender-female"
-												class="female-icon"
-												width={16}
-												height={16}
+							{LINKS.map((link) => {
+								const attributes = getLinkAttributes(link);
+								const attributeSummary = attributes.map((attribute) => attribute.label).join('、');
+
+								return (
+									<li data-motion-item>
+										<a href={link.site_url} target="_blank" rel="noopener noreferrer">
+											<span class="sr-only">
+												{link.site_name}{attributeSummary ? `（${attributeSummary}）` : ''}
+											</span>
+											<span
+												class:list={['site-name', { 'site-name--female': link.is_female }]}
 												aria-hidden="true"
-											/>
-										)}
-									</span>
-									<svg class="external-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-										<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-										<polyline points="15 3 21 3 21 9" />
-										<line x1="10" y1="14" x2="21" y2="3" />
-									</svg>
-								</a>
-							</li>
-						))}
+											>
+												<span
+													class="site-title"
+													data-glitch-text="micro"
+													data-glitch-on="idle hover"
+													data-glitch-idle-chance="0.78"
+													data-glitch-hover-chance="0.3"
+													data-glitch-cooldown="1800"
+												>{link.site_name}</span>
+												{attributes.length > 0 && (
+													<span class="link-badges">
+														{attributes.map((attribute) => (
+															<span
+																class:list={['link-badge', attribute.className]}
+																title={attribute.label}
+															>
+																<Icon
+																	name={attribute.icon}
+																	width={16}
+																	height={16}
+																	aria-hidden="true"
+																/>
+															</span>
+														))}
+													</span>
+												)}
+											</span>
+											<svg class="external-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+												<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+												<polyline points="15 3 21 3 21 9" />
+												<line x1="10" y1="14" x2="21" y2="3" />
+											</svg>
+										</a>
+									</li>
+								);
+							})}
 					</ul>
 				</article>
 			</section>
@@ -238,27 +340,52 @@ import {
 						</p>
 					</header>
 					<ul class="link-list" data-shuffle-list>
-						{BLOG_AGGREGATIONS.map(link => (
-							<li data-motion-item>
-								<a href={link.site_url} target="_blank" rel="noopener noreferrer">
-									<span class="sr-only">{link.site_name}</span>
-									<span class="site-name" aria-hidden="true">
-										<span
-											data-glitch-text="micro"
-											data-glitch-on="idle hover"
-											data-glitch-idle-chance="0.78"
-											data-glitch-hover-chance="0.3"
-											data-glitch-cooldown="1800"
-										>{link.site_name}</span>
-									</span>
-									<svg class="external-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-										<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-										<polyline points="15 3 21 3 21 9" />
-										<line x1="10" y1="14" x2="21" y2="3" />
-									</svg>
-								</a>
-							</li>
-						))}
+							{BLOG_AGGREGATIONS.map((link) => {
+								const attributes = getAggregationAttributes(link);
+								const attributeSummary = attributes.map((attribute) => attribute.label).join('、');
+
+								return (
+									<li data-motion-item>
+										<a href={link.site_url} target="_blank" rel="noopener noreferrer">
+											<span class="sr-only">
+												{link.site_name}{attributeSummary ? `（${attributeSummary}）` : ''}
+											</span>
+											<span class="site-name" aria-hidden="true">
+												<span
+													class="site-title"
+													data-glitch-text="micro"
+													data-glitch-on="idle hover"
+													data-glitch-idle-chance="0.78"
+													data-glitch-hover-chance="0.3"
+													data-glitch-cooldown="1800"
+												>{link.site_name}</span>
+												{attributes.length > 0 && (
+													<span class="link-badges">
+														{attributes.map((attribute) => (
+															<span
+																class:list={['link-badge', attribute.className]}
+																title={attribute.label}
+															>
+																<Icon
+																	name={attribute.icon}
+																	width={16}
+																	height={16}
+																	aria-hidden="true"
+																/>
+															</span>
+														))}
+													</span>
+												)}
+											</span>
+											<svg class="external-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+												<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+												<polyline points="15 3 21 3 21 9" />
+												<line x1="10" y1="14" x2="21" y2="3" />
+											</svg>
+										</a>
+									</li>
+								);
+							})}
 					</ul>
 				</article>
 			</section>

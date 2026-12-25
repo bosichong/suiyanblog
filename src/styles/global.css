@@ -170,6 +170,8 @@ main {
 
 /* === 页面布局：终端窗口 === */
 .app-layout {
+	position: relative;
+	z-index: 1;
 	min-height: 100vh;
 	display: flex;
 	flex-direction: column;

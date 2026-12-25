@@ -3,6 +3,7 @@ import Header from './Header.astro';
 import Footer from './Footer.astro';
 import BackToTop from './BackToTop.astro';
 import PageLoader from './PageLoader.astro';
+import SiteBackground from './SiteBackground.astro';
 
 interface Props {
 	typewriter?: boolean;
@@ -22,6 +23,7 @@ const { typewriter = false, loader = false } = Astro.props;
 		<Footer typewriter={typewriter} />
 	</div>
 </div>
+<SiteBackground />
 <BackToTop />
 <script>
 	import '../scripts/glitch';

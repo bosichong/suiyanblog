@@ -1,0 +1,42 @@
+---
+import { SITE_BACKGROUND_CONFIG } from '../consts';
+
+const { enabled, layerOpacity } = SITE_BACKGROUND_CONFIG;
+---
+
+{enabled && (
+	<div
+		class="site-background"
+		style={`--site-background-opacity: ${layerOpacity};`}
+		data-site-background
+		data-site-background-config={JSON.stringify(SITE_BACKGROUND_CONFIG)}
+		aria-hidden="true"
+	>
+		<canvas class="site-background__canvas" data-site-background-base></canvas>
+		<canvas class="site-background__canvas" data-site-background-active></canvas>
+	</div>
+)}
+
+<style>
+	.site-background {
+		position: fixed;
+		inset: 0;
+		z-index: 0;
+		overflow: hidden;
+		pointer-events: none;
+		user-select: none;
+		opacity: var(--site-background-opacity, 1);
+	}
+
+	.site-background__canvas {
+		position: absolute;
+		inset: 0;
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+</style>
+
+<script>
+	import '../scripts/site-background';
+</script>
