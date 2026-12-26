@@ -81,6 +81,7 @@ export default defineConfig({
 					'robot',
 					'robot-outline',
 					'home',
+					'brush',
 					'tag',
 					'link-variant',
 					'information-outline',

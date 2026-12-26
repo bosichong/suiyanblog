@@ -1,0 +1,51 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import SiteShell from '../components/SiteShell.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<BaseHead
+			title={`画板 | ${SITE_TITLE}`}
+			description={`${SITE_DESCRIPTION} - 在线涂鸦画板，随手画几笔留言，发布后保留创作过程并可回放。`}
+			motionMode="full"
+		/>
+		<style>
+			main {
+				width: min(calc(100% - 2 * var(--space-4)), 900px);
+			}
+
+			.draw-embed {
+				margin: var(--space-6) 0 var(--space-8);
+			}
+		</style>
+	</head>
+	<body>
+		<SiteShell>
+			<header class="page-heading" data-motion-scene>
+				<p class="page-heading__eyebrow">
+					<span class="sr-only">DRAW / 画板</span>
+					<span aria-hidden="true" data-typewriter>DRAW / 画板</span>
+				</p>
+				<h1>
+					<span class="sr-only">Draw</span>
+					<span aria-hidden="true" data-motion-page-title data-typewriter>Draw</span>
+				</h1>
+				<p class="page-heading__description">
+					<span class="sr-only">随手画几笔，写一句留言。发布后会连同创作过程一起保存在涂鸦广场。</span>
+					<span aria-hidden="true" data-typewriter>随手画几笔，写一句留言。发布后会连同创作过程一起保存在涂鸦广场。</span>
+				</p>
+			</header>
+			<div class="draw-embed">
+				<script
+					is:inline
+					async
+					src="https://draw.suiyan.cc/embed.js"
+					data-doodlebook
+					data-mode="full"></script>
+			</div>
+		</SiteShell>
+	</body>
+</html>
