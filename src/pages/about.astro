@@ -10,7 +10,7 @@ import {
 	ABOUT_CONFIG,
 } from '../consts';
 
-const { aboutMe, now } = ABOUT_CONFIG;
+const { aboutMe, now, more } = ABOUT_CONFIG;
 ---
 
 <!doctype html>
@@ -269,21 +269,22 @@ const { aboutMe, now } = ABOUT_CONFIG;
 				<section id="more" data-motion-frame data-motion-section>
 					<header class="page-heading">
 						<p class="page-heading__eyebrow">
-							<span class="sr-only">MORE / 更多</span>
-							<span aria-hidden="true" data-typewriter>MORE / 更多</span>
+							<span class="sr-only">{more.eyebrow}</span>
+							<span aria-hidden="true" data-typewriter>{more.eyebrow}</span>
 						</p>
 						<h2>
-							<span class="sr-only">更多</span>
-							<span aria-hidden="true" data-typewriter>更多</span>
+							<span class="sr-only">{more.title}</span>
+							<span aria-hidden="true" data-typewriter>{more.title}</span>
 						</h2>
 					</header>
 					<ul>
-						<li><a href="/console">控制台</a></li>
-						<li><a href="/archive">文章归档</a></li>
-						<li><a href="/tags">标签</a></li>
-						<li><a href="/changelog">博客优化日志</a></li>
-						<li><a href="/ai-label">AI 创作等级标识</a></li>
-						<li><a href="/faq">常见问题</a></li>
+						{
+							more.links.map((link) => (
+								<li>
+									<a href={link.href}>{link.label}</a>
+								</li>
+							))
+						}
 					</ul>
 				</section>
 			</article>

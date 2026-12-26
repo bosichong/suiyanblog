@@ -26,4 +26,19 @@ export const ABOUT_CONFIG = {
 			'🚀 想开发很多应用，消耗很多的token。',
 		],
 	},
+	// MORE / 更多
+	more: {
+		eyebrow: 'MORE / 更多',
+		title: '更多',
+		links: [
+			{ href: '/draw', label: '画板' },
+			{ href: '/console', label: '控制台' },
+			{ href: '/archive', label: '文章归档' },
+			{ href: '/tags', label: '标签' },
+			{ href: '/changelog', label: '博客优化日志' },
+			{ href: '/ai-label', label: 'AI 创作等级标识' },
+			{ href: '/faq', label: '常见问题' },
+
+		],
+	},
 };
