@@ -25,6 +25,54 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 				-webkit-touch-callout: none;
 				overscroll-behavior: contain;
 			}
+
+			.draw-testing {
+				margin: 0 0 var(--space-4);
+				padding: var(--space-3) var(--space-4);
+				border: 1px solid rgba(245, 158, 11, 0.4);
+				border-left: 3px solid #f59e0b;
+				border-radius: var(--radius-square);
+				background: rgba(245, 158, 11, 0.1);
+				color: #f7b955;
+				font-size: var(--text-small);
+				line-height: var(--leading-ui);
+			}
+
+			.draw-testing p {
+				margin: 0;
+			}
+
+			.draw-about {
+				margin: 0 0 var(--space-8);
+				padding: var(--space-4) var(--space-5);
+				border: 1px dashed var(--border);
+				border-left: 3px solid var(--accent);
+				border-radius: var(--radius-square);
+				background: var(--color-paper-muted);
+				color: var(--color-ink-muted);
+				font-size: var(--text-small);
+				line-height: var(--leading-ui);
+			}
+
+			.draw-about h2 {
+				margin: 0 0 var(--space-2);
+				color: var(--color-ink);
+				font-size: var(--text-small);
+				letter-spacing: 0.04em;
+			}
+
+			.draw-about p {
+				margin: 0 0 var(--space-2);
+			}
+
+			.draw-about p:last-child {
+				margin-bottom: 0;
+			}
+
+			.draw-about a {
+				color: var(--color-accent-strong);
+				text-underline-offset: 3px;
+			}
 		</style>
 	</head>
 	<body>
@@ -51,6 +99,26 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 					data-doodlebook
 					data-mode="full"></script>
 			</div>
+			<section class="draw-testing" role="note">
+				<p>画板正在测试中，数据可能不会被保存，敬请谅解。</p>
+			</section>
+			<section class="draw-about">
+				<h2>项目简介</h2>
+				<p>
+					<strong>Doodlebook</strong>
+					是一个在线涂鸦画板与留言板：随手画几笔、写下一句留言就能发布，作品会连同创作过程一起保存，可按 0.5×–4×
+					速度回放，也能以画板、留言墙或完整模式嵌入到任意网页。
+				</p>
+				<p>
+					项目仓库：
+					<a
+						href="https://github.com/bosichong/doodlebook"
+						target="_blank"
+						rel="noopener noreferrer"
+						>https://github.com/bosichong/doodlebook</a
+					>
+				</p>
+			</section>
 		</SiteShell>
 	</body>
 </html>
