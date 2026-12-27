@@ -35,6 +35,17 @@ export const PROJECTS = [
     relatedPosts: ['20250302060242'],
   },
   {
+    name: 'Matrix',
+    description: '黑客帝国矩阵字符雨 JavaScript 代码生成器，支持自定义字符、颜色、速度、密度等参数，生成炫酷的 Matrix 风格动画效果。',
+    repoUrls: [
+      { label: 'GitHub', url: 'https://github.com/bosichong/Matrix' },
+    ],
+    demoUrl: 'https://suiyan.cc/matrix/index.html',
+    techStack: ['JavaScript', 'Vue.js'],
+    relatedPosts: ['20230607211438', '20230612091630', '77'],
+  },
+
+  {
     name: 'suiyanblog',
     description: '基于 Astro 构建的个人博客系统，支持 Markdown 写作、RSS 订阅、标签分类、全文搜索、评论系统、多主题切换等功能。当前你所看到的网站就是这个项目的产物。',
     repoUrls: [
@@ -120,16 +131,7 @@ export const PROJECTS = [
     ],
     techStack: ['JavaScript', 'Next.js', 'Tailwind CSS'],
   },
-  {
-    name: 'Matrix',
-    description: '黑客帝国矩阵字符雨 JavaScript 代码生成器，支持自定义字符、颜色、速度、密度等参数，生成炫酷的 Matrix 风格动画效果。',
-    repoUrls: [
-      { label: 'GitHub', url: 'https://github.com/bosichong/Matrix' },
-    ],
-    demoUrl: 'https://suiyan.cc/matrix/index.html',
-    techStack: ['JavaScript', 'Vue.js'],
-    relatedPosts: ['20230607211438', '20230612091630', '77'],
-  },
+
   {
     name: 'Link-Validator',
     description: '检测对方网站友情链接页面是否添加了自己网站链接的 JavaScript 脚本。支持 Node.js 运行，自动爬取指定 URL 并验证友链是否存在。',
