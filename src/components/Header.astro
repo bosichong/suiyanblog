@@ -1,8 +1,4 @@
 ---
-import { MENU_ITEMS } from '../consts';
-import HeaderLink from './HeaderLink.astro';
-import { Icon } from 'astro-icon/components';
-
 const pathSegments = Astro.url.pathname
 	.replace(import.meta.env.BASE_URL, '')
 	.split('/')
@@ -14,30 +10,19 @@ const hideTitleCursor = pathSegments.length === 1 && pathSegments[0] === 'consol
 
 <header>
 	<a href="#main" class="skip-link">Skip to main content</a>
-	<nav>
-		<div class="titlebar">
-			<div class="window-controls" aria-hidden="true">
-				<span class="is-close"></span>
-				<span class="is-minimize"></span>
-				<span class="is-maximize"></span>
-			</div>
-			<span class="window-title">
-				<span class="window-title-text">{displayPath}</span>{!hideTitleCursor && <span class="window-title-cursor" aria-hidden="true"></span>}
-			</span>
-			<span class="window-title window-title-mobile">
-				<span class="window-title-text">{displayPathMobile}</span>{!hideTitleCursor && <span class="window-title-cursor" aria-hidden="true"></span>}
-			</span>
-			<div class="window-actions">
-				<div class="internal-links" id="nav-menu">
-					{MENU_ITEMS.map(item => (
-						<HeaderLink href={item.href} aria-label={item.name} title={item.name} data-motion-nav-item>
-							<Icon name={`mdi:${item.icon}`} width={19} height={19} aria-hidden="true" />
-						</HeaderLink>
-					))}
-				</div>
-			</div>
+	<div class="titlebar">
+		<div class="window-controls" aria-hidden="true">
+			<span class="is-close"></span>
+			<span class="is-minimize"></span>
+			<span class="is-maximize"></span>
 		</div>
-	</nav>
+		<span class="window-title">
+			<span class="window-title-text">{displayPath}</span>{!hideTitleCursor && <span class="window-title-cursor" aria-hidden="true"></span>}
+		</span>
+		<span class="window-title window-title-mobile">
+			<span class="window-title-text">{displayPathMobile}</span>{!hideTitleCursor && <span class="window-title-cursor" aria-hidden="true"></span>}
+		</span>
+	</div>
 </header>
 <script is:inline>
 	(function () {
@@ -58,11 +43,10 @@ const hideTitleCursor = pathSegments.length === 1 && pathSegments[0] === 'consol
 		function updateActiveLinks() {
 			const pathname = normalize(location.pathname);
 			const subpath = getFirstSegment(pathname);
-			// 选 header 内的全部 a：MENU_ITEMS 链接
-			const links = document.querySelectorAll('header a');
+			// 顶部系统菜单栏内的全部导航链接
+			const links = document.querySelectorAll('.site-nav a');
 			links.forEach((a) => {
 				const href = a.getAttribute('href') || '';
-				// 跳过纯 hash 链接（如 Skip to main content）
 				if (href.startsWith('#')) return;
 				const isActive = href === pathname || href === subpath;
 				a.classList.toggle('active', isActive);
@@ -83,12 +67,6 @@ const hideTitleCursor = pathSegments.length === 1 && pathSegments[0] === 'consol
 		border-bottom: 1px solid var(--color-rule);
 		background: var(--color-paper-muted);
 	}
-	nav {
-		position: relative;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-	}
 	.titlebar {
 		width: 100%;
 		min-height: 42px;
@@ -96,6 +74,7 @@ const hideTitleCursor = pathSegments.length === 1 && pathSegments[0] === 'consol
 		align-items: center;
 		gap: var(--space-4);
 		padding: 0 14px;
+		box-sizing: border-box;
 	}
 	.window-controls {
 		display: flex;
@@ -152,55 +131,6 @@ const hideTitleCursor = pathSegments.length === 1 && pathSegments[0] === 'consol
 		background: var(--color-ink-muted);
 		animation: suiyan-title-cursor 1.1s steps(1, end) infinite;
 	}
-	.window-actions {
-		display: flex;
-		align-items: center;
-		gap: var(--space-1);
-		flex-shrink: 0;
-	}
-	nav a {
-		color: var(--nav-text);
-		text-decoration: none;
-	}
-	.internal-links {
-		display: flex;
-		gap: 0.125rem;
-		align-items: center;
-	}
-	.internal-links a {
-		position: relative;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		width: 34px;
-		height: 34px;
-		border-radius: var(--radius-control);
-		transition:
-			color var(--duration-fast) ease,
-			background-color var(--duration-fast) ease;
-	}
-	.internal-links a:hover {
-		background-color: var(--color-paper);
-		color: var(--hover-accent);
-	}
-	.internal-links a.active {
-		color: var(--accent-dark);
-	}
-	.internal-links a.active::after {
-		content: "";
-		position: absolute;
-		left: 8px;
-		right: 8px;
-		bottom: 3px;
-		height: 1px;
-		background: currentColor;
-		transform: scaleX(1);
-		animation: suiyan-nav-line-in 280ms var(--ease-standard);
-	}
-	.internal-links a:focus-visible {
-		outline: var(--focus-ring);
-		outline-offset: 2px;
-	}
 
 	/* Skip link styles */
 	.skip-link {
@@ -218,37 +148,6 @@ const hideTitleCursor = pathSegments.length === 1 && pathSegments[0] === 'consol
 	.skip-link:focus {
 		left: 0;
 		top: 0;
-	}
-
-	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-		.internal-links a:hover svg {
-			animation: suiyan-nav-icon-glitch 120ms steps(2, end);
-		}
-	}
-
-	@keyframes suiyan-nav-icon-glitch {
-		0%,
-		100% {
-			transform: translate3d(0, 0, 0);
-			filter: none;
-		}
-		36% {
-			transform: translate3d(-1px, 0, 0);
-			filter: drop-shadow(1px 0 var(--glitch-red));
-		}
-		68% {
-			transform: translate3d(1px, 0, 0);
-			filter: drop-shadow(-1px 0 var(--glitch-cyan));
-		}
-	}
-
-	@keyframes suiyan-nav-line-in {
-		from {
-			transform: scaleX(0);
-		}
-		to {
-			transform: scaleX(1);
-		}
 	}
 
 	@keyframes suiyan-title-cursor {
@@ -285,16 +184,9 @@ const hideTitleCursor = pathSegments.length === 1 && pathSegments[0] === 'consol
 		.window-title-mobile {
 			display: flex;
 		}
-		.internal-links a {
-			width: 32px;
-			height: 32px;
-		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.internal-links a.active::after {
-			animation: none;
-		}
 		.window-title-cursor {
 			animation: none;
 		}

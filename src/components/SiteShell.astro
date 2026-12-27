@@ -1,5 +1,6 @@
 ---
 import Header from './Header.astro';
+import SiteNav from './SiteNav.astro';
 import Footer from './Footer.astro';
 import BackToTop from './BackToTop.astro';
 import PageLoader from './PageLoader.astro';
@@ -15,12 +16,15 @@ const { typewriter = false, loader = false } = Astro.props;
 
 {loader && <PageLoader />}
 <div class="app-layout">
-	<div class="main-container">
-		<Header />
-		<main id="main">
-			<slot />
-		</main>
-		<Footer typewriter={typewriter} />
+	<div class="shell-stack">
+		<SiteNav />
+		<div class="main-container">
+			<Header />
+			<main id="main">
+				<slot />
+			</main>
+			<Footer typewriter={typewriter} />
+		</div>
 	</div>
 </div>
 <SiteBackground />
@@ -29,3 +33,20 @@ const { typewriter = false, loader = false } = Astro.props;
 	import '../scripts/glitch';
 	import '../scripts/hover-accent';
 </script>
+<style>
+	.shell-stack {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		max-width: calc(var(--content-width) + 2 * var(--space-4));
+	}
+	/* 为窗口外顶部系统菜单栏（40px + 8px 间距）预留高度 */
+	.shell-stack .main-container {
+		min-height: calc(100vh - 2 * var(--space-6) - 48px);
+	}
+	@media (max-width: 720px) {
+		.shell-stack .main-container {
+			min-height: calc(100vh - 2 * var(--space-3) - 48px);
+		}
+	}
+</style>
