@@ -239,6 +239,26 @@
   }
 }
 
+/* E4. 波浪跳动：每个字按序号依次起跳，波浪从左往右传递 */
+.wave {
+  display: inline-block;
+}
+.wave > span {
+  display: inline-block;
+  animation: wave-bounce 1.2s ease-in-out infinite;
+  /* --i 为字符序号（从 0 开始），负延迟让波浪一开始就在滚动 */
+  animation-delay: calc(var(--i, 0) * -0.09s);
+}
+@keyframes wave-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  35% {
+    transform: translateY(-0.38em);
+  }
+}
+
 /* ===== F. 故障/风格化类 ===== */
 
 /* F1. 故障错位 (glitch) */
@@ -408,6 +428,9 @@
 @media (prefers-reduced-motion: reduce) {
   .flow,
   .neon {
+    animation: none;
+  }
+  .wave > span {
     animation: none;
   }
   .reveal-up {
