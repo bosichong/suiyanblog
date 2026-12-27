@@ -506,6 +506,7 @@ p {
 
 .prose p {
 	margin-bottom: 1.8em;
+	text-indent: 0;
 }
 
 /* 代码块、列表、引用内的段落不缩进 */
@@ -577,6 +578,13 @@ pre {
 pre > code {
 	all: unset;
 	font-family: var(--font-mono);
+}
+article pre code {
+	font-size: 0.72em;
+	line-height: 1.45;
+}
+article pre {
+	position: relative;
 }
 
 /* === blockquote：左侧细边 + 斜体 + 柔色，与正文明确区分 === */

@@ -29,6 +29,8 @@ const blog = defineCollection({
 				.optional(),
 			// 草稿文章仅在本地内容集合中存在，不会生成页面或进入站点索引
 			draft: z.boolean().optional().default(false),
+			// 设为 false 时文章不进 RSS 订阅源，其余公开页面不受影响
+			rss: z.boolean().optional().default(true),
 		}),
 });
 

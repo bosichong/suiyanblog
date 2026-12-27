@@ -175,7 +175,6 @@ export const CHANGELOG_CONFIG = {
 	legacy: {
 		eyebrow: 'PRE-2016 / 更早的站史',
 		title: '旧版的陈年往事',
-		sites: ['2vv.net', 'sogame.net', '17Python.com'],
 		intro: '都已经注销了。这些大多发生在2000-2015年之间。',
 		archiveUrl: 'https://web.archive.org',
 		archiveNote: '来查询网页快照，进而查到了一下信息。',
@@ -191,7 +190,7 @@ export const CHANGELOG_CONFIG = {
 			},
 		],
 		story:
-			'2vv.net、sogame.net，那是我刚刚接触互联网的时候，那时候不会编程，不会Python也不会web方面的技能，程序都是买的。后来会了PHP，使用WordPress建过一个博客，被黑之后关了，数据也没保存。国内租用服务器的环境比较糟糕，备案等一套流程下来很费时间，而且使用服务器端SSR的话容易被黑，也容易被人攻击，一旦发生这类事情是很沮丧的，最后还是选择了GitHub部署静态博客，免去了很多的烦恼，这样可以专注写作博文了。',
+			'<span class="redact">2vv.net</span>、<span class="redact">sogame.net</span>，那是我刚刚接触互联网的时候，那时候不会编程，不会Python也不会web方面的技能，程序都是买的。后来会了PHP，使用WordPress建过一个博客，被黑之后关了，数据也没保存。国内租用服务器的环境比较糟糕，备案等一套流程下来很费时间，而且使用服务器端SSR的话容易被黑，也容易被人攻击，一旦发生这类事情是很沮丧的，最后还是选择了GitHub部署静态博客，免去了很多的烦恼，这样可以专注写作博文了。',
 		closingSite: '17python.com',
 		closing:
 			'2017-2020年吧，后来和阿里云一起停止了续费。2017年左右学习了Python，使用Django构建了一个博客，期间也有被黑过。三年后阿里云服务器到期，懒得续费，但数据保留了下来。之后使用Python编写了一个静态博客生成器，依托国内的码云Gitee提供的静态页面服务继续托管博客。后来因为国情，码云大部分时间都是关闭静态页面服务，且关键词替换屏蔽太严重，最后直接关掉了博客。',

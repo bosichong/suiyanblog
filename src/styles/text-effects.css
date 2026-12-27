@@ -1,0 +1,421 @@
+/*
+  碎言博客 — 文字效果样式集
+  写 Markdown 时直接嵌入 HTML + class 即可使用。
+  桌面端 hover 触发；移动端 tap 触发，无 hover 时文字默认可见。
+*/
+
+/* ===== A. 替换类 ===== */
+
+/* A1. 删除替换：原词划掉，上方叠出替换词 */
+.swap {
+  position: relative;
+  display: inline-block;
+  text-indent: 0;
+}
+.swap del {
+  color: var(--color-ink-muted);
+  font-style: italic;
+  text-decoration: line-through;
+  text-decoration-color: var(--color-ink-muted);
+}
+.swap ins {
+  position: absolute;
+  left: 0;
+  top: -1.15em;
+  text-decoration: none;
+  color: var(--terminal-signal);
+  font-size: 0.82em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ===== B. 遮盖类 ===== */
+
+/* B1. 黑条遮盖：文字不可见，悬停/点击时背景变深 */
+.redact {
+  background: #fff;
+  color: transparent;
+  border-radius: 2px;
+  padding: 0 0.15em;
+  user-select: none;
+  cursor: help;
+  transition: background 0.2s ease;
+}
+.redact:hover,
+.redact:active,
+.redact.toggled {
+  background: var(--color-rule);
+  color: var(--color-ink);
+}
+/* 移动端与桌面一致：白条始终遮盖文字 */
+
+/* B2. 黑条窗帘：悬停/点击向两边拉开 */
+.curtain {
+  position: relative;
+  display: inline-block;
+  padding: 0 0.15em;
+  cursor: pointer;
+}
+.curtain::before,
+.curtain::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: #fff;
+  transition: transform 0.35s var(--ease-standard);
+  z-index: 1;
+}
+.curtain::before {
+  left: 0;
+  transform-origin: left center;
+}
+.curtain::after {
+  right: 0;
+  transform-origin: right center;
+}
+.curtain:hover::before,
+.curtain:active::before,
+.curtain.toggled::before {
+  transform: scaleX(0);
+}
+.curtain:hover::after,
+.curtain:active::after,
+.curtain.toggled::after {
+  transform: scaleX(0);
+}
+
+/* ===== C. 排版类 ===== */
+
+/* C1. 上下标并列：两段文字分别在上行/下行同一位置 */
+.stack {
+  display: inline-block;
+  vertical-align: middle;
+  line-height: 1;
+}
+.stack .up,
+.stack .down {
+  display: inline-block;
+  font-size: 0.7em;
+  line-height: 1;
+}
+.stack .up {
+  color: var(--color-ink-muted);
+  transform: translateY(-1em);
+}
+.stack .down {
+  color: var(--terminal-signal);
+  transform: translateY(1em);
+}
+
+/* ===== D. 揭示类 ===== */
+
+/* D1. 模糊到清晰 */
+.blur {
+  filter: blur(5px);
+  transition: filter 0.35s var(--ease-standard);
+  cursor: pointer;
+}
+.blur:hover,
+.blur:focus,
+.blur:active,
+.blur.toggled {
+  filter: blur(0);
+}
+/* D2. 文字逐渐显影：悬停/点击/聚焦才出现 */
+.ghost {
+  opacity: 0.1;
+  transition: opacity 0.3s ease;
+  border-bottom: 1px dashed var(--color-ink-muted);
+  cursor: help;
+}
+.ghost:hover,
+.ghost:focus,
+.ghost:active,
+.ghost.toggled {
+  opacity: 1;
+}
+
+/* D3. 遮罩滑走：从左/右往左揭开 */
+.reveal-lr,
+.reveal-rl {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+.reveal-lr::before,
+.reveal-rl::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.4s var(--ease-standard);
+  z-index: 1;
+}
+.reveal-lr:hover::before,
+.reveal-lr:active::before,
+.reveal-lr.toggled::before {
+  clip-path: inset(0 0 0 100%);
+}
+.reveal-rl:hover::before,
+.reveal-rl:active::before,
+.reveal-rl.toggled::before {
+  clip-path: inset(0 100% 0 0);
+}
+
+/* D4. 遮罩划开：盖板从左往右滑开，文字依次露出 */
+.reveal-slide {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  cursor: pointer;
+}
+.reveal-slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform: translateX(0);
+  transition: transform 0.45s var(--ease-standard);
+  z-index: 1;
+}
+.reveal-slide:hover::before,
+.reveal-slide:active::before,
+.reveal-slide.toggled::before {
+  transform: translateX(100%);
+}
+
+/* ===== E. 强调类 ===== */
+
+/* E1. 高亮扫过 */
+.sweep {
+  background: linear-gradient(90deg, var(--terminal-signal-soft) 50%, transparent 50%);
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  transition: background-position 0.4s var(--ease-standard);
+  padding: 0 0.05em;
+}
+.sweep:hover,
+.sweep:active,
+.sweep.toggled {
+  background-position: 0 0;
+}
+/* 移动端：无 hover 时默认高亮 */
+@media (hover: none) {
+  .sweep {
+    background-position: 0 0;
+  }
+}
+
+/* E2. 荧光笔划线：模拟手绘 */
+.highlighter {
+  background: linear-gradient(transparent 62%, rgba(48, 209, 88, 0.35) 62%);
+  padding: 0 0.05em;
+}
+
+/* E3. 颜色渐变流动 */
+.flow {
+  background: linear-gradient(
+    90deg,
+    var(--color-ink-muted),
+    var(--terminal-signal),
+    var(--glitch-blue),
+    var(--color-ink-muted)
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-flow 4s linear infinite;
+}
+@keyframes text-flow {
+  0% {
+    background-position: 0% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* ===== F. 故障/风格化类 ===== */
+
+/* F1. 故障错位 (glitch) */
+.glitch {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.glitch:hover::before,
+.glitch:active::before,
+.glitch.toggled::before {
+  opacity: 0.8;
+  color: var(--glitch-cyan);
+  transform: translate(-2px, 0);
+  clip-path: inset(0 0 60% 0);
+  text-shadow: 1px 0 var(--glitch-cyan);
+}
+.glitch:hover::after,
+.glitch:active::after,
+.glitch.toggled::after {
+  opacity: 0.8;
+  color: var(--glitch-magenta);
+  transform: translate(2px, 0);
+  clip-path: inset(60% 0 0 0);
+  text-shadow: -1px 0 var(--glitch-magenta);
+}
+
+/* F2. 霓虹发光 */
+.neon {
+  color: var(--color-ink);
+  text-shadow:
+    0 0 4px var(--glitch-cyan),
+    0 0 12px var(--glitch-cyan),
+    0 0 24px rgba(230, 120, 200, 0.35);
+  animation: neon-pulse 2.5s ease-in-out infinite;
+}
+@keyframes neon-pulse {
+  0%,
+  100% {
+    text-shadow:
+      0 0 4px var(--glitch-cyan),
+      0 0 12px var(--glitch-cyan),
+      0 0 24px rgba(230, 120, 200, 0.35);
+  }
+  50% {
+    text-shadow:
+      0 0 6px var(--glitch-magenta),
+      0 0 18px var(--glitch-magenta),
+      0 0 36px rgba(62, 207, 142, 0.4);
+  }
+}
+
+/* F3. 打字机光标 */
+.typewriter-cursor::after {
+  content: "▌";
+  color: var(--terminal-signal);
+  animation: typewriter-blink 1s steps(1, end) infinite;
+  margin-left: 1px;
+}
+@keyframes typewriter-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ===== G. 交互/语义类 ===== */
+
+/* G1. 脚注式悬浮解释 */
+.note {
+  position: relative;
+  border-bottom: 1px dashed var(--color-ink-muted);
+  cursor: help;
+  text-decoration: none;
+  color: inherit;
+}
+.note::after {
+  content: attr(data-note);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: var(--note-left, 50%);
+  transform: translateX(-50%) translateY(4px);
+  width: 240px;
+  padding: 4px 10px;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-control);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s var(--ease-standard);
+  z-index: 100;
+}
+.note:hover::after,
+.note:focus::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+/* 空间不足时改为在下方显示 */
+.note.below::after {
+  bottom: auto;
+  top: calc(100% + 6px);
+}
+/* 移动端：气泡同样在上方显示，点击触发 */
+@media (hover: none) {
+  .note:active::after,
+  .note.toggled::after {
+    opacity: 1;
+  }
+}
+
+/* G2. 反色选中（整页生效） */
+::selection {
+  background: var(--color-canvas);
+  color: var(--terminal-signal);
+}
+
+/* G3. 首字下沉 */
+.dropcap {
+  display: block;
+}
+.dropcap::first-letter {
+  float: left;
+  font-size: 3.2em;
+  line-height: 0.8;
+  padding-right: 0.08em;
+  padding-top: 0.04em;
+  color: var(--terminal-signal);
+  font-weight: 700;
+}
+
+/* G4. 文字上滑淡入（滚动揭示） */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s var(--ease-standard),
+    transform 0.6s var(--ease-standard);
+}
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* 动效降级 */
+@media (prefers-reduced-motion: reduce) {
+  .flow,
+  .neon {
+    animation: none;
+  }
+  .reveal-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .typewriter-cursor::after {
+    animation: none;
+  }
+}

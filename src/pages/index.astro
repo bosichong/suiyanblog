@@ -9,6 +9,8 @@ import { getPublishedBlogPosts } from '../utils/posts';
 const recentPosts = (await getPublishedBlogPosts())
 	.sort((a, b) => new Date(b.data.time).valueOf() - new Date(a.data.time).valueOf())
 	.slice(0, HOME_POSTS_COUNT);
+// 随机挑一篇文章标题（前 8 篇中），演示模糊到清晰效果
+const highlightIndex = Math.floor(Math.random() * Math.min(8, recentPosts.length));
 ---
 
 <!doctype html>
@@ -594,23 +596,25 @@ const recentPosts = (await getPublishedBlogPosts())
 				</div>
 			</header>
 			<section class="category-section" data-motion-frame>
-				{recentPosts.map((post) => (
+				{recentPosts.map((post, index) => (
 					<a href={`/blog/${post.id}`} class="post-item" data-motion-item>
 						<span class="post-title">
 							<span class="sr-only">
 								{post.data.title}，{formatDateShort(post.data.time)}
 							</span>
-							<span
-								aria-hidden="true"
-								data-typewriter
-								data-glitch-text="micro"
-								data-glitch-on="idle hover"
-								data-glitch-group="title"
-								data-glitch-introduce
-								data-glitch-idle-chance="0.78"
-								data-glitch-hover-chance="0.32"
-								data-glitch-cooldown="1800"
-							>{post.data.title}</span>
+							<span class={index === highlightIndex ? 'blur' : ''}>
+								<span
+									aria-hidden="true"
+									data-typewriter
+									data-glitch-text="micro"
+									data-glitch-on="idle hover"
+									data-glitch-group="title"
+									data-glitch-introduce
+									data-glitch-idle-chance="0.78"
+									data-glitch-hover-chance="0.32"
+									data-glitch-cooldown="1800"
+								>{post.data.title}</span>
+							</span>
 						</span>
 						<div class="post-line" aria-hidden="true"></div>
 						<time class="post-date" datetime={post.data.time} aria-hidden="true">

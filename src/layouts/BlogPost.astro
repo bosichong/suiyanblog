@@ -108,6 +108,61 @@ const { title, description, time, updatedDate, heroImage, heroImageAlt, tags, ai
 				max-width: 100%;
 				display: block;
 			}
+			/* 代码块复制按钮（JS 动态创建，用 :global） */
+			:global(.copy-btn) {
+				position: absolute;
+				top: 8px;
+				left: 8px;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: 28px;
+				height: 28px;
+				padding: 0;
+				color: var(--color-ink-muted);
+				background: transparent;
+				border: none;
+				border-radius: var(--radius-control);
+				cursor: pointer;
+				opacity: 0.45;
+				transition:
+					opacity var(--duration-fast) ease,
+					color var(--duration-fast) ease,
+					background var(--duration-fast) ease,
+					transform var(--duration-fast) ease;
+			}
+			:global(.copy-btn):hover,
+			:global(.copy-btn):focus-visible {
+				opacity: 1;
+				color: var(--accent);
+				background: var(--color-paper-muted);
+				transform: scale(1.06);
+			}
+			:global(.copy-btn):active {
+				transform: scale(0.92);
+			}
+			:global(.copy-btn).copied {
+				opacity: 1;
+				color: var(--terminal-signal);
+				transform: none;
+			}
+			:global(.copy-btn).copied::after {
+				content: "已复制";
+				position: absolute;
+				right: calc(100% + 6px);
+				top: 50%;
+				transform: translateY(-50%);
+				padding: 2px 8px;
+				color: var(--terminal-signal);
+				background: var(--color-paper-muted);
+				border: 1px solid var(--color-rule);
+				border-radius: var(--radius-control);
+				font-family: var(--font-mono);
+				font-size: 0.72rem;
+				line-height: 1.4;
+				white-space: nowrap;
+				pointer-events: none;
+			}
 			article pre code {
 				display: block;
 				overflow-x: auto;
@@ -633,7 +688,56 @@ const { title, description, time, updatedDate, heroImage, heroImageAlt, tags, ai
 				coffeeLink.addEventListener('pointercancel', stopHearts);
 				window.addEventListener('blur', stopHearts);
 				window.addEventListener('pagehide', stopHearts, { once: true });
-			}
-		</script>
+				}
+
+				// 代码块复制按钮
+			const copyIcon =
+				'<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M19 21H8V7h11m-3-4H4A2 2 0 0 0 2 5v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Z"/></svg>';
+			const checkIcon =
+				'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+			document.querySelectorAll('.article-body pre').forEach((pre) => {
+				const btn = document.createElement('button');
+				btn.type = 'button';
+				btn.className = 'copy-btn';
+				btn.setAttribute('aria-label', '复制代码');
+				btn.innerHTML = copyIcon;
+				btn.addEventListener('click', async () => {
+					if (btn.disabled) return;
+					const text = pre.querySelector('code')?.textContent ?? pre.textContent ?? '';
+					try {
+					await navigator.clipboard.writeText(text);
+				} catch {
+					const ta = document.createElement('textarea');
+					ta.value = text;
+					document.body.appendChild(ta);
+					ta.select();
+					document.execCommand('copy');
+					ta.remove();
+				}
+				btn.disabled = true;
+				btn.classList.add('copied');
+				btn.innerHTML = checkIcon;
+				btn.setAttribute('aria-label', '已复制');
+				window.setTimeout(() => {
+					btn.classList.remove('copied');
+					btn.innerHTML = copyIcon;
+					btn.setAttribute('aria-label', '复制代码');
+					btn.disabled = false;
+				}, 1200);
+			});
+			// 按钮固定在代码块右上角：pre 或 code 滚动、窗口尺寸变化时重新计算
+			const pinButton = () => {
+				const x = pre.scrollLeft + pre.clientWidth - btn.offsetWidth - 8;
+				btn.style.left = `${Math.max(x, 8)}px`;
+			};
+			pre.addEventListener('scroll', pinButton, { passive: true });
+			const codeEl = pre.querySelector('code');
+			codeEl?.addEventListener('scroll', pinButton, { passive: true });
+			window.addEventListener('resize', pinButton);
+			pre.appendChild(btn);
+			pinButton();
+			});
+
+				</script>
 	</body>
 </html>

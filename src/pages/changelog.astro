@@ -574,11 +574,6 @@ const latestYear = yearGroups[0]?.year ?? '';
 					</h2>
 				</header>
 
-				<ul class="legacy-sites" aria-label="旧站域名">
-					{legacy.sites.map((site) => (
-						<li>{site}</li>
-					))}
-				</ul>
 				<p class="legacy-copy">{legacy.intro}</p>
 				<p class="legacy-copy">
 					通过<a href={legacy.archiveUrl} target="_blank" rel="noopener noreferrer">
@@ -588,13 +583,13 @@ const latestYear = yearGroups[0]?.year ?? '';
 				<ol class="legacy-notes">
 					{legacy.notes.map((note) => (
 						<li>
-							<strong>{note.name}</strong> {note.content}
+							<strong><span class="redact">{note.name}</span></strong> {note.content}
 						</li>
 					))}
 				</ol>
-				<p class="legacy-copy">{legacy.story}</p>
+				<p class="legacy-copy" set:html={legacy.story}></p>
 				<p class="legacy-copy">
-					<strong>{legacy.closingSite}</strong> {legacy.closing}
+					<strong><span class="redact">{legacy.closingSite}</span></strong> {legacy.closing}
 				</p>
 			</section>
 		</SiteShell>
