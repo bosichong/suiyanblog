@@ -75,7 +75,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 			}
 		</style>
 	</head>
-	<body>
+	<body data-motion-page="static">
 		<SiteShell>
 			<header class="page-heading" data-motion-scene>
 				<p class="page-heading__eyebrow">
@@ -92,17 +92,12 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 				</p>
 			</header>
 			<div class="draw-embed">
-				<script
-					is:inline
-					async
-					src="https://draw.suiyan.cc/embed.js"
-					data-doodlebook
-					data-mode="full"></script>
+				<div data-doodlebook data-mode="full"></div>
 			</div>
-			<section class="draw-testing" role="note">
+			<section class="draw-testing" role="note" data-motion-scene>
 				<p>画板正在测试中，数据可能不会被保存，敬请谅解。</p>
 			</section>
-			<section class="draw-about">
+			<section class="draw-about" data-motion-scene>
 				<h2>项目简介</h2>
 				<p>
 					<strong>Doodlebook</strong>
@@ -120,5 +115,36 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 				</p>
 			</section>
 		</SiteShell>
+		<script>
+			import '../scripts/page-motion';
+
+			const root = document.documentElement;
+			const embedHost = document.querySelector<HTMLElement>('[data-doodlebook]');
+
+			// 画板 iframe 最重，等页面内容动效（标题/简介/鼠标轨迹）播完再注入 embed.js
+			const loadEmbed = () => {
+				if (!embedHost || embedHost.dataset.embedLoaded === 'true') return;
+				embedHost.dataset.embedLoaded = 'true';
+				const script = document.createElement('script');
+				script.src = 'https://draw.suiyan.cc/embed.js';
+				script.async = true;
+				document.body.append(script);
+			};
+
+			if (!root.classList.contains('motion-active') || root.classList.contains('motion-finished')) {
+				loadEmbed();
+			} else {
+				const observer = new MutationObserver(() => {
+					if (!root.classList.contains('motion-finished')) return;
+					observer.disconnect();
+					loadEmbed();
+				});
+				observer.observe(root, { attributes: true, attributeFilter: ['class'] });
+				window.setTimeout(() => {
+					observer.disconnect();
+					loadEmbed();
+				}, 12500);
+			}
+		</script>
 	</body>
 </html>
