@@ -5,6 +5,15 @@ export const PROJECTS_PAGE_DESCRIPTION = '一些并不完整的代码，用途�
 // 开源项目列表
 export const PROJECTS = [
   {
+    name: 'Doodlebook',
+    description: '在线涂鸦画板与留言板：随手画几笔、写下一句留言就能发布，作品会连同创作过程一起保存，可按 0.5×–4× 速度回放，也能以画板、留言墙或完整模式嵌入到任意网页。',
+    repoUrls: [
+      { label: 'GitHub', url: 'https://github.com/bosichong/doodlebook' },
+    ],
+    demoUrl: 'https://draw.suiyan.cc/',
+    techStack: ['Astro', 'TypeScript', 'Cloudflare Workers', 'D1', 'R2'],
+  },
+  {
     name: 'PrimarySchoolMathematics',
     description: '孩子上小学一年级了，加减乘除的口算就要开始练习了，利用Python开发了一套自动生成小学生口算题的小应用。支持设置各算数项和结果的取值范围、多步运算符号、生成求结果或求算数项的算式，最多支持3步算式题。',
     repoUrls: [
