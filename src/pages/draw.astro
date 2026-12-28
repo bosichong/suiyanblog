@@ -131,7 +131,11 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 				document.body.append(script);
 			};
 
-			if (!root.classList.contains('motion-active') || root.classList.contains('motion-finished')) {
+			// 有 ?doodlebook= 参数时立即加载 embed.js（分享链接模式）
+			const doodlebookParam = new URLSearchParams(location.search).get('doodlebook');
+			if (doodlebookParam) {
+				loadEmbed();
+			} else if (!root.classList.contains('motion-active') || root.classList.contains('motion-finished')) {
 				loadEmbed();
 			} else {
 				const observer = new MutationObserver(() => {
