@@ -9,8 +9,6 @@ import { getPublishedBlogPosts } from '../utils/posts';
 const recentPosts = (await getPublishedBlogPosts())
 	.sort((a, b) => new Date(b.data.time).valueOf() - new Date(a.data.time).valueOf())
 	.slice(0, HOME_POSTS_COUNT);
-// 随机挑一篇文章标题（前 8 篇中），演示模糊到清晰效果
-const highlightIndex = Math.floor(Math.random() * Math.min(8, recentPosts.length));
 ---
 
 <!doctype html>
@@ -602,7 +600,7 @@ const highlightIndex = Math.floor(Math.random() * Math.min(8, recentPosts.length
 							<span class="sr-only">
 								{post.data.title}，{formatDateShort(post.data.time)}
 							</span>
-							<span class={index === highlightIndex ? 'blur' : ''}>
+							<span>
 								<span
 									aria-hidden="true"
 									data-typewriter
@@ -627,7 +625,16 @@ const highlightIndex = Math.floor(Math.random() * Math.min(8, recentPosts.length
 					<span>Read More</span>
 				</a>
 			</section>
-		</SiteShell>
+			<script>
+				// 随机模糊前 8 个标题之一：构建时随机会被烘焙进静态 HTML（每次刷新都一样），
+				// 必须在浏览器里每次页面加载时随机
+				(() => {
+					const targets = document.querySelectorAll('.category-section .post-title > span:not(.sr-only)');
+					const n = Math.min(8, targets.length);
+					if (n > 0) targets[Math.floor(Math.random() * n)].classList.add('blur');
+				})();
+			</script>
+			</SiteShell>
 		<script>
 			import '../scripts/page-motion';
 			import '../scripts/hero-terminal';
