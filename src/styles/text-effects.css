@@ -49,10 +49,9 @@
 }
 /* 移动端与桌面一致：白条始终遮盖文字 */
 
-/* B2. 黑条窗帘：悬停/点击向两边拉开 */
+/* B2. 绿条窗帘：悬停/点击向两边拉开（inline，与 redact 高度一致） */
 .curtain {
   position: relative;
-  display: inline-block;
   padding: 0 0.15em;
   cursor: pointer;
 }
@@ -137,11 +136,11 @@
   opacity: 1;
 }
 
-/* D3. 遮罩滑走：从左/右往左揭开 */
+/* D3. 遮罩滑走：从左/右往左揭开（inline，与 redact 高度一致） */
 .reveal-lr,
 .reveal-rl {
   position: relative;
-  display: inline-block;
+  padding: 0 0.15em;
   cursor: pointer;
 }
 .reveal-lr::before,
@@ -149,7 +148,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: #fff;
+  background: var(--terminal-signal);
   clip-path: inset(0 0 0 0);
   transition: clip-path 0.4s var(--ease-standard);
   z-index: 1;
@@ -165,18 +164,19 @@
   clip-path: inset(0 100% 0 0);
 }
 
-/* D4. 遮罩划开：盖板从左往右滑开，文字依次露出 */
+/* D4. 遮罩划开：盖板从左往右滑开，文字依次露出（inline + clip-path 裁切，与 redact 高度一致） */
 .reveal-slide {
   position: relative;
-  display: inline-block;
-  overflow: hidden;
+  padding: 0 0.15em;
   cursor: pointer;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.45s var(--ease-standard);
 }
 .reveal-slide::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: #fff;
+  background: var(--terminal-signal);
   transform: translateX(0);
   transition: transform 0.45s var(--ease-standard);
   z-index: 1;
@@ -185,6 +185,11 @@
 .reveal-slide:active::before,
 .reveal-slide.toggled::before {
   transform: translateX(100%);
+}
+.reveal-slide:hover,
+.reveal-slide:active,
+.reveal-slide.toggled {
+  clip-path: inset(0 0 0 100%);
 }
 
 /* ===== E. 强调类 ===== */
