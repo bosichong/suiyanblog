@@ -26,22 +26,6 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 				overscroll-behavior: contain;
 			}
 
-			.draw-testing {
-				margin: 0 0 var(--space-4);
-				padding: var(--space-3) var(--space-4);
-				border: 1px solid rgba(245, 158, 11, 0.4);
-				border-left: 3px solid #f59e0b;
-				border-radius: var(--radius-square);
-				background: rgba(245, 158, 11, 0.1);
-				color: #f7b955;
-				font-size: var(--text-small);
-				line-height: var(--leading-ui);
-			}
-
-			.draw-testing p {
-				margin: 0;
-			}
-
 			.draw-about {
 				margin: 0 0 var(--space-8);
 				padding: var(--space-4) var(--space-5);
@@ -94,24 +78,32 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 			<div class="draw-embed">
 				<div data-doodlebook data-mode="full"></div>
 			</div>
-			<section class="draw-testing" role="note" data-motion-scene>
-				<p>画板正在测试中，数据可能不会被保存，敬请谅解。</p>
-			</section>
 			<section class="draw-about" data-motion-scene>
 				<h2>项目简介</h2>
 				<p>
 					<strong>Doodlebook</strong>
-					是一个在线涂鸦画板与留言板：随手画几笔、写下一句留言就能发布，作品会连同创作过程一起保存，可按 0.5×–4×
+					是一个开源的在线涂鸦画板与留言板：随手画几笔、写下一句留言就能发布，作品会连同创作过程一起保存，可按 0.5×–4×
 					速度回放，也能以画板、留言墙或完整模式嵌入到任意网页。
 				</p>
 				<p>
-					项目仓库：
+					项目完全开源，支持 Cloudflare Workers、Vercel、Netlify 或自有服务器部署，只需几分钟就能把画板部署到自己的博客或网站中。欢迎
 					<a
 						href="https://github.com/bosichong/doodlebook"
 						target="_blank"
 						rel="noopener noreferrer"
 						>https://github.com/bosichong/doodlebook</a
 					>
+					部署体验，也欢迎提交代码一起完善。
+				</p>
+				<p>
+					不想自己部署的话，也可以直接使用本站的画板：
+					<a
+						href="https://draw.suiyan.cc"
+						target="_blank"
+						rel="noopener noreferrer"
+						>https://draw.suiyan.cc</a
+					>
+					。
 				</p>
 			</section>
 		</SiteShell>
