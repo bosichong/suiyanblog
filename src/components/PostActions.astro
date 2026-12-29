@@ -89,6 +89,7 @@ const closedNoticeConfig = COMMENTS_CONFIG.disabled
 		</div>
 		)}
 		{showComments && <div class="comment-app" id="twikoo-comment" hidden></div>}
+		{showComments && <link rel="stylesheet" href="/css/twikoo.css" />}
 		{
 			!showComments && (
 				<div class="comment-unavailable comment-lost" data-comment-lost role="alert">
@@ -746,7 +747,7 @@ const closedNoticeConfig = COMMENTS_CONFIG.disabled
 			.forEach((el) => el.remove());
 
 		const script = document.createElement('script');
-		script.src = '/js/twikoo.min.js?v=2.0.20';
+		script.src = '/js/twikoo.nocss.js?v=2.0.20';
 		script.dataset.commentScript = 'true';
 		script.onload = () => {
 			if (attempt !== commentLoadAttempt) return;
