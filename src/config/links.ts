@@ -28,7 +28,7 @@ export const LINKS: FriendLink[] = [
   { site_name: '鹅玉', site_url: 'https://eyu.at/', is_female: true, is_tech: true, is_life: true, is_thought: true, is_recommended: true },
   { site_name: '非理勿试', site_url: 'https://www.ntiy.com', is_tech: true, is_life: true, is_thought: true },
   { site_name: 'Cytrogen的个人博客', site_url: 'https://blog.cytrogen.icu/', is_female: true, is_life: true, is_thought: true, is_recommended: true },
-  { site_name: '风·墨', site_url: 'https://Vind.ink', is_life: true },
+  { site_name: '风·影', site_url: 'https://Vind.ink', is_life: true },
   { site_name: 'liWanr', site_url: 'https://liwanr.com', is_tech: true, is_life: true, is_thought: true, is_recommended: true },
   { site_name: '莫比乌斯', site_url: 'https://mobius.blog/', is_thought: true, is_recommended: true },
   { site_name: '太隐', site_url: 'https://wangyurui.com/', is_tech: true, is_thought: true, is_recommended: true },
