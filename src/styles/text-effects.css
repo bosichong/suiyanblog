@@ -31,9 +31,9 @@
 
 /* ===== B. 遮盖类 ===== */
 
-/* B1. 黑条遮盖：文字不可见，悬停/点击时背景变深 */
+/* B1. 绿条遮盖：文字不可见，悬停/点击时背景变深 */
 .redact {
-  background: #fff;
+  background: var(--terminal-signal);
   color: transparent;
   border-radius: 2px;
   padding: 0 0.15em;
@@ -63,7 +63,7 @@
   top: 0;
   bottom: 0;
   width: 50%;
-  background: #fff;
+  background: var(--terminal-signal);
   transition: transform 0.35s var(--ease-standard);
   z-index: 1;
 }
