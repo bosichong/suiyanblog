@@ -587,10 +587,10 @@ article pre {
 	position: relative;
 }
 
-/* === blockquote：左侧细边 + 斜体 + 柔色，与正文明确区分 === */
+/* === blockquote：左侧终端绿细边 + 斜体 + 柔色，与正文明确区分 === */
 blockquote {
 	position: relative;
-	border-left: 3px solid var(--accent);
+	border-left: 3px solid var(--terminal-signal);
 	padding: var(--space-4) var(--space-6);
 	margin: 1.75em 0;
 	border-radius: var(--radius-square);
