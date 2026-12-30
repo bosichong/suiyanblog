@@ -578,13 +578,7 @@ function canAnimateNavigation(
 }
 
 function shouldPlayPageTransition() {
-	const chance =
-		pageTransitionMisses >= 2 ? 1 : Math.min(0.8, 0.3 + pageTransitionMisses * 0.25);
-	if (Math.random() < chance) {
-		writePageTransitionMisses(0);
-		return true;
-	}
-	writePageTransitionMisses(Math.min(2, pageTransitionMisses + 1));
+	// 页面切换动画已取消：点击直接跳转，不再播放故障切换特效
 	return false;
 }
 
