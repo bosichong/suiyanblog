@@ -112,6 +112,14 @@ async function playPageTransition(destination: URL) {
 
 	await wait(PAUSE_DURATION);
 	if (runId !== transitionId) return;
+	// 跳转到首页时跳过一次预加载，避免与页面切换动画连续播放
+	if (destination.pathname === '/') {
+		try {
+			window.sessionStorage.setItem('suiyan:skip-preloader', '1');
+		} catch {
+			// sessionStorage 不可用时忽略
+		}
+	}
 	window.location.assign(destination.href);
 }
 

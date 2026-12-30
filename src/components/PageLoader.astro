@@ -28,6 +28,15 @@
 		var el = document.getElementById('suiyan-preloader');
 		if (!el) return;
 		var skip = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		try {
+			// 站内页面切换进入首页时跳过一次预加载，避免两个动画连续播放
+			if (window.sessionStorage.getItem('suiyan:skip-preloader')) {
+				window.sessionStorage.removeItem('suiyan:skip-preloader');
+				skip = true;
+			}
+		} catch (e) {
+			// sessionStorage 不可用时忽略
+		}
 		if (skip) {
 			el.remove();
 			return;
