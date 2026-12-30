@@ -17,6 +17,7 @@ const tagsBySlug = new Map<
 allPosts.forEach((post) => {
 	post.data.tags.forEach((tag) => {
 		const tagSlug = slugify(tag);
+		if (!tagSlug) return; // 跳过空标签
 		const group = tagsBySlug.get(tagSlug) ?? {
 			count: 0,
 			labelCounts: new Map<string, number>(),
