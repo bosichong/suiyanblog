@@ -27,13 +27,7 @@
 	(function () {
 		var el = document.getElementById('suiyan-preloader');
 		if (!el) return;
-		var skip = false;
-		try {
-			if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) skip = true;
-			if (window.sessionStorage.getItem('suiyan:preloader-seen')) skip = true;
-		} catch (e) {
-			// sessionStorage 不可用时忽略
-		}
+		var skip = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		if (skip) {
 			el.remove();
 			return;

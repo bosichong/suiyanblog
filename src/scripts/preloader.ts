@@ -20,12 +20,6 @@ const finish = () => {
 const onSkip = () => finish();
 
 if (loader && output && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-	try {
-		window.sessionStorage.setItem('suiyan:preloader-seen', '1');
-	} catch {
-		// sessionStorage 不可用时忽略
-	}
-
 	if (layout) layout.inert = true;
 	window.addEventListener('pointerdown', onSkip);
 	window.addEventListener('keydown', onSkip);
