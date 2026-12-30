@@ -10,7 +10,6 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		<BaseHead
 			title={`画板 | ${SITE_TITLE}`}
 			description={`${SITE_DESCRIPTION} - 在线涂鸦画板，随手画几笔留言，发布后保留创作过程并可回放。`}
-			motionMode="full"
 		/>
 		<style>
 			main {
@@ -101,12 +100,10 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 				</section>
 		</SiteShell>
 		<script>
-			import '../scripts/page-motion';
 
-			const root = document.documentElement;
 			const embedHost = document.querySelector<HTMLElement>('[data-doodlebook]');
 
-			// 画板 iframe 最重，等页面内容动效（标题/简介/鼠标轨迹）播完再注入 embed.js
+			// 画板 iframe 最重，页面加载后直接注入 embed.js
 			const loadEmbed = () => {
 				if (!embedHost || embedHost.dataset.embedLoaded === 'true') return;
 				embedHost.dataset.embedLoaded = 'true';
@@ -116,24 +113,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 				document.body.append(script);
 			};
 
-			// 有 ?doodlebook= 参数时立即加载 embed.js（分享链接模式）
-			const doodlebookParam = new URLSearchParams(location.search).get('doodlebook');
-			if (doodlebookParam) {
-				loadEmbed();
-			} else if (!root.classList.contains('motion-active') || root.classList.contains('motion-finished')) {
-				loadEmbed();
-			} else {
-				const observer = new MutationObserver(() => {
-					if (!root.classList.contains('motion-finished')) return;
-					observer.disconnect();
-					loadEmbed();
-				});
-				observer.observe(root, { attributes: true, attributeFilter: ['class'] });
-				window.setTimeout(() => {
-					observer.disconnect();
-					loadEmbed();
-				}, 12500);
-			}
+			loadEmbed();
 		</script>
 	</body>
 </html>

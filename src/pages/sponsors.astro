@@ -16,7 +16,6 @@ const { runningDays, postCount, totalCharacters } = calculateBlogStats(
 		<BaseHead
 			title={`赞赏支持 | ${SITE_TITLE}`}
 			description="赞赏支持碎言博客"
-			motionMode="reveal"
 		/>
 		<style>
 			main {
@@ -321,10 +320,7 @@ const { runningDays, postCount, totalCharacters } = calculateBlogStats(
 				)}
 			</div>
 		</SiteShell>
-		<script>
-			import '../scripts/page-motion';
-		</script>
-		<script>
+				<script>
 			type ConfettiShape = 'petal' | 'paper' | 'dot';
 
 			interface ConfettiParticle {

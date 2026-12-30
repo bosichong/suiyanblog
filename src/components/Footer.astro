@@ -2,11 +2,6 @@
 import { Icon } from 'astro-icon/components';
 import { SITE_TITLE_EN, SNS_LINKS } from '../consts';
 
-interface Props {
-	typewriter?: boolean;
-}
-
-const { typewriter = false } = Astro.props;
 const today = new Date();
 ---
 
@@ -14,11 +9,7 @@ const today = new Date();
 	<div class="footer-bar">
 		<div class="footer-copy">
 			<p class="footer-text">
-				<span
-					class="copyright"
-					data-typewriter={typewriter || undefined}
-					data-typewriter-reserve={typewriter || undefined}
-				>&copy; 2017-{today.getFullYear()} {SITE_TITLE_EN}</span>
+				<span class="copyright">&copy; 2017-{today.getFullYear()} {SITE_TITLE_EN}</span>
 			</p>
 			<p class="footer-note reveal-lr">服务器还在喘气，站长还在写。</p>
 		</div>

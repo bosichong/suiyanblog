@@ -20,7 +20,6 @@ const IDLE_MISS_MAX_DELAY = 1500;
 const RAPID_GLITCH_MIN_DELAY = 1100;
 const RAPID_GLITCH_MAX_DELAY = 2000;
 const HOVER_PAGE_COOLDOWN = 700;
-const PAGE_TRANSITION_MISSES_KEY = 'suiyan:page-transition-misses';
 const SHOWCASE_STORAGE_PREFIX = 'suiyan:glitch-showcase:';
 
 const root = document.documentElement;
@@ -38,36 +37,13 @@ let idleTimer: number | undefined;
 let rapidGlitchTimer: number | undefined;
 let activeElement: HTMLElement | null = null;
 let activeTimer: number | undefined;
-let pageTransitionPlayed = false;
 let idleShowcasePending = true;
 let hoverShowcaseUsed = false;
 let lastHoverGlitchAt = 0;
 let lastIdleGroup = '';
 let lastRapidGroup = '';
-let pageTransitionMisses = readPageTransitionMisses();
 let idleObserverRegistered = false;
-let settleObserver: MutationObserver | undefined;
 let idleObserver: IntersectionObserver | undefined;
-
-function readPageTransitionMisses() {
-	try {
-		const value = Number(
-			window.sessionStorage.getItem(PAGE_TRANSITION_MISSES_KEY) ?? 0,
-		);
-		return Number.isFinite(value) ? Math.max(0, Math.min(2, value)) : 0;
-	} catch {
-		return 0;
-	}
-}
-
-function writePageTransitionMisses(misses: number) {
-	pageTransitionMisses = misses;
-	try {
-		window.sessionStorage.setItem(PAGE_TRANSITION_MISSES_KEY, String(misses));
-	} catch {
-		// 存储不可用时仍保留当前页面内的连续未命中计数。
-	}
-}
 
 function getMode(element: HTMLElement): GlitchMode {
 	return element.dataset.glitchText === 'rgb' ? 'rgb' : 'micro';
@@ -443,39 +419,9 @@ function activateAmbientGlitches() {
 function activateGlitches() {
 	if (ready) return;
 	ready = true;
-	settleObserver?.disconnect();
 	activateAmbientGlitches();
 	scheduleMountGlitches('settled');
 	if (idleTimer === undefined) scheduleIdleGlitch();
-}
-
-function watchForSettledMotion() {
-	const motionSettled =
-		root.classList.contains('motion-finished') ||
-		root.classList.contains('motion-fallback') ||
-		!root.classList.contains('motion-active');
-	const ambientAvailable =
-		motionSettled || root.classList.contains('motion-shell-drawn');
-
-	if (ambientAvailable) activateAmbientGlitches();
-	if (motionSettled) {
-		activateGlitches();
-		return;
-	}
-
-	settleObserver?.disconnect();
-	settleObserver = new MutationObserver(() => {
-		if (root.classList.contains('motion-shell-drawn')) {
-			activateAmbientGlitches();
-		}
-		if (
-			root.classList.contains('motion-finished') ||
-			root.classList.contains('motion-fallback')
-		) {
-			activateGlitches();
-		}
-	});
-	settleObserver.observe(root, { attributes: true, attributeFilter: ['class'] });
 }
 
 function canUseAmbientGlitch() {
@@ -538,101 +484,4 @@ reduceMotion.addEventListener('change', (event) => {
 	scheduleRapidGlitch();
 });
 
-/*
- * Ambient effects may begin after the shell is drawn, while the remaining
- * page reveal continues. Settled-only effects and navigation wait for the
- * full page timeline.
- */
-
-function getInternalNavigation(anchor: HTMLAnchorElement) {
-	const url = new URL(anchor.href, window.location.href);
-	if (!['http:', 'https:'].includes(url.protocol)) return null;
-	if (url.origin !== window.location.origin) return null;
-	if (url.pathname === window.location.pathname && url.search === window.location.search) {
-		return null;
-	}
-	if (url.protocol !== window.location.protocol) return null;
-	return url;
-}
-
-function canAnimateNavigation(
-	event: MouseEvent,
-	anchor: HTMLAnchorElement,
-	destination: URL,
-) {
-	if (!ready || reduceMotion.matches || document.hidden || pageTransitionPlayed) {
-		return false;
-	}
-	if (event.defaultPrevented || event.button !== 0) return false;
-	if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return false;
-	if (anchor.hasAttribute('download')) return false;
-	if (anchor.dataset.noGlitch !== undefined) return false;
-
-	const target = anchor.getAttribute('target');
-	if (target && target.toLowerCase() !== '_self') return false;
-
-	const rel = new Set((anchor.getAttribute('rel') ?? '').toLowerCase().split(/\s+/));
-	if (rel.has('external')) return false;
-
-	return destination.href !== window.location.href;
-}
-
-function shouldPlayPageTransition() {
-	// 页面切换动画已取消：点击直接跳转，不再播放故障切换特效
-	return false;
-}
-
-function playPageTransition(destination: URL) {
-	pageTransitionPlayed = true;
-	root.classList.add('is-page-glitching-out');
-
-	const layer = document.createElement('div');
-	layer.className = 'suiyan-glitch-transition';
-	layer.setAttribute('aria-hidden', 'true');
-
-	[
-		{ top: 16, height: 2, offset: -3, delay: 0 },
-		{ top: 34, height: 4, offset: 2, delay: 18 },
-		{ top: 57, height: 2, offset: -2, delay: 8 },
-		{ top: 73, height: 5, offset: 3, delay: 26 },
-		{ top: 88, height: 2, offset: -1, delay: 14 },
-	].forEach(({ top, height, offset, delay }) => {
-		const slice = document.createElement('span');
-		slice.className = 'suiyan-glitch-transition__slice';
-		slice.style.setProperty('--slice-top', `${top}%`);
-		slice.style.setProperty('--slice-height', `${height}px`);
-		slice.style.setProperty('--slice-offset', `${offset}px`);
-		slice.style.setProperty('--slice-delay', `${delay}ms`);
-		layer.append(slice);
-	});
-
-	document.body.append(layer);
-	try {
-		window.sessionStorage.setItem('suiyan:glitch-arrival', String(Date.now()));
-	} catch {
-		// 存储不可用时仍应继续导航。
-	}
-	window.setTimeout(() => {
-		window.location.assign(destination.href);
-	}, 280);
-	window.setTimeout(() => {
-		root.classList.remove('is-page-glitching-out');
-		layer.remove();
-		pageTransitionPlayed = false;
-	}, 1600);
-}
-
-document.addEventListener('click', (event) => {
-	if (!(event.target instanceof Element)) return;
-	const anchor = event.target.closest<HTMLAnchorElement>('a[href]');
-	if (!anchor) return;
-
-	const destination = getInternalNavigation(anchor);
-	if (!destination || !canAnimateNavigation(event, anchor, destination)) return;
-	if (!shouldPlayPageTransition()) return;
-
-	event.preventDefault();
-	playPageTransition(destination);
-});
-
-watchForSettledMotion();
+activateGlitches();

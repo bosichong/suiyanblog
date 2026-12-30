@@ -56,7 +56,6 @@ const { posts, tagName } = Astro.props;
 		<BaseHead
 			title={`标签：${tagName} - ${SITE_TITLE}`}
 			description={`所有带有"${tagName}"标签的文章`}
-			motionMode="reveal"
 		/>
 		<style>
 			main {
@@ -276,8 +275,5 @@ const { posts, tagName } = Astro.props;
 				<a href="/tags" class="more-tags" data-motion-scene>「更多标签」</a>
 			</section>
 		</SiteShell>
-		<script>
-			import '../../scripts/page-motion';
-		</script>
-	</body>
+			</body>
 </html>

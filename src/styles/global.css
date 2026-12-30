@@ -172,7 +172,9 @@ main {
 .app-layout {
 	position: relative;
 	z-index: 1;
+	box-sizing: border-box;
 	min-height: 100vh;
+	min-height: 100dvh;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -187,6 +189,7 @@ main {
 	width: 100%;
 	max-width: calc(var(--content-width) + 2 * var(--space-4));
 	min-height: calc(100vh - 2 * var(--space-6));
+	min-height: calc(100dvh - 2 * var(--space-6));
 	background: var(--color-paper);
 	border: 1px solid var(--color-rule);
 	border-radius: var(--radius-control);
@@ -194,207 +197,6 @@ main {
 	overflow: hidden;
 }
 
-html.motion-loading,
-html.motion-loading body {
-	overflow: hidden;
-}
-
-.main-container.is-motion-impact {
-	animation: suiyan-page-impact 180ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
-	will-change: transform;
-}
-
-@keyframes suiyan-page-impact {
-	0%,
-	100% {
-		transform: translate3d(0, 0, 0);
-	}
-	16% {
-		transform: translate3d(-2px, 1px, 0);
-	}
-	32% {
-		transform: translate3d(2px, -1px, 0);
-	}
-	48% {
-		transform: translate3d(-1.5px, -0.5px, 0);
-	}
-	64% {
-		transform: translate3d(1.5px, 0.75px, 0);
-	}
-	80% {
-		transform: translate3d(-0.75px, 0.5px, 0);
-	}
-	90% {
-		transform: translate3d(0.5px, -0.25px, 0);
-	}
-}
-
-.motion-drawing-layer {
-	position: fixed;
-	inset: 0;
-	z-index: 9999;
-	overflow: hidden;
-	pointer-events: none;
-	contain: layout style paint;
-}
-
-.motion-guide-layer,
-.motion-guide-frame {
-	position: absolute;
-	inset: 0;
-	overflow: hidden;
-	pointer-events: none;
-}
-
-.motion-guide-layer {
-	z-index: 0;
-}
-
-.motion-spark-layer {
-	position: absolute;
-	inset: 0;
-	z-index: 1;
-	display: block;
-	width: 100%;
-	height: 100%;
-	pointer-events: none;
-}
-
-.motion-guide-line {
-	position: absolute;
-	display: block;
-	opacity: 0.82;
-	background: linear-gradient(
-		90deg,
-		transparent,
-		rgba(var(--guide-rgb), 0.78) 8%,
-		rgba(var(--guide-rgb), 0.92) 50%,
-		rgba(var(--guide-rgb), 0.78) 92%,
-		transparent
-	);
-	box-shadow: 0 0 8px rgba(var(--guide-rgb), 0.42);
-	will-change: clip-path;
-}
-
-.motion-guide-line.is-horizontal {
-	height: 1px;
-}
-
-.motion-guide-line.is-vertical {
-	width: 1px;
-	background: linear-gradient(
-		180deg,
-		transparent,
-		rgba(var(--guide-rgb), 0.78) 8%,
-		rgba(var(--guide-rgb), 0.92) 50%,
-		rgba(var(--guide-rgb), 0.78) 92%,
-		transparent
-	);
-}
-
-.motion-pointer {
-	position: absolute;
-	top: 0;
-	left: 0;
-	z-index: 2;
-	width: 18px;
-	height: 22px;
-	opacity: 0;
-	transform-origin: 2px 2px;
-	filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
-	will-change: transform, opacity;
-}
-
-.motion-pointer.is-guide svg {
-	transform: scale(0.78);
-}
-
-.motion-pointer.is-guide::before {
-	opacity: 0.52;
-	transform: scale(1);
-}
-
-.motion-pointer::before {
-	content: "";
-	position: absolute;
-	left: -4px;
-	top: -3px;
-	width: 24px;
-	height: 24px;
-	border-radius: 50%;
-	background: radial-gradient(
-		circle,
-		rgba(var(--pointer-rgb), 0.28) 0%,
-		rgba(var(--pointer-rgb), 0.08) 48%,
-		transparent 72%
-	);
-	opacity: 0.32;
-	transform: scale(0.82);
-	transition: opacity 220ms ease, transform 220ms ease;
-	pointer-events: none;
-}
-
-.motion-pointer::after {
-	content: "";
-	position: absolute;
-	left: -8px;
-	top: -7px;
-	width: 34px;
-	height: 34px;
-	border: 1px solid rgba(var(--pointer-rgb), 0.5);
-	border-radius: 50%;
-	opacity: 0;
-	pointer-events: none;
-}
-
-.motion-pointer svg {
-	position: static;
-	display: block;
-	width: 100%;
-	height: 100%;
-	overflow: visible;
-	transform-origin: 2px 2px;
-	transition: transform 280ms cubic-bezier(0.37, 0, 0.63, 1);
-	will-change: transform;
-}
-
-.motion-pointer.is-working svg {
-	transform: scale(0.82);
-}
-
-.motion-pointer.is-working::before {
-	opacity: 0.55;
-	transform: scale(1);
-}
-
-.motion-pointer.is-working.is-revealing svg {
-	animation: suiyan-pointer-press 240ms cubic-bezier(0.37, 0, 0.63, 1);
-}
-
-.motion-pointer.is-working.is-revealing::after {
-	animation: suiyan-pointer-ring 300ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes suiyan-pointer-press {
-	0%,
-	100% {
-		transform: scale(0.82) translateY(0);
-	}
-	45% {
-		transform: scale(0.73) translateY(1px);
-	}
-}
-
-@keyframes suiyan-pointer-ring {
-	0% {
-		opacity: 0.55;
-		transform: scale(0.35);
-	}
-	100% {
-		opacity: 0;
-		transform: scale(1.35);
-	}
-}
 
 /* === 标题：统一用衬线/楷体撑场 === */
 h1,
@@ -633,6 +435,7 @@ hr::before {
 	}
 	.main-container {
 		min-height: calc(100vh - 2 * var(--space-3));
+		min-height: calc(100dvh - 2 * var(--space-3));
 	}
 	main {
 		padding: var(--page-gutter);
@@ -661,93 +464,132 @@ hr::before {
 	white-space: nowrap;
 }
 
-/* === 页面动效：模块依次展开 === */
-html.motion-active [data-motion-frame] {
-	opacity: 0;
-	clip-path: inset(0 100% 0 0);
-	will-change: transform, opacity, clip-path;
-}
-
-html.motion-active [data-motion-nav-item],
-html.motion-active [data-motion-avatar],
-html.motion-active [data-motion-content],
-html.motion-active [data-motion-item],
-html.motion-active [data-motion-scene],
-html.motion-active [data-motion-article-title],
-html.motion-active [data-motion-meta-item],
-html.motion-active [data-motion-tags],
-html.motion-active [data-motion-tag],
-html.motion-active [data-motion-article-tag],
-html.motion-active [data-motion-footer],
-html.motion-active [data-motion-page-title],
-html.motion-active [data-motion-divider] {
-	opacity: 0;
-	will-change: transform, opacity;
-}
-
-html.motion-active [data-motion-section] > *:not(style) {
-	opacity: 0;
-}
-
-[data-motion-frame] {
+/* === 终端窗口：Ubuntu 风格外壳（全站标题栏 / 预加载 / 404 共用） === */
+.terminal-window {
 	position: relative;
+	width: min(560px, calc(100vw - 32px));
+	overflow: hidden;
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-control);
+	background: var(--color-paper);
+	box-shadow: var(--shadow-overlay);
+	color: var(--color-ink);
 }
 
-[data-typewriter].is-typing::after {
-	content: "▌";
+.terminal-titlebar {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	min-height: 42px;
+	padding: 0 14px;
+	border-bottom: 1px solid var(--color-rule);
+	background: var(--color-paper-muted);
+}
+
+.terminal-plus {
+	position: relative;
+	flex-shrink: 0;
+	width: 16px;
+	height: 16px;
+	color: var(--terminal-signal);
+	user-select: none;
+}
+
+.terminal-plus::before,
+.terminal-plus::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	background: currentColor;
+	border-radius: 1px;
+	transform: translate(-50%, -50%);
+}
+
+.terminal-plus::before {
+	width: 8px;
+	height: 1.5px;
+}
+
+.terminal-plus::after {
+	width: 1.5px;
+	height: 8px;
+}
+
+.terminal-title {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	color: var(--color-ink-muted);
+	font-family: var(--font-mono);
+	font-size: 12px;
+	letter-spacing: 0.02em;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.terminal-body {
+	padding: 20px 22px;
+	font-family: var(--font-mono);
+	font-size: 12.5px;
+	line-height: 1.72;
+	color: var(--color-ink-soft);
+}
+
+.terminal-line {
+	min-height: 1.72em;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.terminal-prompt {
+	color: var(--terminal-signal);
+}
+
+.terminal-line.is-command {
+	color: var(--color-ink);
+}
+
+.terminal-line.is-muted {
+	color: var(--color-ink-muted);
+}
+
+.terminal-caret {
 	display: inline-block;
-	margin-left: 0.08em;
-	color: var(--accent-dark);
-	animation: suiyan-caret 640ms steps(1, end) infinite;
+	width: 0.55em;
+	height: 1.05em;
+	margin-left: 2px;
+	vertical-align: text-bottom;
+	background: var(--terminal-signal);
+	animation: suiyan-terminal-caret 1s steps(1, end) infinite;
 }
 
-@keyframes suiyan-caret {
+@keyframes suiyan-terminal-caret {
 	0%,
-	48% {
+	49% {
 		opacity: 1;
 	}
-	49%,
+	50%,
 	100% {
 		opacity: 0;
 	}
 }
 
-html.motion-finished [data-motion-frame],
-html.motion-finished [data-motion-nav-item],
-html.motion-finished [data-motion-avatar],
-html.motion-finished [data-motion-content],
-html.motion-finished [data-motion-item],
-html.motion-finished [data-motion-scene],
-html.motion-finished [data-motion-article-title],
-html.motion-finished [data-motion-meta-item],
-html.motion-finished [data-motion-tags],
-html.motion-finished [data-motion-tag],
-html.motion-finished [data-motion-article-tag],
-html.motion-finished [data-motion-footer],
-html.motion-finished [data-motion-page-title],
-html.motion-finished [data-motion-divider] {
-	will-change: auto;
+@media (max-width: 640px) {
+	.terminal-window {
+		width: calc(100vw - 20px);
+	}
+
+	.terminal-body {
+		padding: 16px;
+		font-size: 11.5px;
+	}
 }
 
-html.motion-fallback [data-motion-frame],
-html.motion-fallback [data-motion-nav-item],
-html.motion-fallback [data-motion-avatar],
-html.motion-fallback [data-motion-content],
-html.motion-fallback [data-motion-item],
-html.motion-fallback [data-motion-scene],
-html.motion-fallback [data-motion-article-title],
-html.motion-fallback [data-motion-meta-item],
-html.motion-fallback [data-motion-tags],
-html.motion-fallback [data-motion-tag],
-html.motion-fallback [data-motion-article-tag],
-html.motion-fallback [data-motion-footer],
-html.motion-fallback [data-motion-page-title],
-html.motion-fallback [data-motion-divider],
-html.motion-fallback [data-motion-section] > *:not(style) {
-	opacity: 1 !important;
-	clip-path: none !important;
-	transform: none !important;
-	visibility: visible !important;
+@media (prefers-reduced-motion: reduce) {
+	.terminal-caret {
+		animation: none;
+	}
 }
 
 /* === 数字故障：低频、短促、只作用于视觉副本 === */
@@ -892,164 +734,113 @@ html.motion-fallback [data-motion-section] > *:not(style) {
 	}
 }
 
-html.is-page-glitching-out {
+
+
+
+/* === 页面切换：清空终端后在顶部输入 cd 命令 === */
+html.is-page-transitioning {
 	cursor: progress;
 }
 
-html.is-page-glitching-out .app-layout,
-html.is-page-glitching-out .back-to-top {
-	animation: suiyan-glitch-page-content var(--glitch-duration-page) steps(4, end) forwards;
-	pointer-events: none;
-	will-change: opacity, transform, filter;
+html.is-page-transitioning main > :not(.page-transition-screen) {
+	display: none;
 }
 
-.suiyan-glitch-transition {
-	position: fixed;
-	inset: 0;
-	z-index: 10001;
+html.is-page-transitioning main:has(.page-transition-screen) {
+	padding: 16px 18px;
+}
+
+.page-transition-screen {
+	width: 100%;
+	min-height: 40vh;
+	font-family: var(--font-mono);
+	font-size: 12.5px;
+	line-height: 1.7;
+	color: var(--color-ink);
+}
+
+.page-transition-line {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	white-space: pre-wrap;
+}
+
+.page-transition-prompt {
+	color: var(--terminal-signal);
+}
+
+.page-transition-command {
+	color: var(--color-ink);
+}
+
+.page-transition-line .terminal-caret {
+	margin-left: 2px;
+}
+
+.page-transition-progress {
+	position: relative;
+	width: min(420px, 70vw);
+	height: 4px;
+	margin-top: 8px;
 	overflow: hidden;
-	pointer-events: none;
-	contain: strict;
+	border-radius: var(--radius-pill);
+	background: var(--color-rule-soft);
 }
 
-.suiyan-glitch-transition::before {
-	content: "";
-	position: absolute;
-	top: 49%;
-	left: -10%;
-	width: 120%;
-	height: 1px;
-	background: linear-gradient(
-		90deg,
-		transparent,
-		color-mix(in srgb, var(--glitch-cyan) 72%, transparent) 24%,
-		var(--color-paper) 50%,
-		color-mix(in srgb, var(--glitch-red) 64%, transparent) 76%,
-		transparent
-	);
-	filter: drop-shadow(0 0 5px color-mix(in srgb, var(--glitch-cyan) 38%, transparent));
-	animation: suiyan-glitch-page-scan var(--glitch-duration-page) steps(3, end) both;
+.page-transition-progress__bar {
+	display: block;
+	height: 100%;
+	width: 100%;
+	transform: scaleX(0);
+	transform-origin: left center;
+	background: linear-gradient(90deg, var(--terminal-signal-line), var(--terminal-signal));
+	animation: page-transition-progress 1s linear forwards;
 }
 
-.suiyan-glitch-transition__slice {
-	position: absolute;
-	top: var(--slice-top);
-	left: -4%;
-	width: 108%;
-	height: var(--slice-height);
-	background:
-		linear-gradient(
-			90deg,
-			transparent,
-			color-mix(in srgb, var(--color-paper) 74%, transparent) 10%,
-			color-mix(in srgb, var(--color-ink) 12%, var(--color-paper)) 54%,
-			color-mix(in srgb, var(--color-paper) 68%, transparent) 88%,
-			transparent
-		);
-	box-shadow:
-		0 0 0 1px color-mix(in srgb, var(--glitch-cyan) 18%, transparent),
-		0 0 8px color-mix(in srgb, var(--glitch-red) 14%, transparent);
-	opacity: 0;
-	-webkit-backdrop-filter: blur(1px);
-	backdrop-filter: blur(1px);
-	animation: suiyan-glitch-page-slice var(--glitch-duration-page) steps(3, end)
-		var(--slice-delay) both;
-}
-
-@keyframes suiyan-glitch-page-content {
-	0% {
-		opacity: 1;
-		transform: translate3d(0, 0, 0);
-		filter: none;
-	}
-	28% {
-		opacity: 0.84;
-		transform: translate3d(1px, 0, 0);
-		filter: contrast(1.12) saturate(2.4) hue-rotate(24deg);
-	}
-	64% {
-		opacity: 0.22;
-		transform: translate3d(-2px, 0, 0);
-		filter: contrast(1.2) saturate(3.6) hue-rotate(-38deg);
-	}
-	100% {
-		opacity: 0;
-		transform: translate3d(2px, 0, 0);
-		filter: contrast(1.28) saturate(1.8) hue-rotate(72deg);
-	}
-}
-
-@keyframes suiyan-glitch-page-slice {
-	0% {
-		opacity: 0;
-		transform: translate3d(0, 0, 0) scaleX(0.94);
-	}
-	22% {
-		opacity: 0.88;
-		transform: translate3d(var(--slice-offset), 0, 0) scaleX(1);
-	}
-	58% {
-		opacity: 0.66;
-		transform: translate3d(calc(0px - var(--slice-offset)), 0, 0) scaleX(1.01);
-	}
-	100% {
-		opacity: 0;
-		transform: translate3d(0, 0, 0) scaleX(1);
-	}
-}
-
-@keyframes suiyan-glitch-page-scan {
-	0% {
-		opacity: 0;
-		transform: translate3d(-8%, 0, 0) scaleX(0.72);
-	}
-	42% {
-		opacity: 0.82;
-		transform: translate3d(0, 0, 0) scaleX(1);
-	}
-	100% {
-		opacity: 0;
-		transform: translate3d(8%, 0, 0) scaleX(1.04);
+@keyframes page-transition-progress {
+	to {
+		transform: scaleX(1);
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-	html.motion-active [data-motion-frame],
-	html.motion-active [data-motion-nav-item],
-	html.motion-active [data-motion-avatar],
-	html.motion-active [data-motion-content],
-	html.motion-active [data-motion-item],
-	html.motion-active [data-motion-scene],
-	html.motion-active [data-motion-article-title],
-	html.motion-active [data-motion-meta-item],
-	html.motion-active [data-motion-tags],
-	html.motion-active [data-motion-tag],
-	html.motion-active [data-motion-article-tag],
-	html.motion-active [data-motion-footer],
-	html.motion-active [data-motion-page-title],
-	html.motion-active [data-motion-divider],
-	html.motion-active [data-motion-section] > *:not(style) {
-		opacity: 1 !important;
-		clip-path: none !important;
-		transform: none !important;
-	}
-
-	[data-typewriter].is-typing::after {
-		display: none !important;
+	.page-transition-progress__bar {
+		animation: none;
+		transform: scaleX(1);
 	}
 
 	[data-glitch-text].is-character-glitching,
 	[data-glitch-text].is-rgb-glitching,
-	html.is-page-glitching-out .app-layout,
-	html.is-page-glitching-out .back-to-top,
-	.suiyan-glitch-transition,
-	.suiyan-glitch-transition::before,
-	.suiyan-glitch-transition__slice {
-		animation: none !important;
-	}
-
 	[data-glitch-text="rgb"].is-rgb-glitching::before,
 	[data-glitch-text="rgb"].is-rgb-glitching::after {
 		display: none !important;
 	}
+}
+
+/* === 终端风滚动条 === */
+* {
+	scrollbar-width: thin;
+	scrollbar-color: var(--color-rule) transparent;
+}
+
+::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+}
+
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+	background: var(--color-rule);
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: var(--terminal-signal);
+}
+
+::-webkit-scrollbar-corner {
+	background: transparent;
 }

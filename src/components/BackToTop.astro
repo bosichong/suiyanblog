@@ -9,7 +9,7 @@
 	aria-label="返回顶部"
 	title="返回顶部"
 >
-	<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+	<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 		<path d="M18 15l-6-6-6 6"/>
 	</svg>
 </button>
@@ -22,13 +22,15 @@
 		transform: translateX(-50%);
 		z-index: 1000;
 		display: none;
-		width: var(--touch-target);
-		height: var(--touch-target);
+		align-items: center;
+		justify-content: center;
+		width: 36px;
+		height: 36px;
 		padding: 0;
-		border: 1px solid var(--border-color);
-		border-radius: var(--radius-pill);
+		border: 1px solid var(--terminal-signal-line);
+		border-radius: var(--radius-control);
 		background: var(--color-paper);
-		color: var(--text-soft);
+		color: var(--color-ink-soft);
 		cursor: pointer;
 		box-shadow: var(--shadow-control);
 		transition:
@@ -38,18 +40,28 @@
 			transform var(--duration-fast) ease;
 	}
 
+	.back-to-top svg {
+		flex: 0 0 auto;
+		color: var(--terminal-signal);
+	}
+
 	.back-to-top:hover {
 		background: var(--color-paper-muted);
-		color: var(--hover-accent);
-		border-color: var(--hover-accent);
+		color: var(--color-ink);
+		border-color: var(--terminal-signal);
 		transform: translateX(-50%) translateY(-2px);
 	}
 
 	.back-to-top.show {
-		display: flex;
-		align-items: center;
-		justify-content: center;
+		display: inline-flex;
 		animation: back-to-top-flash var(--duration-slow) var(--ease-standard);
+	}
+
+	@media (max-width: 640px) {
+		.back-to-top {
+			width: 34px;
+			height: 34px;
+		}
 	}
 
 	@keyframes back-to-top-flash {

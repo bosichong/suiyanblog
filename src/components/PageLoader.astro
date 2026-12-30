@@ -1,586 +1,122 @@
 <div
-	id="suiyan-page-loader"
-	class="suiyan-loader"
+	id="suiyan-preloader"
+	class="preloader"
 	data-page-loader
-	role="status"
-	aria-live="polite"
-	aria-label="页面正在加载"
+	aria-hidden="true"
 >
-	<div class="suiyan-loader__window">
-		<div class="suiyan-loader__chrome">
-			<div class="suiyan-loader__lights" aria-hidden="true">
-				<span class="is-red"></span>
-				<span class="is-yellow"></span>
-				<span class="is-green"></span>
-			</div>
-			<span class="suiyan-loader__title">suiyan://motion-engine</span>
-			<span class="suiyan-loader__live">AI</span>
+	<div class="terminal-window preloader__window">
+		<div class="terminal-titlebar">
+			<span class="terminal-plus" aria-hidden="true"></span>
+			<span class="terminal-title">suiyan@suiyan: ~</span>
 		</div>
-		<div class="suiyan-loader__body">
-			<div class="suiyan-loader__output" data-terminal-output aria-hidden="true"></div>
-			<div class="suiyan-loader__agent">
-				<span class="suiyan-loader__agent-mark">AI</span>
-				<span data-terminal-status>正在连接设计代理</span>
-				<span class="suiyan-loader__typing" aria-hidden="true">
-					<i></i>
-					<i></i>
-					<i></i>
-				</span>
-			</div>
-		</div>
-		<div class="suiyan-loader__footer">
-			<span>suiyan.cc</span>
-			<span data-terminal-footer>waiting for resources</span>
+		<div class="terminal-body preloader__body">
+			<div class="preloader__output" data-preloader-output></div>
 		</div>
 	</div>
 </div>
 
 <noscript>
 	<style>
-		.suiyan-loader {
+		#suiyan-preloader {
 			display: none !important;
 		}
 	</style>
 </noscript>
 
+<script is:inline>
+	(function () {
+		var el = document.getElementById('suiyan-preloader');
+		if (!el) return;
+		var skip = false;
+		try {
+			if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) skip = true;
+			if (window.sessionStorage.getItem('suiyan:preloader-seen')) skip = true;
+		} catch (e) {
+			// sessionStorage 不可用时忽略
+		}
+		if (skip) {
+			el.remove();
+			return;
+		}
+		document.documentElement.classList.add('is-preloading');
+	})();
+</script>
+
+<script>
+	import '../scripts/preloader';
+</script>
+
 <style is:global>
-	.suiyan-loader {
+	html.is-preloading,
+	html.is-preloading body {
+		overflow: hidden;
+	}
+
+	.preloader {
 		position: fixed;
 		inset: 0;
 		z-index: 10000;
 		display: grid;
 		place-items: center;
 		padding: 24px;
-		background:
-			radial-gradient(circle at 50% 42%, rgba(10, 132, 255, 0.06), transparent 44%),
-			rgba(0, 0, 0, 0.78);
-		backdrop-filter: blur(10px);
-		transition: opacity 640ms ease, visibility 640ms ease;
+		background: rgba(0, 0, 0, 0.72);
+		backdrop-filter: blur(8px);
 	}
 
-	.suiyan-loader.is-leaving {
-		opacity: 0;
-		visibility: hidden;
-		pointer-events: none;
-	}
-
-	.suiyan-loader__window {
-		position: relative;
+	.preloader__window {
 		width: min(560px, calc(100vw - 32px));
-		overflow: hidden;
-		border: 1px solid var(--color-rule);
-		border-radius: var(--radius-control);
-		background: var(--color-paper);
-		box-shadow: var(--shadow-overlay);
-		color: var(--color-ink);
-		transform-origin: top left;
-		will-change: transform, opacity;
-		animation: suiyan-loader-arrive 760ms cubic-bezier(0.16, 1, 0.3, 1);
+		animation: suiyan-preloader-in 280ms cubic-bezier(0.16, 1, 0.3, 1);
 	}
 
-	.suiyan-loader.is-leaving .suiyan-loader__window {
-		animation: suiyan-loader-leave 640ms cubic-bezier(0.4, 0, 1, 1) forwards;
-	}
-
-	.suiyan-loader__chrome {
-		display: grid;
-		grid-template-columns: 76px 1fr 76px;
-		align-items: center;
-		min-height: 42px;
-		padding: 0 14px;
-		border-bottom: 1px solid var(--color-rule);
-		background: var(--color-paper-muted);
-	}
-
-	.suiyan-loader__lights {
-		display: flex;
-		gap: 8px;
-	}
-
-	.suiyan-loader__lights span {
-		width: 7px;
-		height: 7px;
-		border: 1px solid var(--color-rule);
-		border-radius: var(--radius-pill);
-		background: transparent;
-	}
-
-	.suiyan-loader__lights .is-red {
-		background: var(--glitch-red);
-		border-color: var(--glitch-red);
-	}
-
-	.suiyan-loader__lights .is-yellow {
-		background: var(--glitch-amber);
-		border-color: var(--glitch-amber);
-	}
-
-	.suiyan-loader__lights .is-green {
-		background: var(--terminal-signal);
-		border-color: var(--terminal-signal);
-	}
-
-	.suiyan-loader__title {
-		overflow: hidden;
-		color: var(--color-ink-muted);
-		font-family: var(--font-mono);
-		font-size: 12px;
-		letter-spacing: 0.02em;
-		text-align: center;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-
-	.suiyan-loader__live {
-		justify-self: end;
-		padding: 2px 8px;
-		border: 1px solid var(--terminal-signal-line);
-		border-radius: var(--radius-pill);
-		background: var(--terminal-signal-soft);
-		color: var(--terminal-signal);
-		font-family: var(--font-mono);
-		font-size: 10px;
-		letter-spacing: 0.08em;
-	}
-
-	.suiyan-loader__body {
-		position: relative;
+	.preloader__body {
 		min-height: 220px;
 		padding: 20px 22px 18px;
-		overflow: hidden;
 		background:
 			linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px) 0 0 / 100% 24px,
 			var(--color-paper);
 	}
 
-	.suiyan-loader__body::after {
-		display: none;
+	.preloader__output {
+		min-height: 180px;
 	}
 
-	.suiyan-loader__output {
-		position: relative;
-		z-index: 1;
-		height: 168px;
-		margin: 0;
-		overflow: hidden;
-		color: var(--color-ink-soft);
-		font-family: var(--font-mono);
-		font-size: 12.5px;
-		line-height: 1.72;
-		white-space: pre-wrap;
-	}
-
-	.suiyan-loader__line {
-		min-height: 1.72em;
-		animation: suiyan-loader-line 180ms ease both;
-	}
-
-	.suiyan-loader__line.is-command {
+	.preloader__typed {
 		color: var(--color-ink);
 	}
 
-	.suiyan-loader__prompt {
-		color: var(--terminal-signal);
-	}
-
-	.suiyan-loader__line.is-agent {
-		color: var(--color-accent);
-	}
-
-	.suiyan-loader__line.is-scan {
-		color: var(--color-ink-muted);
-	}
-
-	.suiyan-loader__line.is-scan strong {
-		color: var(--terminal-signal);
-		font-weight: 500;
-	}
-
-	.suiyan-loader__line.is-code {
-		padding-left: 1.1em;
-		color: var(--color-ink-soft);
-	}
-
-	.suiyan-loader__line.is-code em {
-		color: var(--terminal-signal);
-		font-style: normal;
-	}
-
-	.suiyan-loader__line.is-result {
-		color: var(--color-accent-strong);
-		text-shadow: 0 0 12px rgba(48, 209, 88, 0.18);
-	}
-
-	.suiyan-loader__line.is-typing::after {
-		content: "▋";
-		display: inline-block;
-		margin-left: 0.12em;
-		color: var(--terminal-signal);
-		animation: suiyan-loader-caret 520ms steps(1, end) infinite;
-	}
-
-	.suiyan-loader__agent {
-		position: relative;
-		z-index: 1;
-		display: flex;
-		align-items: center;
-		gap: 9px;
-		margin-top: 12px;
-		padding-top: 13px;
-		border-top: 1px solid var(--color-rule-soft);
-		color: var(--color-ink-muted);
-		font-family: var(--font-mono);
-		font-size: 11.5px;
-	}
-
-	.suiyan-loader__agent-mark {
-		display: inline-grid;
-		place-items: center;
-		width: 24px;
-		height: 24px;
-		border: 1px solid var(--terminal-signal-line);
-		border-radius: var(--radius-control);
-		background: var(--terminal-signal-soft);
-		color: var(--terminal-signal);
-		font-size: 9px;
-		letter-spacing: 0.04em;
-	}
-
-	.suiyan-loader__typing {
-		display: inline-flex;
-		gap: 3px;
-		margin-left: auto;
-	}
-
-	.suiyan-loader__typing i {
-		width: 4px;
-		height: 4px;
-		border-radius: var(--radius-pill);
-		background: var(--terminal-signal);
-		animation: suiyan-loader-dot 1.15s ease-in-out infinite;
-	}
-
-	.suiyan-loader__typing i:nth-child(2) {
-		animation-delay: 160ms;
-	}
-
-	.suiyan-loader__typing i:nth-child(3) {
-		animation-delay: 320ms;
-	}
-
-	.suiyan-loader__footer {
-		display: flex;
-		justify-content: space-between;
-		gap: 16px;
-		padding: 9px 14px;
-		border-top: 1px solid var(--color-rule);
-		background: var(--color-paper-muted);
-		color: var(--color-ink-muted);
-		font-family: var(--font-mono);
-		font-size: 10px;
-		letter-spacing: 0.03em;
-	}
-
-	@keyframes suiyan-loader-arrive {
+	@keyframes suiyan-preloader-in {
 		from {
 			opacity: 0;
-			transform: scale(0.96);
+			transform: translateY(6px) scale(0.985);
 		}
 		to {
 			opacity: 1;
-			transform: scale(1);
-		}
-	}
-
-	@keyframes suiyan-loader-leave {
-		from {
-			opacity: 1;
-			transform: scale(1);
-		}
-		to {
-			opacity: 0;
-			transform: scale(0.96);
-		}
-	}
-
-	@keyframes suiyan-loader-line {
-		from {
-			opacity: 0;
-			transform: translateY(3px);
-		}
-		to {
-			opacity: 1;
-			transform: translateY(0);
-		}
-	}
-
-	@keyframes suiyan-loader-caret {
-		0%,
-		48% {
-			opacity: 1;
-		}
-		49%,
-		100% {
-			opacity: 0;
-		}
-	}
-
-	@keyframes suiyan-loader-dot {
-		0%,
-		60%,
-		100% {
-			opacity: 0.28;
-			transform: translateY(0);
-		}
-		30% {
-			opacity: 1;
-			transform: translateY(-2px);
+			transform: translateY(0) scale(1);
 		}
 	}
 
 	@media (max-width: 640px) {
-		.suiyan-loader {
+		.preloader {
 			padding: 14px;
 		}
 
-		.suiyan-loader__window {
+		.preloader__window {
 			width: calc(100vw - 20px);
 		}
 
-		.suiyan-loader__body {
+		.preloader__body {
 			min-height: 210px;
 			padding: 16px 16px 14px;
-		}
-
-		.suiyan-loader__output {
-			height: 150px;
-			font-size: 11.5px;
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.suiyan-loader {
+		.preloader {
 			display: none;
 		}
 
-		.suiyan-loader__window,
-		.suiyan-loader__body::after,
-		.suiyan-loader__line,
-		.suiyan-loader__typing i {
-			animation: none !important;
+		.preloader__window {
+			animation: none;
 		}
 	}
 </style>
-
-<script is:inline>
-	(function () {
-		const loader = document.querySelector('[data-page-loader]');
-		if (!loader) return;
-
-		try {
-			const glitchArrival = Number(
-				window.sessionStorage.getItem('suiyan:glitch-arrival') ?? 0,
-			);
-			if (Date.now() - glitchArrival < 2000) {
-				window.sessionStorage.removeItem('suiyan:glitch-arrival');
-				loader.remove();
-				return;
-			}
-			if (window.sessionStorage.getItem('suiyan:page-loader-seen')) {
-				loader.remove();
-				return;
-			}
-		} catch {
-			// sessionStorage 不可用时继续使用正常加载器。
-		}
-
-		if (
-			!document.body.dataset.motionPage ||
-			!document.documentElement.classList.contains('motion-active')
-		) {
-			loader.remove();
-			return;
-		}
-
-		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		const navigationEntry = performance.getEntriesByType('navigation')[0];
-		const isBackForward = navigationEntry && navigationEntry.type === 'back_forward';
-
-		if (reduceMotion || isBackForward) {
-			loader.remove();
-			return;
-		}
-
-		const output = loader.querySelector('[data-terminal-output]');
-		const status = loader.querySelector('[data-terminal-status]');
-		const footer = loader.querySelector('[data-terminal-footer]');
-		if (!output || !status || !footer) return;
-
-		try {
-			window.sessionStorage.setItem('suiyan:page-loader-seen', '1');
-		} catch {
-			// sessionStorage 不可用时忽略。
-		}
-		loader.dataset.startedAt = String(performance.now());
-		const runId = 1;
-		const wait = (milliseconds) =>
-			new Promise((resolve) => window.setTimeout(resolve, milliseconds));
-		const canContinue = (currentRunId) =>
-			loader.isConnected &&
-			!loader.classList.contains('is-leaving') &&
-			currentRunId === runId;
-
-		const createLine = (className = '') => {
-			const line = document.createElement('div');
-			line.className = `suiyan-loader__line ${className}`.trim();
-			output.append(line);
-			output.scrollTop = output.scrollHeight;
-			return line;
-		};
-
-		const typeLine = async (text, className, speed, runId) => {
-			const line = createLine(`${className} is-typing`);
-			const content = document.createElement('span');
-			line.append(content);
-			const characters = Array.from(text);
-			const frameDelay = Math.max(16, speed);
-			const chunkSize = Math.max(1, Math.round(frameDelay / speed));
-
-			let offset = 0;
-			if (characters[0] === '$') {
-				const prompt = document.createElement('span');
-				prompt.className = 'suiyan-loader__prompt';
-				prompt.textContent = '$';
-				line.append(prompt);
-				offset = 1;
-			}
-
-			for (let index = offset; index < characters.length; index += chunkSize) {
-				if (!canContinue(runId)) return false;
-				content.textContent += characters
-					.slice(index, index + chunkSize)
-					.join('');
-				await wait(frameDelay);
-			}
-
-			line.classList.remove('is-typing');
-			output.scrollTop = output.scrollHeight;
-			return true;
-		};
-
-		const appendLine = (text, className, runId, render) => {
-			if (!canContinue(runId)) return false;
-			const line = createLine(className);
-			line.textContent = text;
-			if (render) render(line);
-			output.scrollTop = output.scrollHeight;
-			return true;
-		};
-
-		const play = async (runId) => {
-			output.replaceChildren();
-			status.textContent = '正在理解页面与绘制意图';
-			footer.textContent = 'waiting for resources';
-
-			if (
-				!(await typeLine('$ ai --design ./suiyan.cc', 'is-command', 24, runId))
-			) {
-				return false;
-			}
-			await wait(120);
-
-			if (
-				!appendLine(
-					'> 正在建立页面结构、字体与绘制坐标的上下文',
-					'is-agent',
-					runId,
-				)
-			) {
-				return false;
-			}
-			await wait(180);
-
-			const scans = [
-				['src/pages', 'route graph'],
-				['src/components', 'layout tree'],
-				['src/styles', 'visual tokens'],
-				['src/scripts', 'motion timeline'],
-			];
-
-			for (const [path, result] of scans) {
-				if (
-					!appendLine(`[scan] ${path}`, 'is-scan', runId, (line) => {
-						const state = document.createElement('strong');
-						state.textContent = `  ✓ ${result}`;
-						line.append(state);
-					})
-				) {
-					return false;
-				}
-				await wait(110);
-			}
-
-			if (
-				!appendLine(
-					'> 已定位绘制节点，正在生成连续扫描时间线',
-					'is-agent',
-					runId,
-				)
-			) {
-				return false;
-			}
-			await wait(140);
-
-			status.textContent = '正在编写页面绘制引擎';
-			if (!(await typeLine('const page = await preparePage({', 'is-code', 7, runId))) {
-				return false;
-			}
-			await wait(50);
-
-			const codeLines = [
-				'  dom: document.readyState,',
-				'  fonts: await document.fonts.ready,',
-				'});',
-				'',
-				'const motion = page.createScanner({',
-				'  pointers: 8,',
-				'  stagger: 45,',
-				'});',
-				'',
-				'await motion.drawAll();',
-			];
-
-			for (const code of codeLines) {
-				if (code) {
-					if (!(await typeLine(code, 'is-code', 6, runId))) return false;
-				} else if (!appendLine('', 'is-code', runId)) {
-					return false;
-				}
-				await wait(45);
-			}
-
-			status.textContent = '页面结构已就绪';
-			footer.textContent = 'agent idle · ready to draw';
-			if (
-				!appendLine(
-					'> 页面上下文已就绪，开始接管页面绘制',
-					'is-result',
-					runId,
-				)
-			) {
-				return false;
-			}
-			await wait(750);
-			return true;
-		};
-
-		const run = async () => {
-			const completed = await play(runId);
-			if (!completed || !canContinue(runId)) return;
-			loader.dataset.cycleComplete = 'true';
-			loader.dispatchEvent(new CustomEvent('suiyan:loader-cycle-complete'));
-		};
-
-		void run();
-	})();
-</script>

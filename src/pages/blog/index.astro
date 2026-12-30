@@ -19,7 +19,6 @@ const posts = (await getPublishedBlogPosts()).sort(
 		<BaseHead
 			title={`Blog - ${SITE_TITLE}`}
 			description={SITE_DESCRIPTION}
-			motionMode="reveal"
 		/>
 		<style>
 			main {
@@ -285,8 +284,5 @@ const posts = (await getPublishedBlogPosts()).sort(
 				   </ul>
 			</section>
 		</SiteShell>
-		<script>
-			import '../../scripts/page-motion';
-		</script>
-	</body>
+			</body>
 </html>

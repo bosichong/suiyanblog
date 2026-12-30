@@ -1,6 +1,7 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
 import SiteShell from '../components/SiteShell.astro';
+import PageLoader from '../components/PageLoader.astro';
 import { SITE_DESCRIPTION, SITE_AUTHOR, SITE_TITLE, HOME_POSTS_COUNT } from '../consts';
 import { formatDateShort } from '../utils/date';
 import { getPublishedBlogPosts } from '../utils/posts';
@@ -17,7 +18,6 @@ const recentPosts = (await getPublishedBlogPosts())
 		<BaseHead
 			title={`首页 | ${SITE_TITLE}`}
 			description={SITE_DESCRIPTION}
-			motionMode="full"
 		/>
 		<style>
 			main {
@@ -539,7 +539,8 @@ const recentPosts = (await getPublishedBlogPosts())
 		</style>
 	</head>
 	<body data-motion-page="home">
-		<SiteShell loader>
+		<PageLoader />
+		<SiteShell>
 			<header class="hero" data-motion-frame data-hero>
 				<div class="hero-stage hero-stage-intro" data-hero-stage="intro">
 					<a href="/" class="hero-avatar-link" data-motion-avatar>
@@ -636,7 +637,6 @@ const recentPosts = (await getPublishedBlogPosts())
 			</script>
 			</SiteShell>
 		<script>
-			import '../scripts/page-motion';
 			import '../scripts/hero-terminal';
 		</script>
 	</body>

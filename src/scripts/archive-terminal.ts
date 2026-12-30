@@ -109,11 +109,6 @@ if (
 	) as TerminalSiteConfig;
 
 	let booting = true;
-	let skipBoot = false;
-	let resolveSkip: (() => void) | undefined;
-	const skipPromise = new Promise<void>((resolve) => {
-		resolveSkip = resolve;
-	});
 
 	let running = false;
 	let activeRun = 0;
@@ -156,16 +151,7 @@ if (
 			return 0;
 		}
 	};
-	const delay = (milliseconds: number) =>
-		Promise.race([sleep(milliseconds), skipPromise]);
-
-	const requestSkip = () => {
-		if (!booting) return;
-		skipBoot = true;
-		resolveSkip?.();
-	};
-	window.addEventListener('pointerdown', requestSkip, { capture: true });
-	window.addEventListener('keydown', requestSkip, { capture: true });
+	const delay = (milliseconds: number) => sleep(milliseconds);
 
 	const syncViewportHeight = () => {
 		const viewport = window.visualViewport;
@@ -569,11 +555,6 @@ if (
 		let buffer = '';
 		for (let index = 0; index < lines.length; index++) {
 			if (runId !== undefined && stale(runId)) return;
-			if (skipBoot) {
-				block.textContent = text;
-				scrollToBottom();
-				return;
-			}
 			buffer += (index > 0 ? '\n' : '') + lines[index];
 			block.textContent = buffer;
 			scrollToBottom();
@@ -637,13 +618,6 @@ if (
 		const lines = TERMINAL_HELP_TEXT.split('\n');
 		for (let index = 0; index < lines.length; index++) {
 			if (runId !== undefined && stale(runId)) return;
-			if (skipBoot) {
-				for (let rest = index; rest < lines.length; rest++) {
-					container.append(buildHelpLine(lines[rest]));
-				}
-				scrollToBottom();
-				return;
-			}
 			container.append(buildHelpLine(lines[index]));
 			scrollToBottom();
 			await sleep(lines[index].trim() ? 20 : 8);
@@ -2180,118 +2154,15 @@ if (
 				if (!running && !booting) computeCompletion();
 			})
 			.catch(() => undefined);
-		skipBoot = false;
 		output.setAttribute('aria-live', 'polite');
 		updateInput('');
 		focusInput();
 	};
 
-	const typeCommand = async (command: string) => {
-		setTyping(true);
-		let buffer = '';
-		updateInput('');
-		for (const character of Array.from(command)) {
-			if (skipBoot) break;
-			buffer += character;
-			updateInput(buffer);
-			const pause =
-				character === ' ' ? 85 + Math.random() * 35 : 28 + Math.random() * 52;
-			await delay(pause);
-		}
-		if (skipBoot) return;
-		await delay(140 + Math.random() * 160);
-		setTyping(false);
-	};
-
-	const playBoot = async () => {
-		focusInput();
-		await delay(380);
-		if (skipBoot) return false;
-
-		await typeCommand('help');
-		if (skipBoot) return false;
-		appendEcho('help');
-		updateInput('');
-		setBusy(true);
-		await delay(1000);
-		if (skipBoot) return false;
-		await renderHelp();
-		if (skipBoot) return false;
-		await delay(120);
-		if (skipBoot) return false;
-		return true;
-	};
-
 	const startBoot = async () => {
-		input.readOnly = true;
-		output.setAttribute('aria-live', 'off');
-		output.replaceChildren();
-
-		const reduceMotion = window.matchMedia(
-			'(prefers-reduced-motion: reduce)',
-		).matches;
-
-		if (reduceMotion) {
-			initialOutput();
-			enableTerminal();
-			return;
-		}
-
-		const completed = await playBoot();
-		if (!completed) {
-			output.setAttribute('aria-live', 'off');
-			initialOutput();
-		}
+		initialOutput();
 		enableTerminal();
 	};
 
-	const dismissPageLoader = () => {
-		const loader = document.querySelector<HTMLElement>('[data-page-loader]');
-		window.clearTimeout(window.__suiyanMotionTimer);
-		document.documentElement.classList.remove('motion-loading', 'motion-active');
-		document.documentElement.classList.add('motion-finished');
-		if (!loader) return;
-		loader.classList.add('is-leaving');
-		window.setTimeout(() => loader.remove(), 660);
-	};
-
-	const waitForPageLoader = async () => {
-		const loader = document.querySelector<HTMLElement>('[data-page-loader]');
-		if (!loader) return;
-		const reduceMotion = window.matchMedia(
-			'(prefers-reduced-motion: reduce)',
-		).matches;
-		if (
-			reduceMotion ||
-			!document.documentElement.classList.contains('motion-active')
-		) {
-			loader.remove();
-			document.documentElement.classList.remove(
-				'motion-loading',
-				'motion-active',
-			);
-			return;
-		}
-		if (loader.dataset.cycleComplete !== 'true') {
-			await Promise.race([
-				new Promise<void>((resolve) => {
-					loader.addEventListener(
-						'suiyan:loader-cycle-complete',
-						() => resolve(),
-						{ once: true },
-					);
-				}),
-				sleep(5000),
-				skipPromise,
-			]);
-		}
-		dismissPageLoader();
-	};
-
-	const startWithLoader = async () => {
-		await waitForPageLoader();
-		await startBoot();
-	};
-
-	void startWithLoader();
+	void startBoot();
 }

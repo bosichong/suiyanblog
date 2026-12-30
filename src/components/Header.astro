@@ -1,27 +1,38 @@
 ---
+import { MENU_ITEMS } from '../consts';
+import HeaderLink from './HeaderLink.astro';
+import { Icon } from 'astro-icon/components';
+
 const pathSegments = Astro.url.pathname
 	.replace(import.meta.env.BASE_URL, '')
 	.split('/')
 	.filter(Boolean);
-const displayPath = pathSegments.length > 0 ? `/${pathSegments.join('/')}` : '/';
-const displayPathMobile = pathSegments.length > 0 ? `/${pathSegments[pathSegments.length - 1]}` : '/';
-const hideTitleCursor = pathSegments.length === 1 && pathSegments[0] === 'console';
+const displayPath = pathSegments.length > 0 ? `~/${pathSegments.join('/')}` : '~';
+const displayPathMobile = pathSegments.length > 0 ? `~/${pathSegments[pathSegments.length - 1]}` : '~';
 ---
 
 <header>
 	<a href="#main" class="skip-link">Skip to main content</a>
 	<div class="titlebar">
-		<div class="window-controls" aria-hidden="true">
-			<span class="is-close"></span>
-			<span class="is-minimize"></span>
-			<span class="is-maximize"></span>
-		</div>
+		<span class="titlebar-plus" aria-hidden="true"></span>
 		<span class="window-title">
-			<span class="window-title-text">{displayPath}</span>{!hideTitleCursor && <span class="window-title-cursor" aria-hidden="true"></span>}
+			<span class="window-title-text"><span class="window-title-user">suiyan@suiyan</span>: {displayPath}</span>
 		</span>
 		<span class="window-title window-title-mobile">
-			<span class="window-title-text">{displayPathMobile}</span>{!hideTitleCursor && <span class="window-title-cursor" aria-hidden="true"></span>}
+			<span class="window-title-text"><span class="window-title-user">suiyan@suiyan</span>: {displayPathMobile}</span>
 		</span>
+		<nav class="titlebar-nav" aria-label="主导航">
+			{MENU_ITEMS.map((item) => (
+				<HeaderLink
+					href={item.href}
+					class="titlebar-nav-link"
+					aria-label={item.name}
+					title={item.name}
+				>
+					<Icon name={`mdi:${item.icon}`} width={16} height={16} aria-hidden="true" />
+				</HeaderLink>
+			))}
+		</nav>
 	</div>
 </header>
 <script is:inline>
@@ -43,8 +54,7 @@ const hideTitleCursor = pathSegments.length === 1 && pathSegments[0] === 'consol
 		function updateActiveLinks() {
 			const pathname = normalize(location.pathname);
 			const subpath = getFirstSegment(pathname);
-			// 顶部系统菜单栏内的全部导航链接
-			const links = document.querySelectorAll('.site-nav a');
+			const links = document.querySelectorAll('.titlebar-nav-link');
 			links.forEach((a) => {
 				const href = a.getAttribute('href') || '';
 				if (href.startsWith('#')) return;
@@ -61,6 +71,7 @@ const hideTitleCursor = pathSegments.length === 1 && pathSegments[0] === 'consol
 </script>
 <style>
 	header {
+		position: relative;
 		width: 100%;
 		margin: 0;
 		padding: 0;
@@ -72,35 +83,36 @@ const hideTitleCursor = pathSegments.length === 1 && pathSegments[0] === 'consol
 		min-height: 42px;
 		display: flex;
 		align-items: center;
-		gap: var(--space-4);
-		padding: 0 14px;
+		gap: var(--space-3);
+		padding: 0 10px 0 14px;
 		box-sizing: border-box;
 	}
-	.window-controls {
-		display: flex;
-		align-items: center;
-		gap: 8px;
+	/* Ubuntu 终端 + 号按钮 */
+	.titlebar-plus {
+		position: relative;
 		flex-shrink: 0;
+		width: 16px;
+		height: 16px;
+		color: var(--terminal-signal);
+		user-select: none;
 	}
-	.window-controls span {
-		display: block;
-		width: 7px;
-		height: 7px;
-		border: 1px solid var(--color-rule);
-		border-radius: var(--radius-pill);
-		background: transparent;
+	.titlebar-plus::before,
+	.titlebar-plus::after {
+		content: "";
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		background: currentColor;
+		border-radius: 1px;
+		transform: translate(-50%, -50%);
 	}
-	.window-controls .is-close {
-		background: #ff5f57;
-		border-color: #e0443e;
+	.titlebar-plus::before {
+		width: 8px;
+		height: 1.5px;
 	}
-	.window-controls .is-minimize {
-		background: #febc2e;
-		border-color: #dea123;
-	}
-	.window-controls .is-maximize {
-		background: #28c840;
-		border-color: #1aab29;
+	.titlebar-plus::after {
+		width: 1.5px;
+		height: 8px;
 	}
 	.window-title {
 		flex: 1;
@@ -122,14 +134,8 @@ const hideTitleCursor = pathSegments.length === 1 && pathSegments[0] === 'consol
 		white-space: nowrap;
 	}
 
-	/* 光标：独立 flex 项，文本再长也不会被裁剪 */
-	.window-title-cursor {
-		flex-shrink: 0;
-		width: 0.55em;
-		height: 1em;
-		margin-left: 2px;
-		background: var(--color-ink-muted);
-		animation: suiyan-title-cursor 1.1s steps(1, end) infinite;
+	.window-title-user {
+		color: var(--terminal-signal);
 	}
 
 	/* Skip link styles */
@@ -150,14 +156,64 @@ const hideTitleCursor = pathSegments.length === 1 && pathSegments[0] === 'consol
 		top: 0;
 	}
 
-	@keyframes suiyan-title-cursor {
-		0%,
-		49% {
-			opacity: 1;
+	/* 导航：仅图标，位于标题栏右侧 */
+	.titlebar-nav {
+		flex-shrink: 0;
+		display: flex;
+		align-items: center;
+		gap: 2px;
+		margin-left: auto;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+	.titlebar-nav::-webkit-scrollbar {
+		display: none;
+	}
+	.titlebar-nav-link {
+		position: relative;
+		flex: 0 0 auto;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 30px;
+		height: 30px;
+		border-radius: var(--radius-control);
+		color: var(--color-ink-soft);
+		text-decoration: none;
+		transition:
+			color var(--duration-fast) ease,
+			background-color var(--duration-fast) ease;
+	}
+	.titlebar-nav-link:hover {
+		color: var(--color-ink);
+		background: var(--color-paper);
+	}
+	.titlebar-nav-link.active {
+		color: var(--terminal-signal);
+		background: var(--terminal-signal-soft);
+		text-decoration: none;
+	}
+	.titlebar-nav-link.active::after {
+		content: '';
+		position: absolute;
+		bottom: 3px;
+		left: 8px;
+		right: 8px;
+		height: 1px;
+		background: currentColor;
+		animation: suiyan-nav-line-in 280ms var(--ease-standard);
+	}
+	.titlebar-nav-link:focus-visible {
+		outline: var(--focus-ring);
+		outline-offset: 2px;
+	}
+
+	@keyframes suiyan-nav-line-in {
+		from {
+			transform: scaleX(0);
 		}
-		50%,
-		100% {
-			opacity: 0;
+		to {
+			transform: scaleX(1);
 		}
 	}
 
@@ -168,26 +224,34 @@ const hideTitleCursor = pathSegments.length === 1 && pathSegments[0] === 'consol
 	@media (max-width: 640px) {
 		.titlebar {
 			min-height: 38px;
-			gap: var(--space-3);
-			padding: 0 12px;
+			gap: var(--space-2);
+			padding: 0 6px 0 10px;
 		}
-		.window-controls {
-			gap: 6px;
+		.titlebar-plus {
+			width: 14px;
+			height: 14px;
 		}
-		.window-controls span {
-			width: 6px;
-			height: 6px;
+		.titlebar-plus::before {
+			width: 7px;
+		}
+		.titlebar-plus::after {
+			height: 7px;
 		}
 		.window-title {
 			display: none;
 		}
 		.window-title-mobile {
 			display: flex;
+			font-size: 11px;
+		}
+		.titlebar-nav-link {
+			width: 34px;
+			height: 34px;
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.window-title-cursor {
+		.titlebar-nav-link.active::after {
 			animation: none;
 		}
 	}

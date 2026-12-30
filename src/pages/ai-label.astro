@@ -12,7 +12,6 @@ const { eyebrow, title, description, scaleStart, scaleEnd, levels } = AI_LABEL_C
 		<BaseHead
 			title={`${title} | ${SITE_TITLE}`}
 			description={`${SITE_DESCRIPTION} - ${description}`}
-			motionMode="full"
 		/>
 		<style>
 			main {
@@ -424,7 +423,6 @@ const { eyebrow, title, description, scaleStart, scaleEnd, levels } = AI_LABEL_C
 
 		</SiteShell>
 		<script>
-			import '../scripts/page-motion';
 
 			const scale = document.querySelector<HTMLElement>('[data-ai-scale]');
 			const options = Array.from(
