@@ -1,7 +1,7 @@
-# Copilot Instructions - Astro Ataraxia Theme
+# Copilot Instructions - Suiyan Blog (Ubuntu Terminal Theme)
 
 ## Project Overview
-This is an Astro v5 blog theme based on the official blog starter template, customized as "Ataraxia theme". It uses TypeScript, content collections for blog posts, and includes a responsive design with hamburger navigation.
+Personal blog built with Astro 7 + TypeScript, deployed on Cloudflare. The site uses a custom "Ubuntu Terminal" theme (Terminal Onyx, v4.1.0): a dark terminal aesthetic with near-black paper background, cool grey-white ink colors, and terminal-green signal accents. The header is styled as an Ubuntu terminal window (traffic-light `+` button, `suiyan@suiyan: ~/path` prompt with color-split segments, nav icons on the right side). Responsive design with mobile-first breakpoints.
 
 ## Key Architecture Patterns
 
@@ -9,32 +9,45 @@ This is an Astro v5 blog theme based on the official blog starter template, cust
 - **Blog posts**: Located in `src/content/blog/` as `.md` or `.mdx` files
 - **Content schema**: Defined in `src/content.config.ts` with frontmatter validation using Zod
 - **Required frontmatter**: `title`, `description`, `time`, `tags`
-- **Optional frontmatter**: `updatedDate`, `heroImage`
+- **Optional frontmatter**: `updatedDate`, `heroImage`, `ai_label`, `comments`, `commentCloseNotice`, `draft`, `rss`
 - **Dynamic routing**: Blog posts use `[...slug].astro` pattern where slug matches the file ID
 - **Tags system**: New posts must use `tags: ['']`; do not ask for or infer tags
+- **Drafts**: `draft: true` posts are excluded from all public pages, RSS, sitemap, and search index
 
 ### Component Structure
 - **Layouts**: `BlogPost.astro` handles blog post rendering with hero images and metadata
-- **Global components**: `Header.astro`, `Footer.astro`, `BaseHead.astro` for shared elements
-- **Content components**: `TagList.astro` for consistent tag display across pages
-- **Navigation**: Responsive header with hamburger menu (mobile-first design)
-- **Styling**: Scoped CSS in components + global styles in `src/styles/global.css`
+- **Shell**: `SiteShell.astro` wraps every page with `Header`, `main`, `Footer`, and `BackToTop`, and imports the global terminal scripts (`glitch`, `page-transition`, `hover-accent`)
+- **Header**: Ubuntu terminal titlebar — renders the `suiyan@suiyan: ~/path` prompt from the current URL path segments; nav icons live inside the titlebar
+- **Content components**: `TagList.astro` for consistent tag display, `AILabelBadge.astro` for AI creation level badges
+- **Page loader**: `PageLoader.astro` + `src/scripts/preloader.ts` — terminal-style preload animation (cursor blink, typing `cat index.html`); skip on pointerdown/keydown/wheel/touchstart
+- **Styling**: Scoped CSS in components + global styles in `src/styles/global.css` (CSS custom properties, Bear Blog skeleton)
+
+### Terminal Motion Scripts (`src/scripts/`)
+- `page-transition.ts` — page transitions: clears terminal, types `cd` command, shows progress bar
+- `preloader.ts` — preloader interaction handling
+- `hero-terminal.ts` — homepage hero loop: avatar/title → glitch flash → terminal typing of `HOME_MESSAGE` (configured in `src/config/site.ts`)
+- `glitch.ts` — title number-glitch effect
+- `hover-accent.ts` — random border color on hover (terminal traffic-light palette)
+- `text-effects.ts` — scroll reveal (`reveal-up`) and mobile accordion toggle
+- `archive-terminal.ts` / `archive-tabs.ts` — archive page "console" terminal interactions
+- All scripts degrade gracefully under `prefers-reduced-motion`
 
 ### Icon Integration
 - Uses `astro-icon` with selective Iconify imports
 - Configure in `astro.config.mjs` under integrations
+- New `mdi:*` icons must be added to the `include.mdi` whitelist; verify names against `@iconify-json/mdi/icons.json`
 
 ### Responsive Design Patterns
 - Mobile breakpoint: `@media (max-width: 900px)` for navigation
 - Content width: `720px` max with responsive padding
-- Hamburger menu: Pure CSS + vanilla JS for mobile navigation
+- Mobile header shows abbreviated path (`~/last-segment`)
 
 ## Development Workflows
 
 ### Essential Commands
 ```bash
 npm run dev     # Local dev server at localhost:4321
-npm run build   # Production build to ./dist/
+npm run build   # Production build to ./dist/ (search index first, then astro build)
 npm run preview # Preview production build locally
 ```
 
@@ -53,34 +66,35 @@ npm run preview # Preview production build locally
 
 ### Asset Management
 - **Images**: Import from `src/assets/` for optimization
-- **Hero images**: Reference in frontmatter as `heroImage: '../../assets/filename.jpg'`
+- **Hero images**: Reference in frontmatter as `heroImage: '../../assets/images/year/file.jpg'`
+- **Body images**: Usually placed in `public/assets/images/year/`, referenced as `/assets/images/year/file.jpg`; lightbox preview is automatic
 - **Static assets**: Place in `public/` for direct URL access
 
 ## Configuration Conventions
 
 ### Site Constants
-- Global site data in `src/consts.ts` (SITE_TITLE, SITE_DESCRIPTION)
+- Global site data re-exported via `src/consts.ts` from `src/config/` (site, links, projects, social, navigation, sponsor, comments, about, changelog)
+- Homepage hero message lines live in `src/config/site.ts` as `HOME_MESSAGE`
 - Update `astro.config.mjs` site URL for production builds
 
 ### RSS Feed
-- Auto-generated at `/rss.xml` from blog collection
+- Auto-generated at `/feed.xml` from blog collection
 - Uses `@astrojs/rss` integration with site metadata
+- Per-post opt-out via `rss: false` in frontmatter
 
 ### Font Loading
-- Custom "Atkinson" font loaded via `@font-face` in global CSS
-- Located in `public/fonts/` directory
+- Local "Atkinson Hyperlegible Next / Mono" fonts loaded via `@font-face` in global CSS
+- Serif CJK stack (Noto Serif SC) for display, sans CJK stack for body, mono stack for code
 
 ## Integration Points
 - **MDX**: Enabled for enhanced markdown in blog posts
 - **Sitemap**: Auto-generated from all pages
-- **RSS**: Dynamic feed from blog collection
+- **Search**: FlexSearch client-side index built by `scripts/build-search-index.mjs` (skips drafts)
+- **Comments**: Twikoo (Netlify Functions), lazily loaded near the comment area; per-post `comments: false` opt-out
 - **Sharp**: Image optimization for hero images
-
-## Current Limitations
-- No search functionality implemented
 
 ## Project-Specific Patterns
 - Use `import { SITE_TITLE } from '../consts'` for consistent site branding
-- Hamburger menu uses inline script for immediate functionality (no hydration delay)
-- CSS custom properties follow Bear Blog conventions with CSS-in-JS color format (`rgb(var(--color))`)
-- Content collections use new Astro v5 glob loader pattern instead of filesystem-based approach
+- Terminal color system: dark canvas/paper backgrounds (`--color-canvas`, `--color-paper`), cool grey-white ink (`--color-ink`), terminal-green signal accent; all colors are CSS custom properties in `src/styles/global.css`
+- Content collections use Astro content collections schema with Zod validation
+- AI label is a 6-level scale (0 HAND → 5 AUTO+); use the value the author provides, never infer it

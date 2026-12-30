@@ -4,6 +4,7 @@
 
 - **博客地址**：https://suiyan.cc/
 - **GitHub**：https://github.com/bosichong/suiyanblog
+- **主题**：Ubuntu 终端主题（Terminal Onyx，v4.1.0）— 暗色近黑纸张、冷灰白墨色、终端绿信号色；标题栏为 Ubuntu 终端窗口样式（+ 按钮、`suiyan@suiyan: ~/路径` 分色提示符，导航图标收入标题栏右侧）
 
 ## 修改与验证约定
 
@@ -17,7 +18,7 @@
 - 集成：Sitemap、RSS、Iconify 图标、FlexSearch 站内搜索、文章图片大图预览
 - 字体：本地 Atkinson Hyperlegible Next / Mono
 - 评论：Twikoo（Netlify Functions），滚动到评论区附近后懒加载
-- 动效：Motion Mini + 自定义打字机 / 故障视觉脚本，兼容 `prefers-reduced-motion`
+- 动效：全站脚本均为原生 JS — 首页终端预加载（`preloader.ts`）、页面切换敲 `cd` 命令（`page-transition.ts`）、首页 hero 终端循环打字（`hero-terminal.ts`）、标题数字故障（`glitch.ts`）、悬停随机边框色（`hover-accent.ts`），均兼容 `prefers-reduced-motion`
 - 部署：Cloudflare（构建命令 `pnpm run build`，输出目录 `dist`）
 
 ## 功能维护入口
@@ -29,7 +30,7 @@
 | 单篇评论开关 | `src/content.config.ts`、`src/components/PostActions.astro` | frontmatter 中 `comments: false` 只关闭当前文章；全站开关位于 `src/consts.ts` 的 `COMMENTS_CONFIG.disabled`；单篇关闭提示可用 `commentCloseNotice` 自定义（全站关闭时仍显示全站文案） |
 | 文章图片预览 | `src/components/ImageLightbox.astro`、`src/layouts/BlogPost.astro` | `BlogPost.astro` 已全局挂载；正文 `.article-body img` 与封面 `.hero-image img` 自动启用，无需在文章中额外添加组件 |
 | 站点统计 | `src/utils/blogStats.ts` | 只统计非草稿且发布时间不晚于当前时间的文章；归档页和赞赏页共用该工具 |
-| 页面动效 / 故障视觉 | `src/scripts/page-motion.ts`、`src/scripts/glitch.ts` | 通过 `data-motion-*`、`data-typewriter`、`data-glitch-*` 属性接入；新增动效时保留减少动态效果的降级路径 |
+| 页面动效 / 终端交互 | `src/scripts/page-transition.ts`、`src/scripts/preloader.ts`、`src/scripts/hero-terminal.ts`、`src/scripts/text-effects.ts`、`src/scripts/glitch.ts`、`src/scripts/hover-accent.ts` | `SiteShell.astro` 统一接入 glitch / page-transition / hover-accent；预加载组件用 `data-page-loader` 属性接入；首页 hero 寄语内容在 `src/config/site.ts` 的 `HOME_MESSAGE`；新增动效时保留减少动态效果的降级路径 |
 
 新增文章列表、标签聚合、订阅源或搜索入口时，优先复用现有发布过滤与统计工具，避免草稿重新出现在公开页面中。
 
@@ -51,7 +52,7 @@
 │   ├── components/           # Astro 组件
 │   ├── layouts/              # 页面布局
 │   ├── pages/                # 路由页面
-│   ├── scripts/              # 页面动效、打字机与故障视觉效果
+│   ├── scripts/              # 终端动效：页面切换、预加载、hero 打字机、故障效果、悬停变色、归档控制台
 │   ├── styles/               # 全局样式
 │   ├── utils/                # 工具函数（日期、阅读时间、发布过滤、站点统计等）
 │   ├── config/               # 配置目录（按内容分类拆分，见下方说明）

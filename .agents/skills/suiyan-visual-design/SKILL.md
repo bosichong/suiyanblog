@@ -11,11 +11,10 @@ description: 专门用于碎言号 Astro 博客的视觉设计优化。适用于
 网站：https://suiyan.cc/
 技术栈：Astro
 
-设计方向：
-- Modern Minimalism
-- Editorial Typography
-- Premium Personal Blog
-- Clean and Timeless
+设计方向（Ubuntu 终端主题 Terminal Onyx，v4.1.0）：
+- 暗场终端：近黑纸张、冷灰白墨色、终端绿信号色
+- Ubuntu 终端窗口隐喻：标题栏、提示符、命令行交互
+- 克制、耐看、清晰的终端美学
 
 ## 2. 核心约束
 
@@ -35,18 +34,19 @@ description: 专门用于碎言号 Astro 博客的视觉设计优化。适用于
 
 ## 3. 视觉规范
 
-颜色：
-- 暖白作为主要背景。
-- 墨黑作为主要文字。
-- 中性灰作为辅助文字。
-- 低饱和度强调色。
-- 颜色统一使用 CSS Variables。
+颜色（暗场终端配色，与 `src/styles/global.css` CSS 变量对应）：
+- 近黑纸张作为主要背景（`--color-canvas: #000000`、`--color-paper: #1e1e1e`）。
+- 冷灰白作为主要文字（`--color-ink: #cfd5d9`、软色 `--color-ink-soft`）。
+- 中性灰作为辅助文字（`--color-ink-muted`）。
+- 终端绿作为信号强调色；悬停随机边框色取自终端窗口红黄绿按钮色系（`hover-accent.ts`）。
+- 颜色统一使用 CSS Variables，终端主题下全站为暗色（`color-scheme: dark`）。
 
-字体：
-- 优先考虑高品质中文字体。
-- 中英文字体需要协调。
-- 标题、正文、代码使用合理的字体层级。
-- 优先使用本地系统字体或经过许可的字体文件。
+字体（现有栈，勿随意更换）：
+- 标题（display）：Noto Serif SC 衬线栈。
+- 正文（body）：本地 Atkinson Hyperlegible Next + 中文无衬线栈。
+- 代码（mono）：本地 Atkinson Mono + 等宽栈。
+- 中英文字体需要协调，标题、正文、代码使用合理的字体层级。
+- 优先使用本地字体文件或经过许可的字体。
 
 排版：
 - 强调标题层级。
@@ -96,6 +96,6 @@ description: 专门用于碎言号 Astro 博客的视觉设计优化。适用于
 
 ## 6. 最终设计目标
 
-让碎言号成为一个具有高级编辑排版、优雅阅读体验和鲜明个人品牌的现代独立博客。
+让碎言号成为一个具有鲜明终端识别度、优雅阅读体验和克制个人品牌的现代独立博客。
 
-设计应当克制、耐看、清晰，并且经得起长期使用。
+设计应当像一台安静运行的老式终端：暗色、克制、耐看、清晰，经得起长期使用。
