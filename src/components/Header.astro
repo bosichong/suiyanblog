@@ -94,6 +94,9 @@ const displayPathMobile = pathSegments.length > 0 ? `~/${pathSegments[pathSegmen
 		width: 16px;
 		height: 16px;
 		color: var(--terminal-signal);
+		border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+		border-radius: 3px;
+		box-sizing: border-box;
 		user-select: none;
 	}
 	.titlebar-plus::before,
