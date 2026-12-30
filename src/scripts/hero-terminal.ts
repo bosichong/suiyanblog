@@ -449,9 +449,15 @@ function init() {
 		}
 	};
 
-	window.addEventListener('pagehide', () => {
+	window.addEventListener('pagehide', (event) => {
+		// 进入 bfcache 时不要销毁动画状态，否则后退回首页动画无法恢复
+		if (event.persisted) return;
 		destroyed = true;
 		removeCursor();
+	});
+
+	window.addEventListener('pageshow', (event) => {
+		if (event.persisted) syncPause();
 	});
 
 	void run();
