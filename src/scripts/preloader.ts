@@ -1,7 +1,6 @@
 const root = document.documentElement;
 const loader = document.querySelector<HTMLElement>('[data-page-loader]');
-const output = loader?.querySelector<HTMLElement>('[data-preloader-output]');
-const layout = document.querySelector<HTMLElement>('.app-layout');
+const screen = loader?.querySelector<HTMLElement>('[data-preloader-screen]');
 
 let finished = false;
 
@@ -13,14 +12,12 @@ const finish = () => {
 	window.removeEventListener('wheel', onSkip);
 	window.removeEventListener('touchstart', onSkip);
 	root.classList.remove('is-preloading');
-	if (layout) layout.inert = false;
 	loader?.remove();
 };
 
 const onSkip = () => finish();
 
-if (loader && output && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-	if (layout) layout.inert = true;
+if (loader && screen && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 	window.addEventListener('pointerdown', onSkip);
 	window.addEventListener('keydown', onSkip);
 	window.addEventListener('wheel', onSkip, { passive: true });
@@ -30,65 +27,47 @@ if (loader && output && !window.matchMedia('(prefers-reduced-motion: reduce)').m
 	const wait = (milliseconds: number) =>
 		new Promise<void>((resolve) => window.setTimeout(resolve, milliseconds));
 
-	const appendPrompt = () => {
-		const line = document.createElement('div');
-		line.className = 'terminal-line';
-		const prompt = document.createElement('span');
-		prompt.className = 'terminal-prompt';
-		prompt.textContent = 'suiyan@suiyan:~$ ';
-		line.append(prompt);
-		output.append(line);
-		return line;
-	};
-
-	const appendLine = (text: string, className = '') => {
-		const line = document.createElement('div');
-		line.className = `terminal-line ${className}`.trim();
-		line.textContent = text;
-		output.append(line);
-	};
-
-	const caret = () => {
-		const element = document.createElement('span');
-		element.className = 'terminal-caret';
-		return element;
-	};
-
 	const play = async () => {
-		await wait(260);
+		await wait(60);
 		if (finished) return;
 
-		const promptLine = appendPrompt();
-		const typed = document.createElement('span');
-		typed.className = 'preloader__typed';
-		const cursor = caret();
-		promptLine.append(typed, cursor);
+		const line = document.createElement('div');
+		line.className = 'page-transition-line';
 
-		for (const character of Array.from('cat index.html')) {
-			if (finished) return;
-			typed.textContent += character;
-			await wait(30 + Math.random() * 24);
-		}
-		await wait(180);
-		if (finished) return;
+		const prompt = document.createElement('span');
+		prompt.className = 'page-transition-prompt';
+		prompt.textContent = 'suiyan@suiyan:~$';
 
-		cursor.remove();
-		const lines: Array<[string, string]> = [
-			['<!DOCTYPE html>', 'is-muted'],
-			['<html lang="zh-CN">', 'is-muted'],
-			['  <title>碎言 · SuiYan</title>', 'is-muted'],
-			['  <body>凡真实的，必会相遇。</body>', ''],
-			['</html>', 'is-muted'],
-		];
-		for (const [text, className] of lines) {
+		const command = document.createElement('span');
+		command.className = 'page-transition-command';
+
+		const caret = document.createElement('span');
+		caret.className = 'terminal-caret';
+
+		line.append(prompt, document.createTextNode(' '), command, caret);
+		screen.append(line);
+
+		const text = `cd ${window.location.host}/home`;
+		const characters = Array.from(text);
+		const perCharacter = Math.max(22, 1000 / Math.max(characters.length, 1));
+
+		for (const character of characters) {
 			if (finished) return;
-			appendLine(text, className);
-			await wait(170);
+			command.textContent += character;
+			await wait(perCharacter);
 		}
 		if (finished) return;
 
-		appendPrompt().append(caret());
-		await wait(700);
+		const progress = document.createElement('div');
+		progress.className = 'page-transition-progress';
+		const progressBar = document.createElement('span');
+		progressBar.className = 'page-transition-progress__bar';
+		progress.append(progressBar);
+		screen.append(progress);
+
+		await wait(1000);
+		if (finished) return;
+
 		finish();
 	};
 

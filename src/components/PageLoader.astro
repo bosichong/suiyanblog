@@ -4,15 +4,7 @@
 	data-page-loader
 	aria-hidden="true"
 >
-	<div class="terminal-window preloader__window">
-		<div class="terminal-titlebar">
-			<span class="terminal-plus" aria-hidden="true"></span>
-			<span class="terminal-title">suiyan@suiyan: ~</span>
-		</div>
-		<div class="terminal-body preloader__body">
-			<div class="preloader__output" data-preloader-output></div>
-		</div>
-	</div>
+	<div class="preloader__screen" data-preloader-screen></div>
 </div>
 
 <noscript>
@@ -55,71 +47,26 @@
 		overflow: hidden;
 	}
 
+	html.is-preloading main > :not(.preloader) {
+		display: none;
+	}
+
+	html.is-preloading main:has(.preloader) {
+		padding: 16px 18px;
+	}
+
 	.preloader {
-		position: fixed;
-		inset: 0;
-		z-index: 10000;
-		display: grid;
-		place-items: center;
-		padding: 24px;
-		background: rgba(0, 0, 0, 0.72);
-		backdrop-filter: blur(8px);
-	}
-
-	.preloader__window {
-		width: min(560px, calc(100vw - 32px));
-		animation: suiyan-preloader-in 280ms cubic-bezier(0.16, 1, 0.3, 1);
-	}
-
-	.preloader__body {
-		min-height: 220px;
-		padding: 20px 22px 18px;
-		background:
-			linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px) 0 0 / 100% 24px,
-			var(--color-paper);
-	}
-
-	.preloader__output {
-		min-height: 180px;
-	}
-
-	.preloader__typed {
+		width: 100%;
+		min-height: 40vh;
+		font-family: var(--font-mono);
+		font-size: 12.5px;
+		line-height: 1.7;
 		color: var(--color-ink);
-	}
-
-	@keyframes suiyan-preloader-in {
-		from {
-			opacity: 0;
-			transform: translateY(6px) scale(0.985);
-		}
-		to {
-			opacity: 1;
-			transform: translateY(0) scale(1);
-		}
-	}
-
-	@media (max-width: 640px) {
-		.preloader {
-			padding: 14px;
-		}
-
-		.preloader__window {
-			width: calc(100vw - 20px);
-		}
-
-		.preloader__body {
-			min-height: 210px;
-			padding: 16px 16px 14px;
-		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
 		.preloader {
 			display: none;
-		}
-
-		.preloader__window {
-			animation: none;
 		}
 	}
 </style>
