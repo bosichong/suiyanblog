@@ -1351,13 +1351,13 @@ async function initialiseMotion(currentPage: MotionPage) {
 		const scenes = buildPointerScenes();
 		window.clearTimeout(window.__suiyanMotionTimer);
 		window.__suiyanMotionTimer = window.setTimeout(() => finish(true), 10000);
-		if (currentPage === 'article') {
-			// 文章页：跳过指针绘制渲染动画，直接呈现内容
+		if (currentPage === 'home' || currentPage === 'links') {
+			await runPointerJourney(scenes);
+		} else {
+			// 其他页面：跳过指针绘制加载动画，直接呈现内容
 			for (const scene of scenes) {
 				await scene.reveal();
 			}
-		} else {
-			await runPointerJourney(scenes);
 		}
 		if (!stopped) {
 			await sleep(120);
