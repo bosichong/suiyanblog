@@ -2,7 +2,7 @@
 // 友链页与博客聚合区块标题描述
 export const LINKS_PAGE_TITLE = '记忆碎片';
 export const LINKS_PAGE_DESCRIPTION_LEAD = '随机散落在这个世界角落里的思想和意识的碎片。';
-export const LINKS_PAGE_DESCRIPTION = `${LINKS_PAGE_DESCRIPTION_LEAD}图标说明：♀＝女性，代码符号＝技术，咖啡杯＝生活，大脑＝思想，点赞＝推荐。`;
+export const LINKS_PAGE_DESCRIPTION = `${LINKS_PAGE_DESCRIPTION_LEAD}图标说明：♀＝女性，代码符号＝技术，咖啡杯＝生活，大脑＝思想。`;
 export const BLOG_AGGREGATION_TITLE = '信仰聚合';
 export const BLOG_AGGREGATION_DESCRIPTION = '发现更多有趣的灵魂。';
 
@@ -14,13 +14,11 @@ export type FriendLink = {
   is_tech?: boolean;
   is_life?: boolean;
   is_thought?: boolean;
-  is_recommended?: boolean;
 };
 
 export type BlogAggregation = {
   site_name: string;
   site_url: string;
-  is_recommended?: boolean;
 };
 
 // 友链列表
