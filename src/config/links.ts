@@ -79,8 +79,8 @@ export const LINKS: FriendLink[] = [
 export const BLOG_AGGREGATIONS: BlogAggregation[] = [
   { site_name: 'indi', site_url: 'https://indi.blog/' },
   { site_name: '博友圈', site_url: 'https://www.boyouquan.com' },
-  { site_name: 'BlogFinder', site_url: 'https://bf.zzxworld.com', is_recommended: true },
-  { site_name: 'BlogsClub', site_url: 'https://www.blogsclub.org/apply.html?inviteCode=8f2cd654', is_recommended: true },
+  { site_name: 'BlogFinder', site_url: 'https://bf.zzxworld.com' },
+  { site_name: 'BlogsClub', site_url: 'https://www.blogsclub.org/apply.html?inviteCode=8f2cd654' },
   { site_name: '若梦博客', site_url: 'https://www.rmbk.cc' },
   { site_name: '有个站', site_url: 'https://www.ygz.ink' },
   { site_name: '博客大联盟', site_url: 'https://bo.ke/' },
