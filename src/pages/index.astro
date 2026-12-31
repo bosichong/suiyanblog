@@ -290,6 +290,14 @@ const recentPosts = (await getPublishedBlogPosts())
 				flex-shrink: 1;
 				min-width: 0;
 			}
+			.post-title-text {
+				display: block;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+				min-width: 0;
+				flex-shrink: 1;
+			}
 			.post-date {
 				color: var(--text-muted);
 				font-size: var(--text-small);
@@ -601,7 +609,7 @@ const recentPosts = (await getPublishedBlogPosts())
 							<span class="sr-only">
 								{post.data.title}，{formatDateShort(post.data.time)}
 							</span>
-							<span>
+							<span class="post-title-text">
 								<span
 									aria-hidden="true"
 									data-typewriter

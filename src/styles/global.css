@@ -604,6 +604,12 @@ hr::before {
 	vertical-align: baseline;
 }
 
+[data-glitch-text="micro"] {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
 [data-glitch-text="rgb"] {
 	isolation: isolate;
 }
