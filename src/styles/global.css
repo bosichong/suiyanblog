@@ -824,6 +824,124 @@ html.is-page-transitioning main:has(.page-transition-screen) {
 	}
 }
 
+/* === Twikoo 评论区：终端绿交互配色 === */
+#twikoo-comment {
+	--tk-accent: var(--terminal-signal);
+	--tk-accent-hover: color-mix(in srgb, var(--terminal-signal) 82%, white);
+	--tk-accent-active: color-mix(in srgb, var(--terminal-signal) 80%, black);
+	--tk-accent-soft: var(--terminal-signal-soft);
+	--tk-accent-line: color-mix(in srgb, var(--terminal-signal) 50%, transparent);
+	--tk-accent-muted: color-mix(in srgb, var(--terminal-signal) 60%, transparent);
+	--tk-on-accent: var(--color-on-accent);
+}
+
+#twikoo-comment .twikoo .tk-action-link,
+#twikoo-comment .twikoo .tk-action-link .tk-action-icon,
+#twikoo-comment .twikoo .tk-action-icon,
+#twikoo-comment .twikoo .tk-actions button,
+#twikoo-comment .twikoo .tk-icon.__comments {
+	color: var(--tk-accent);
+}
+
+#twikoo-comment .twikoo .tk-action-link:is(:hover, :focus-visible),
+#twikoo-comment .twikoo .tk-action-link:is(:hover, :focus-visible) .tk-action-icon {
+	color: var(--tk-accent-hover);
+}
+
+#twikoo-comment .twikoo .tk-nick-link:hover {
+	color: var(--tk-accent);
+}
+
+#twikoo-comment .twikoo .tk-input__inner:focus {
+	border-color: var(--tk-accent);
+	box-shadow: 0 0 0 1px var(--tk-accent-soft);
+}
+
+#twikoo-comment .twikoo .tk-button:not(.tk-button--primary):not(.tk-button--text):not(.is-disabled):is(:hover, :focus, :active) {
+	color: var(--tk-accent);
+	background-color: var(--tk-accent-soft);
+	border-color: var(--tk-accent-line);
+}
+
+#twikoo-comment .twikoo .tk-button--primary {
+	color: var(--tk-on-accent);
+	background-color: var(--tk-accent);
+	border-color: var(--tk-accent);
+}
+
+#twikoo-comment .twikoo .tk-button--primary:not(.is-disabled):is(:hover, :focus) {
+	color: var(--tk-on-accent);
+	background-color: var(--tk-accent-hover);
+	border-color: var(--tk-accent-hover);
+}
+
+#twikoo-comment .twikoo .tk-button--primary:not(.is-disabled):active {
+	color: var(--tk-on-accent);
+	background-color: var(--tk-accent-active);
+	border-color: var(--tk-accent-active);
+}
+
+#twikoo-comment .twikoo .tk-button--primary.is-disabled,
+#twikoo-comment .twikoo .tk-button--primary.is-disabled:is(:hover, :focus, :active) {
+	color: var(--color-ink-muted);
+	background-color: var(--tk-accent-soft);
+	border-color: var(--tk-accent-line);
+}
+
+#twikoo-comment .twikoo .tk-button--text {
+	color: var(--tk-accent);
+}
+
+#twikoo-comment .twikoo .tk-button--text:not(.is-disabled):is(:hover, :focus) {
+	color: var(--tk-accent-hover);
+}
+
+#twikoo-comment .twikoo .tk-button--text:not(.is-disabled):active {
+	color: var(--tk-accent-active);
+}
+
+#twikoo-comment .twikoo .tk-input-group__append .tk-button:hover {
+	color: var(--tk-accent);
+}
+
+#twikoo-comment .twikoo .tk-sort-item {
+	color: var(--tk-accent-muted);
+}
+
+#twikoo-comment .twikoo .tk-sort-item.__active,
+#twikoo-comment .twikoo .tk-sort-item:focus {
+	color: var(--tk-accent);
+}
+
+#twikoo-comment .twikoo .tk-icon.__comments.__active {
+	color: var(--tk-on-accent);
+	background-color: var(--tk-accent);
+	box-shadow: 0 0 0 0.2rem var(--tk-accent-line);
+}
+
+#twikoo-comment .twikoo .tk-tag:not(.tk-tag-green):not(.tk-tag-yellow):not(.tk-tag-blue):not(.tk-tag-red) {
+	background-color: var(--color-paper-muted);
+}
+
+#twikoo-comment .twikoo .tk-tag-blue {
+	color: var(--tk-accent);
+	background-color: var(--tk-accent-soft);
+	border-color: var(--tk-accent-line);
+}
+
+#twikoo-comment .twikoo .tk-pagination-pager.__current {
+	color: var(--tk-on-accent);
+	background-color: var(--tk-accent);
+}
+
+#twikoo-comment .twikoo .tk-admin-comment-filter-type:focus {
+	border-color: var(--tk-accent);
+}
+
+#twikoo-comment .twikoo .tk-loading-spinner .path {
+	stroke: var(--tk-accent);
+}
+
 /* === 终端风滚动条 === */
 * {
 	scrollbar-width: thin;
