@@ -1082,7 +1082,7 @@ if (
 			if (stopped) return;
 			context.fillStyle = 'rgba(30, 30, 30, 0.16)';
 			context.fillRect(0, 0, width, height);
-			context.font = `${fontSize}px "Atkinson Hyperlegible Mono", monospace`;
+			context.font = `${fontSize}px "Source Code Pro", Consolas, "Noto Sans Mono CJK SC", monospace`;
 			context.textBaseline = 'top';
 			for (let column = 0; column < columns; column++) {
 				const glyph =
@@ -1679,10 +1679,12 @@ if (
 					break;
 				}
 				const keyword = args.join(' ').trim();
-				const matched = filterByKeyword(source.items ?? [], keyword, (item) => [
-					item.name,
-					item.url,
-				]);
+				const matched = shuffle(
+					filterByKeyword(source.items ?? [], keyword, (item) => [
+						item.name,
+						item.url,
+					]),
+				);
 				const section = createSection(
 					`${source.title}  (${matched.length}${keyword ? ` / ${source.items.length}` : ''})`,
 					source.description,

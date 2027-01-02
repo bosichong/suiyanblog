@@ -5,6 +5,32 @@
 */
 
 /*
+  碎言博客 — 卷帙 · Editorial Folio
+  暖纸、墨色与低饱和蓝灰构成的现代编辑排版系统。
+  原始骨架参考 Bear Blog default.css (MIT)。
+*/
+
+/* iOS Safari 中文宋体映射：通过 @font-face local() 别名命中系统宋体 */
+@font-face {
+  font-family: "Source Han Serif CN";
+  src: local("Songti SC"), local("STSong"), local("SimSun"),
+       local("Noto Serif CJK SC"), local("Source Han Serif SC"),
+       local("Source Han Serif CN");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Han Serif JP";
+  src: local("Hiragino Mincho ProN"), local("Yu Mincho"),
+       local("Noto Serif CJK JP"), local("Source Han Serif JP"),
+       local("Source Han Serif");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/*
   碎言博客 — 卷帙 · Terminal Onyx
   暗场终端：近黑纸张、冷灰白墨色、终端绿信号色构成的编辑排版系统。
   原始骨架参考 Bear Blog default.css (MIT)。
@@ -17,9 +43,9 @@
 	--color-canvas: #000000;
 	--color-paper: #1e1e1e;
 	--color-paper-muted: #2c2c2e;
-	--color-ink: #cfd5d9;
-	--color-ink-soft: #98a0a6;
-	--color-ink-muted: #767d83;
+	--color-ink: #aab2b8;
+	--color-ink-soft: #969ea4;
+	--color-ink-muted: #90989e;
 	--color-rule: #3a3a3c;
 	--color-rule-soft: #2c2c2e;
 	--color-accent: #b3bbc1;
@@ -28,15 +54,16 @@
 	--color-on-accent: #0a0b0c;
 	--color-female: #f08cba;
 	/* === 字体 === */
-	--font-display:
-		"Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong",
-		"LXGW WenKai", "SimSun", serif;
-	--font-body:
-		var(--font-atkinson), "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun",
-		"LXGW WenKai", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+	--font-serif:
+		"Georgia", "Bitstream Charter", "Times New Roman", "Times",
+		"Source Han Serif CN", "Source Han Serif JP",
+		"Noto Serif SC", "Source Han Serif SC",
+		"Noto Serif JP", "Songti SC", "STSong", "SimSun", serif;
+	--font-display: var(--font-serif);
+	--font-body: var(--font-serif);
 	--font-mono:
-		var(--font-atkinson-mono), "LXGW WenKai Mono", "Noto Sans Mono CJK SC", "Source Code Pro", Consolas,
-		monospace;
+		"Source Code Pro", Consolas,
+		"Noto Sans Mono CJK SC", "PingFang SC", monospace;
 
 	/* === 字阶与排版节奏 === */
 	--text-caption: 0.8125rem;
@@ -308,7 +335,7 @@ p {
 
 .prose p {
 	margin-bottom: 1.8em;
-	text-indent: 0;
+	text-indent: 2em;
 }
 
 /* 代码块、列表、引用内的段落不缩进 */
@@ -888,7 +915,7 @@ html.is-page-transitioning main:has(.page-transition-screen) {
 	--tk-accent-active: color-mix(in srgb, var(--terminal-signal) 80%, black);
 	--tk-accent-soft: var(--terminal-signal-soft);
 	--tk-accent-line: color-mix(in srgb, var(--terminal-signal) 50%, transparent);
-	--tk-accent-muted: color-mix(in srgb, var(--terminal-signal) 60%, transparent);
+	--tk-accent-muted: color-mix(in srgb, var(--terminal-signal) 60%, var(--color-ink-soft));
 	--tk-on-accent: var(--color-on-accent);
 }
 
@@ -912,6 +939,11 @@ html.is-page-transitioning main:has(.page-transition-screen) {
 #twikoo-comment .twikoo .tk-input__inner:focus {
 	border-color: var(--tk-accent);
 	box-shadow: 0 0 0 1px var(--tk-accent-soft);
+}
+
+#twikoo-comment .twikoo .tk-input__inner::placeholder {
+	color: var(--color-ink-muted);
+	opacity: 1;
 }
 
 #twikoo-comment .twikoo .tk-button:not(.tk-button--primary):not(.tk-button--text):not(.is-disabled):is(:hover, :focus, :active) {
@@ -940,7 +972,7 @@ html.is-page-transitioning main:has(.page-transition-screen) {
 
 #twikoo-comment .twikoo .tk-button--primary.is-disabled,
 #twikoo-comment .twikoo .tk-button--primary.is-disabled:is(:hover, :focus, :active) {
-	color: var(--color-ink-muted);
+	color: var(--color-ink-soft);
 	background-color: var(--tk-accent-soft);
 	border-color: var(--tk-accent-line);
 }

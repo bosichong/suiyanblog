@@ -106,15 +106,11 @@ const latestYear = yearGroups[0]?.year ?? '';
 				color: var(--color-ink-muted);
 				font-size: 0.75rem;
 				font-variant-numeric: tabular-nums;
-				opacity: 0.72;
-				transition:
-					color var(--duration-fast) ease,
-					opacity var(--duration-fast) ease;
+				transition: color var(--duration-fast) ease;
 			}
 
 			.year-jump a:hover .year-jump__count {
 				color: var(--terminal-signal);
-				opacity: 0.9;
 			}
 
 			.timeline {

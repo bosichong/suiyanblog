@@ -2,8 +2,31 @@
 
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
-import { defineConfig, fontProviders } from 'astro/config';
+import { defineConfig } from 'astro/config';
 import icon from 'astro-icon';
+
+const accessibleShikiColors = new Map([
+	['#666666', '#90989e'],
+	['#758575dd', '#879487'],
+	['#c98a7d77', '#b18a7f'],
+	['#b8a96577', '#b8a965'],
+	['#6872ab', '#8a95d2'],
+	['#dbd7caee', '#dbd7ca'],
+]);
+
+const accessibleShikiTransformer = {
+	name: 'suiyan-accessible-shiki-colors',
+	/** @param {Array<Array<{ color?: string }>>} lines */
+	tokens(lines) {
+		for (const line of lines) {
+			for (const token of line) {
+				if (!token.color) continue;
+				const replacement = accessibleShikiColors.get(token.color.toLowerCase());
+				if (replacement) token.color = replacement;
+			}
+		}
+	},
+};
 
 // https://astro.build/config
 export default defineConfig({
@@ -20,43 +43,9 @@ export default defineConfig({
 	markdown: {
 		shikiConfig: {
 			theme: 'vitesse-dark',
+			transformers: [accessibleShikiTransformer],
 		},
 	},
-	fonts: [
-		{
-			provider: fontProviders.local(),
-			name: 'Atkinson Hyperlegible Next',
-			cssVariable: '--font-atkinson',
-			options: {
-				variants: [
-					{
-						src: ['./src/assets/fonts/AtkinsonHyperlegibleNext-VariableFont_wght.ttf'],
-						weight: '100 900',
-						style: 'normal',
-					},
-					{
-						src: ['./src/assets/fonts/AtkinsonHyperlegibleNext-Italic-VariableFont_wght.ttf'],
-						weight: '100 900',
-						style: 'italic',
-					},
-				],
-			},
-		},
-		{
-			provider: fontProviders.local(),
-			name: 'Atkinson Hyperlegible Mono',
-			cssVariable: '--font-atkinson-mono',
-			options: {
-				variants: [
-					{
-						src: ['./src/assets/fonts/AtkinsonHyperlegibleMono-VariableFont_wght.ttf'],
-						weight: '100 900',
-						style: 'normal',
-					},
-				],
-			},
-		},
-	],
 	integrations: [
 		mdx(),
 		sitemap(),
@@ -86,10 +75,10 @@ export default defineConfig({
 					'link-variant',
 					'information-outline',
 					'gender-female',
-						'code-tags',
-						'coffee-outline',
-						'brain',
-						'thumb-up',
+					'code-tags',
+					'coffee-outline',
+					'brain',
+					'thumb-up',
 					'folder-open',
 					'console-line',
 					'source-repository',

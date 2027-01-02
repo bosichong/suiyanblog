@@ -334,7 +334,7 @@ const terminalStats: ArchiveTerminalStats = {
 
 			.term-tree {
 				flex-shrink: 0;
-				color: var(--color-rule);
+				color: var(--color-ink-muted);
 				user-select: none;
 			}
 
@@ -696,7 +696,6 @@ const terminalStats: ArchiveTerminalStats = {
 
 			.prompt-ghost {
 				color: var(--color-ink-muted);
-				opacity: 0.55;
 			}
 
 			.term-completions {
@@ -730,6 +729,10 @@ const terminalStats: ArchiveTerminalStats = {
 
 			.term-completion.is-active {
 				background: var(--terminal-signal-soft);
+			}
+
+			.term-completion.is-active .term-completion-desc {
+				color: var(--color-ink);
 			}
 
 			.term-completion-cmd {

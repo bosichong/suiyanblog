@@ -92,10 +92,7 @@ const getLinkAttributes = (link: FriendLink) =>
 			}
 
 			.link-list a::before {
-				content: "→";
-				flex: none;
-				color: var(--terminal-signal);
-				font-weight: 600;
+				content: none;
 			}
 
 			.link-list a:hover {
@@ -133,6 +130,10 @@ const getLinkAttributes = (link: FriendLink) =>
 			}
 
 			.link-badge--female {
+				color: var(--color-female);
+			}
+
+			.link-list li.is-female .site-title {
 				color: var(--color-female);
 			}
 
@@ -175,13 +176,11 @@ const getLinkAttributes = (link: FriendLink) =>
 			.external-icon {
 				flex-shrink: 0;
 				color: var(--color-ink-muted);
-				opacity: 0.6;
-				transition: color var(--duration-fast) ease, opacity var(--duration-fast) ease;
+				transition: color var(--duration-fast) ease;
 			}
 
 			.link-list a:hover .external-icon {
 				color: var(--terminal-signal);
-				opacity: 1;
 			}
 
 			.divider {
@@ -284,7 +283,7 @@ const getLinkAttributes = (link: FriendLink) =>
 								const attributeSummary = attributes.map((attribute) => attribute.label).join('、');
 
 								return (
-									<li data-motion-item>
+									<li data-motion-item class:list={[link.is_female && 'is-female']}>
 										<a href={link.site_url} target="_blank" rel="noopener noreferrer">
 											<span class="sr-only">
 												{link.site_name}{attributeSummary ? `（${attributeSummary}）` : ''}

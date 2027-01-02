@@ -1,6 +1,5 @@
 ---
 import { SITE_TITLE } from '../consts';
-import { Font } from 'astro:assets';
 import fs from 'node:fs';
 import '../styles/text-effects.css';
 
@@ -37,10 +36,6 @@ const { title, description, image } = Astro.props;
 
 <style set:html={globalCss}></style>
 
-
-<!-- Fonts -->
-<Font cssVariable="--font-atkinson" preload />
-<Font cssVariable="--font-atkinson-mono" />
 
 <!-- 文字效果（全站） -->
 <script>

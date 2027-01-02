@@ -124,8 +124,8 @@
 }
 /* D2. 文字逐渐显影：悬停/点击/聚焦才出现 */
 .ghost {
-  opacity: 0.1;
-  transition: opacity 0.3s ease;
+  color: var(--color-ink-muted);
+  transition: color 0.3s ease;
   border-bottom: 1px dashed var(--color-ink-muted);
   cursor: help;
 }
@@ -133,7 +133,7 @@
 .ghost:focus,
 .ghost:active,
 .ghost.toggled {
-  opacity: 1;
+  color: inherit;
 }
 
 /* D3. 遮罩滑走：从左/右往左揭开（inline，与 redact 高度一致） */
