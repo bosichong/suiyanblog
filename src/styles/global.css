@@ -465,7 +465,8 @@ hr::before {
 	main {
 		padding: var(--page-gutter);
 	}
-	p {
+	p,
+	.prose p {
 		text-align: start;
 		text-indent: 0;
 	}
