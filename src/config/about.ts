@@ -35,6 +35,7 @@ export const ABOUT_CONFIG = {
 			{ href: '/projects', label: '源代码' },
 			{ href: '/matrix/index.html', label: 'Matrix' },
 			{ href: '/archive', label: '文章归档' },
+			{ href: '/on-this-day', label: '那年今天' },
 			{ href: '/tags', label: '标签' },
 			{ href: '/blog/20261227000000', label: '文字效果' },
 			{ href: '/changelog', label: '博客优化日志' },

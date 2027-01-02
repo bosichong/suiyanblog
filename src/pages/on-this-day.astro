@@ -1,0 +1,301 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import SiteShell from '../components/SiteShell.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { formatDateMedium } from '../utils/date';
+import { getPublishedBlogPosts } from '../utils/posts';
+
+const posts = await getPublishedBlogPosts();
+
+const currentYear = new Date().getFullYear();
+
+// 往年今天：按「月-日」分组（排除今年，文章只属于一个分组）
+const groups = new Map<string, { year: string; posts: { id: string; title: string; time: string }[] }[]>();
+posts.forEach((post) => {
+	const date = new Date(post.data.time);
+	if (date.getFullYear() === currentYear) return;
+	const key = formatDateMedium(post.data.time);
+	const year = String(date.getFullYear());
+	let yearList = groups.get(key);
+	if (!yearList) {
+		yearList = [];
+		groups.set(key, yearList);
+	}
+	let bucket = yearList.find((item) => item.year === year);
+	if (!bucket) {
+		bucket = { year, posts: [] };
+		yearList.push(bucket);
+	}
+	bucket.posts.push({ id: post.id, title: post.data.title, time: post.data.time });
+});
+
+const sortedKeys = Array.from(groups.keys()).sort();
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<BaseHead
+			title={`那年今天 | ${SITE_TITLE}`}
+			description={`${SITE_DESCRIPTION} - 看看往年的今天，碎言博客里发表过哪些文章`}
+		/>
+		<style>
+			main {
+				width: var(--content-width);
+			}
+
+			.otd-hero {
+				margin-bottom: var(--space-8);
+			}
+
+			.otd-today {
+				margin: var(--space-4) 0 0;
+				padding: var(--space-3) var(--space-4);
+				border: 1px solid var(--color-rule);
+				border-left: 3px solid var(--terminal-signal);
+				border-radius: var(--radius-control);
+				background: var(--color-paper-muted);
+				color: var(--color-ink-soft);
+				font-family: var(--font-mono);
+				font-size: var(--text-caption);
+				line-height: 1.7;
+				text-align: left;
+				text-indent: 0;
+			}
+
+			.otd-today::before {
+				content: '# ';
+				color: var(--terminal-signal);
+			}
+
+			.otd-today strong {
+				color: var(--terminal-signal);
+				font-weight: 600;
+			}
+
+			.otd-group {
+				margin-bottom: var(--space-8);
+			}
+
+			.otd-year {
+				margin: 0 0 var(--space-3);
+				padding-left: var(--space-3);
+				border-left: 2px solid var(--terminal-signal);
+				color: var(--color-ink);
+				font-family: var(--font-mono);
+				font-size: var(--text-small);
+				font-weight: 600;
+				letter-spacing: 0.02em;
+				line-height: var(--leading-heading);
+			}
+
+			.otd-year-count {
+				color: var(--color-ink-muted);
+				font-weight: 500;
+			}
+
+			.otd-list {
+				margin: 0;
+				padding: 0;
+				border-top: 1px solid var(--border);
+			}
+
+			.post-item {
+				display: flex;
+				align-items: center;
+				gap: var(--space-3);
+				padding: var(--space-3) var(--space-5);
+				text-decoration: none;
+				color: var(--text-color);
+				transition: color var(--duration-fast) ease;
+			}
+			.post-item:hover {
+				color: var(--terminal-signal);
+			}
+			.post-line {
+				position: relative;
+				flex: 1;
+				min-width: var(--space-5);
+				height: 1px;
+				background: var(--border-color);
+				transition: background-color var(--duration-fast) ease;
+				overflow: hidden;
+			}
+			.post-item:hover .post-line {
+				background: var(--terminal-signal-line);
+			}
+			.post-line::after {
+				content: "";
+				position: absolute;
+				inset: 0;
+				background: linear-gradient(
+					90deg,
+					transparent,
+					var(--color-paper) 46%,
+					var(--terminal-signal) 50%,
+					var(--color-paper) 54%,
+					transparent
+				);
+				opacity: 0;
+				transform: translate3d(-105%, 0, 0);
+				pointer-events: none;
+			}
+			.post-title {
+				font-size: 1.125rem;
+				line-height: var(--leading-ui);
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+				flex-shrink: 1;
+				min-width: 0;
+			}
+			.post-title-text {
+				display: block;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+				min-width: 0;
+				flex-shrink: 1;
+			}
+			.post-date {
+				color: var(--color-ink-muted);
+				font-family: var(--font-mono);
+				font-size: var(--text-caption);
+				font-weight: 500;
+				font-variant-numeric: tabular-nums;
+				letter-spacing: var(--tracking-label);
+				white-space: nowrap;
+				flex-shrink: 0;
+				transition: color var(--duration-fast) ease;
+			}
+			.post-item:hover .post-date {
+				color: var(--terminal-signal);
+			}
+
+			.otd-empty {
+				margin: 0;
+				padding: var(--space-10) var(--space-6);
+				border: 1px dashed var(--border);
+				color: var(--color-ink-muted);
+				font-family: var(--font-mono);
+				font-size: var(--text-small);
+				text-align: center;
+			}
+
+			@media (max-width: 720px) {
+				.otd-hero {
+					margin-bottom: var(--space-6);
+				}
+
+				.post-item {
+					padding: var(--space-3) var(--space-4);
+				}
+				.post-title {
+					font-size: var(--text-base);
+					line-height: 1.5;
+				}
+				.post-date {
+					font-size: var(--text-caption);
+				}
+			}
+
+			@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+				.post-item:hover .post-line::after {
+					animation: suiyan-post-line-scan 260ms ease-out both;
+				}
+			}
+
+			@keyframes suiyan-post-line-scan {
+				0% {
+					opacity: 0;
+					transform: translate3d(-105%, 0, 0);
+				}
+				18% {
+					opacity: 0.9;
+				}
+				100% {
+					opacity: 0;
+					transform: translate3d(105%, 0, 0);
+				}
+			}
+		</style>
+	</head>
+	<body data-motion-page="static">
+		<SiteShell>
+			<header class="page-heading otd-hero" data-motion-scene>
+				<p class="page-heading__eyebrow">
+					<span class="sr-only">ON THIS DAY / 那年今天</span>
+					<span aria-hidden="true" data-typewriter>ON THIS DAY / 那年今天</span>
+				</p>
+				<h1>
+					<span class="sr-only">那年今天</span>
+					<span aria-hidden="true" data-typewriter>那年今天</span>
+				</h1>
+				<p class="page-heading__description">
+					<span class="sr-only">看看往年的今天，博客里发表过哪些文章。</span>
+					<span aria-hidden="true" data-typewriter>看看往年的今天，博客里发表过哪些文章。</span>
+				</p>
+				<p class="otd-today" id="otd-today">
+					今天是 <strong id="otd-today-date">{new Date().getMonth() + 1} 月 {new Date().getDate()} 日</strong>（此行为构建日期占位，打开页面时自动显示当天日期）
+				</p>
+			</header>
+
+			<section data-motion-scene>
+				{/* 往年同一天的所有分组，默认隐藏，打开时由脚本显示当天那组 */}
+				{sortedKeys.map((key) => (
+					<div class="otd-group" data-day={key} hidden>
+						{groups.get(key)!.map(({ year, posts: yearPosts }) => (
+							<div>
+								<p class="otd-year">
+									{year} 年 <span class="otd-year-count">· {yearPosts.length} 篇</span>
+								</p>
+								<ul class="otd-list">
+									{yearPosts.map((post) => (
+										<li>
+											<a href={`/blog/${post.id}`} class="post-item">
+												<span class="post-title">
+													<span class="sr-only">
+														{post.title}，{formatDateMedium(post.time)}
+													</span>
+													<span class="post-title-text" aria-hidden="true">{post.title}</span>
+												</span>
+												<div class="post-line" aria-hidden="true"></div>
+												<time class="post-date" datetime={post.time} aria-hidden="true">
+													{formatDateMedium(post.time)}
+												</time>
+											</a>
+										</li>
+									))}
+								</ul>
+							</div>
+						))}
+					</div>
+				))}
+
+				<p class="otd-empty" id="otd-empty" hidden>
+					往年的今天，博主还没有发表过文章
+				</p>
+			</section>
+		</SiteShell>
+		<script>
+			// 打开页面时按当天日期显示对应分组
+			(() => {
+				const now = new Date();
+				const key = `${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+				const group = document.querySelector(`[data-day="${key}"]`);
+				const empty = document.getElementById('otd-empty');
+				const dateEl = document.getElementById('otd-today-date');
+
+				if (dateEl) {
+					dateEl.textContent = `${now.getMonth() + 1} 月 ${now.getDate()} 日`;
+				}
+
+				if (group) {
+					group.hidden = false;
+				} else if (empty) {
+					empty.hidden = false;
+				}
+			})();
+		</script>
+	</body>
+</html>
