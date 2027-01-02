@@ -17,16 +17,16 @@ const hasMoreTags = limit && tags.length > limit;
 	{showLabel && (
 		<span class="tag-label">
 			{typewriter ? (
-				<span data-typewriter data-typewriter-reserve>Tags:</span>
+				<span data-typewriter data-typewriter-reserve>tags:</span>
 			) : (
-				'Tags:'
+				'tags:'
 			)}
 		</span>
 	)}
 	<ul class="tags">
 		{displayTags.map((tag) => (
 			<li class="tag" data-motion-article-tag={typewriter || undefined}>
-				<a href={`/tags/${slugify(tag)}`} class="tag-link">
+				<a href={`/tags/${slugify(tag)}`} class="tag-link terminal-tag">
 					{typewriter ? (
 						<span data-typewriter data-typewriter-reserve>{tag}</span>
 					) : (
@@ -53,18 +53,18 @@ const hasMoreTags = limit && tags.length > limit;
 	}
 
 	.tag-label {
-		font-size: var(--text-small);
-		font-weight: 600;
-		color: var(--color-ink-muted);
-		margin-right: var(--space-1);
-		letter-spacing: var(--tracking-label);
+		color: var(--terminal-signal);
+		font-family: var(--font-mono);
+		font-size: var(--text-caption);
+		font-weight: 500;
+		line-height: 1;
 	}
 
 	.tags {
 		display: flex;
 		flex-wrap: wrap;
 		column-gap: var(--space-2);
-		row-gap: var(--space-1);
+		row-gap: var(--space-2);
 		list-style: none;
 		margin: 0;
 		padding: 0;
@@ -72,58 +72,6 @@ const hasMoreTags = limit && tags.length > limit;
 
 	.tag {
 		margin: 0;
-	}
-
-	.tag-link {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.3rem;
-		box-sizing: border-box;
-		min-height: 2rem;
-		padding: 0 0.85rem 0 0.55rem;
-		background: transparent;
-		color: var(--text-soft);
-		border: 1px solid var(--border);
-		border-radius: 6px;
-		font-size: var(--text-small);
-		font-weight: 500;
-		line-height: 1;
-		text-decoration: none;
-		text-decoration-color: transparent;
-		transition:
-			transform var(--duration-base) var(--ease-standard),
-			color var(--duration-fast) ease,
-			border-color var(--duration-fast) ease;
-	}
-
-	.tag-link::before {
-		content: "#";
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		width: 1rem;
-		height: 1rem;
-		flex: 0 0 1rem;
-		box-sizing: border-box;
-		margin-top: -1px;
-		background: transparent;
-		border: none;
-		color: var(--text-soft);
-		font-family: var(--font-mono);
-		font-size: 0.6875rem;
-		font-weight: 600;
-		line-height: 1;
-	}
-
-	.tag-link:hover {
-		background: transparent;
-		border-color: var(--hover-accent);
-		color: var(--hover-accent);
-		transform: scale(1.05);
-	}
-
-	.tag-link:hover::before {
-		color: var(--hover-accent);
 	}
 
 	.tag-link:focus-visible {
@@ -139,9 +87,10 @@ const hasMoreTags = limit && tags.length > limit;
 		padding: 0 0.85rem;
 		background: transparent;
 		border: 1px solid var(--border);
-		color: var(--text-muted);
-		border-radius: 6px;
-		font-size: var(--text-small);
+		color: var(--color-ink-muted);
+		border-radius: var(--radius-control);
+		font-family: var(--font-mono);
+		font-size: var(--text-caption);
 		font-style: italic;
 		line-height: 1;
 	}
@@ -149,27 +98,16 @@ const hasMoreTags = limit && tags.length > limit;
 	/* Responsive adjustments */
 	@media (max-width: 720px) {
 		.tag-list {
-			gap: var(--space-1);
+			gap: var(--space-2);
 		}
 		
 		.tags {
-			gap: var(--space-1);
+			gap: var(--space-2);
 		}
 		
 		.tag-link {
 			min-height: 2rem;
 			padding: 0 0.65rem 0 0.45rem;
-			font-size: var(--text-caption);
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.tag-link {
-			transition: color var(--duration-fast) ease;
-		}
-
-		.tag-link:hover {
-			transform: none;
 		}
 	}
 </style>

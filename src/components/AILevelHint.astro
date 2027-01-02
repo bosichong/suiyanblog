@@ -1,0 +1,43 @@
+---
+import { AI_LABEL_LEVELS } from '../consts';
+
+interface Props {
+	level?: number;
+}
+
+const { level = 0 } = Astro.props;
+
+const aiLevel = AI_LABEL_LEVELS.find((item) => item.level === level) || AI_LABEL_LEVELS[0];
+---
+
+<p class="ai-level-hint" data-ai-level={aiLevel.level}>
+	<span class="ai-level-hint__label">AI等级：</span><span class="ai-level-hint__name">{aiLevel.name}</span>
+	<span class="ai-level-hint__separator">·</span>
+	<span class="ai-level-hint__description">{aiLevel.description}</span>
+</p>
+
+<style>
+	.ai-level-hint {
+		margin: 0;
+		color: var(--color-ink-soft);
+		font-family: var(--font-mono);
+		font-size: var(--text-caption);
+		line-height: var(--leading-ui);
+		text-align: center;
+		text-indent: 0;
+		text-wrap: pretty;
+	}
+
+	.ai-level-hint__label {
+		color: var(--terminal-signal);
+	}
+
+	.ai-level-hint__name {
+		color: var(--color-ink);
+		font-weight: 600;
+	}
+
+	.ai-level-hint__separator {
+		color: var(--color-ink-muted);
+	}
+</style>

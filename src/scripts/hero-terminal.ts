@@ -1,4 +1,4 @@
-import { HOME_MESSAGE, SITE_AUTHOR } from '../consts';
+import { HOME_MESSAGE, TERMINAL_PROMPT } from '../consts';
 
 // 首页 hero 终端化循环：
 // 阶段 A：头像/标题/简介展示 3s → 数字故障闪动 → 淡出
@@ -60,7 +60,7 @@ function init() {
 		{
 			type: 'cmd',
 			segments: [
-				{ text: `${SITE_AUTHOR}:`, className: 'is-prompt' },
+				{ text: `${TERMINAL_PROMPT} `, className: 'is-prompt' },
 				{ text: 'cat', className: 'is-command-name' },
 				{ text: ' ' },
 				{ text: 'burn-after-reading.txt', className: 'is-file' },
@@ -73,7 +73,7 @@ function init() {
 		{
 			type: 'cmd',
 			segments: [
-				{ text: `${SITE_AUTHOR}:`, className: 'is-prompt' },
+				{ text: `${TERMINAL_PROMPT} `, className: 'is-prompt' },
 				{ text: 'rm -rf *', className: 'is-danger' },
 			],
 		},

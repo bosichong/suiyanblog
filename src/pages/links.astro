@@ -47,7 +47,7 @@ const getLinkAttributes = (link: FriendLink) =>
 				margin-bottom: 0;
 			}
 
-			/* 宽屏：两列卡片式网格 */
+			/* 宽屏：终端目录式双列网格 */
 			.link-list {
 				list-style: none;
 				padding: 0;
@@ -60,49 +60,56 @@ const getLinkAttributes = (link: FriendLink) =>
 			.link-list li {
 				display: flex;
 				min-width: 0;
-				border: 1px solid var(--border);
+				border: 1px solid var(--color-rule);
+				border-radius: var(--radius-control);
+				background: var(--color-paper);
 				transition:
 					border-color var(--duration-fast) ease,
 					background-color var(--duration-fast) ease;
 			}
 
 			.link-list li:hover {
-				border-color: var(--hover-accent);
-				background: var(--accent-soft);
+				border-color: var(--terminal-signal-line);
+				background: var(--color-paper-muted);
 			}
 
 			.link-list li:focus-within {
-				border-color: var(--accent);
-				background: var(--accent-soft);
+				border-color: var(--terminal-signal);
+				background: var(--color-paper-muted);
 			}
 
 			.link-list a {
 				display: flex;
 				flex: 1 1 auto;
 				align-items: center;
-				justify-content: space-between;
 				gap: var(--space-2);
 				padding: var(--space-3) var(--space-4);
-				color: var(--heading-color);
+				color: var(--color-ink);
+				font-family: var(--font-mono);
+				font-size: var(--text-small);
 				text-decoration: none;
 				transition: color var(--duration-fast) ease;
 			}
 
+			.link-list a::before {
+				content: "→";
+				flex: none;
+				color: var(--terminal-signal);
+				font-weight: 600;
+			}
+
 			.link-list a:hover {
-				color: var(--hover-accent);
+				color: var(--terminal-signal);
 			}
 
 			.site-name {
 				display: inline-flex;
 				align-items: center;
 				gap: var(--space-1);
+				flex: 1;
 				min-width: 0;
 				font-size: var(--text-small);
 				line-height: var(--leading-ui);
-			}
-
-			.site-name--female {
-				color: var(--color-female);
 			}
 
 			.site-title {
@@ -153,6 +160,7 @@ const getLinkAttributes = (link: FriendLink) =>
 				flex-wrap: wrap;
 				align-items: center;
 				gap: var(--space-1) var(--space-3);
+				font-family: var(--font-mono);
 				font-size: var(--text-caption);
 				line-height: var(--leading-ui);
 			}
@@ -166,13 +174,13 @@ const getLinkAttributes = (link: FriendLink) =>
 
 			.external-icon {
 				flex-shrink: 0;
-				color: var(--footer-text);
+				color: var(--color-ink-muted);
 				opacity: 0.6;
 				transition: color var(--duration-fast) ease, opacity var(--duration-fast) ease;
 			}
 
 			.link-list a:hover .external-icon {
-				color: var(--hover-accent);
+				color: var(--terminal-signal);
 				opacity: 1;
 			}
 
@@ -183,16 +191,27 @@ const getLinkAttributes = (link: FriendLink) =>
 				background: var(--border-color);
 			}
 
+			.divider::before {
+				display: none;
+			}
+
 			.link-notice {
 				margin-bottom: var(--space-12);
 				padding: var(--space-4) var(--space-5);
-				border: 1px dashed var(--border);
-				border-left: 3px solid var(--accent);
-				border-radius: var(--radius-square);
+				border: 1px solid var(--color-rule);
+				border-left: 3px solid var(--terminal-signal);
+				border-radius: var(--radius-control);
 				background: var(--color-paper-muted);
-				color: var(--color-ink-muted);
-				font-size: var(--text-small);
-				line-height: var(--leading-ui);
+				color: var(--color-ink-soft);
+				font-family: var(--font-mono);
+				font-size: var(--text-caption);
+				line-height: 1.7;
+			}
+
+			.link-notice p {
+				margin: 0;
+				text-align: left;
+				text-indent: 0;
 			}
 
 			/* 移动端 / 窄屏：恢复一行一个 */
@@ -206,22 +225,24 @@ const getLinkAttributes = (link: FriendLink) =>
 				.link-list li {
 					border: none;
 					border-bottom: 1px solid var(--border);
+					border-radius: 0;
+					background: transparent;
 					transition: none;
 				}
 
 				.link-list li:hover,
 				.link-list li:focus-within {
-					background: transparent;
+					background: var(--color-paper-muted);
 				}
 
 				.link-list a {
 					flex: 1 1 auto;
-					padding: var(--space-3) var(--space-1);
+					padding: var(--space-3) var(--space-2);
 					transition: color var(--duration-fast) ease;
 				}
 
 				.link-list a:hover {
-					color: var(--hover-accent);
+					color: var(--terminal-signal);
 				}
 			}
 		</style>
@@ -268,10 +289,7 @@ const getLinkAttributes = (link: FriendLink) =>
 											<span class="sr-only">
 												{link.site_name}{attributeSummary ? `（${attributeSummary}）` : ''}
 											</span>
-											<span
-												class:list={['site-name', { 'site-name--female': link.is_female }]}
-												aria-hidden="true"
-											>
+											<span class="site-name" aria-hidden="true">
 												<span
 													class="site-title"
 													data-glitch-text="micro"

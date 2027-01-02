@@ -43,9 +43,9 @@ const pageDescription = PROJECTS_PAGE_DESCRIPTION;
 			.project-card {
 				position: relative;
 				padding: var(--space-6);
-				background: var(--color-paper);
-				border: 1px solid var(--border);
-				border-radius: var(--radius-square);
+				background: color-mix(in srgb, var(--color-paper-muted) 45%, var(--color-paper));
+				border: 1px solid var(--color-rule);
+				border-radius: var(--radius-control);
 				transition:
 					border-color var(--duration-fast) ease,
 					background-color var(--duration-fast) ease;
@@ -53,38 +53,62 @@ const pageDescription = PROJECTS_PAGE_DESCRIPTION;
 			}
 
 			.project-card:hover {
-				border-color: var(--hover-accent);
-				background: color-mix(in srgb, var(--color-paper-muted) 48%, var(--color-paper));
+				border-color: var(--terminal-signal-line);
+				background: var(--color-paper-muted);
 			}
 
 			.project-card:focus-within {
-				border-color: var(--accent);
-				background: color-mix(in srgb, var(--color-paper-muted) 48%, var(--color-paper));
+				border-color: var(--terminal-signal);
+				background: var(--color-paper-muted);
 			}
 
 			.project-header {
 				display: flex;
-				align-items: center;
+				align-items: flex-start;
 				gap: var(--space-2);
 				margin-bottom: var(--space-2);
 			}
 
 			.project-header svg {
-				color: var(--accent);
+				flex: none;
+				margin-top: 1px;
+				color: var(--terminal-signal);
 			}
 
 			.project-name {
-				font-family: var(--font-display);
-				font-size: 1.125rem;
+				display: flex;
+				flex: 1;
+				flex-direction: column;
+				gap: 2px;
+				min-width: 0;
+				margin: 0;
+				font-family: var(--font-mono);
+				font-size: var(--text-base);
 				font-weight: 600;
+				line-height: var(--leading-ui);
 				color: var(--heading-color);
 			}
 
+			.project-path {
+				color: var(--terminal-signal);
+				font-size: var(--text-caption);
+				font-weight: 500;
+				line-height: 1.4;
+			}
+
+			.project-name-text {
+				min-width: 0;
+				overflow-wrap: anywhere;
+				word-break: break-word;
+			}
+
 			.project-desc {
-				color: var(--text-soft);
+				color: var(--color-ink-soft);
 				font-size: var(--text-small);
 				line-height: var(--leading-ui);
 				margin: 0 0 var(--space-4) 0;
+				text-align: left;
+				text-indent: 0;
 			}
 
 			.project-meta {
@@ -103,9 +127,14 @@ const pageDescription = PROJECTS_PAGE_DESCRIPTION;
 				display: inline-flex;
 				align-items: center;
 				gap: var(--space-1);
-				color: var(--text-muted);
+				color: var(--color-ink-muted);
+				font-family: var(--font-mono);
 				font-size: var(--text-caption);
 				flex-shrink: 0;
+			}
+
+			.meta-label svg {
+				color: var(--terminal-signal);
 			}
 
 			.meta-items {
@@ -124,10 +153,11 @@ const pageDescription = PROJECTS_PAGE_DESCRIPTION;
 				max-width: 100%;
 				padding: var(--space-1) var(--space-2);
 				background: transparent;
-				border: 1px solid var(--border);
+				border: 1px solid var(--color-rule);
 				border-radius: var(--radius-control);
+				font-family: var(--font-mono);
 				font-size: var(--text-caption);
-				color: var(--text-soft);
+				color: var(--color-ink-soft);
 				text-decoration-color: transparent;
 				overflow-wrap: anywhere;
 				transition:
@@ -138,16 +168,16 @@ const pageDescription = PROJECTS_PAGE_DESCRIPTION;
 
 			.repo-link:hover,
 			.demo-link:hover {
-				background: var(--accent-soft);
-				border-color: var(--hover-accent);
-				color: var(--hover-accent);
+				background: var(--terminal-signal-soft);
+				border-color: var(--terminal-signal-line);
+				color: var(--terminal-signal);
 			}
 
 			.repo-link:focus-visible,
 			.demo-link:focus-visible {
-				background: var(--accent-soft);
-				border-color: var(--accent);
-				color: var(--accent-dark);
+				background: var(--terminal-signal-soft);
+				border-color: var(--terminal-signal);
+				color: var(--terminal-signal);
 			}
 
 			@media (max-width: 720px) {
@@ -188,16 +218,17 @@ const pageDescription = PROJECTS_PAGE_DESCRIPTION;
 							<li class="project-card" data-motion-item data-motion-project-card>
 								<div class="project-header">
 									<Icon name="mdi:folder-open" width={20} height={20} aria-hidden="true" />
-									<span class="project-name">
-										<span class="sr-only">{project.name}</span>
+									<h3 class="project-name" aria-label={project.name}>
+										<span class="project-path" aria-hidden="true">~/projects/</span>
 										<span
+											class="project-name-text"
 											aria-hidden="true"
 											data-typewriter
 											data-glitch-text="micro"
 											data-glitch-on="hover"
 											data-glitch-chance="0.32"
 										>{project.name}</span>
-									</span>
+									</h3>
 								</div>
 								<p class="project-desc">{project.description}</p>
 

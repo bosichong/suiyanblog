@@ -774,6 +774,7 @@ html.is-page-transitioning main:has(.page-transition-screen) {
 
 .page-transition-prompt {
 	color: var(--terminal-signal);
+	margin-right: 1ch;
 }
 
 .page-transition-command {
@@ -787,10 +788,10 @@ html.is-page-transitioning main:has(.page-transition-screen) {
 .page-transition-progress {
 	position: relative;
 	width: min(420px, 70vw);
-	height: 4px;
+	height: 3px;
 	margin-top: 8px;
 	overflow: hidden;
-	border-radius: var(--radius-pill);
+	border-radius: 0;
 	background: var(--color-rule-soft);
 }
 
@@ -800,7 +801,7 @@ html.is-page-transitioning main:has(.page-transition-screen) {
 	width: 100%;
 	transform: scaleX(0);
 	transform-origin: left center;
-	background: linear-gradient(90deg, var(--terminal-signal-line), var(--terminal-signal));
+	background: var(--terminal-signal);
 	animation: page-transition-progress 1s linear forwards;
 }
 
@@ -822,6 +823,62 @@ html.is-page-transitioning main:has(.page-transition-screen) {
 	[data-glitch-text="rgb"].is-rgb-glitching::after {
 		display: none !important;
 	}
+}
+
+/* === 终端标签：文章页、标签索引与标签详情共用 === */
+.terminal-tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	box-sizing: border-box;
+	min-height: 2rem;
+	padding: 0 0.75rem 0 0.5rem;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-control);
+	background: transparent;
+	color: var(--color-ink-soft);
+	font-family: var(--font-mono);
+	font-size: var(--text-caption);
+	font-weight: 500;
+	line-height: 1;
+	text-decoration: none;
+	transition:
+		color var(--duration-fast) ease,
+		border-color var(--duration-fast) ease,
+		background-color var(--duration-fast) ease;
+}
+
+.terminal-tag::before {
+	content: "#";
+	color: var(--terminal-signal);
+	font-weight: 600;
+}
+
+.terminal-tag:hover {
+	border-color: var(--terminal-signal-line);
+	background: var(--terminal-signal-soft);
+	color: var(--color-ink);
+}
+
+.terminal-tag--static {
+	border-color: var(--terminal-signal-line);
+	color: var(--color-ink);
+	cursor: default;
+}
+
+.terminal-tag--static:hover {
+	border-color: var(--terminal-signal-line);
+	background: transparent;
+	color: var(--color-ink);
+}
+
+.terminal-tag__count {
+	color: var(--color-ink-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.terminal-tag:hover .terminal-tag__count {
+	color: var(--terminal-signal);
 }
 
 /* === Twikoo 评论区：终端绿交互配色 === */

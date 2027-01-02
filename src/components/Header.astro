@@ -1,5 +1,5 @@
 ---
-import { MENU_ITEMS } from '../consts';
+import { MENU_ITEMS, TERMINAL_IDENTITY } from '../consts';
 import HeaderLink from './HeaderLink.astro';
 import { Icon } from 'astro-icon/components';
 
@@ -16,10 +16,10 @@ const displayPathMobile = pathSegments.length > 0 ? `~/${pathSegments[pathSegmen
 	<div class="titlebar">
 		<span class="titlebar-plus" aria-hidden="true"></span>
 		<span class="window-title">
-			<span class="window-title-text"><span class="window-title-user">suiyan@suiyan</span>: {displayPath}</span>
+			<span class="window-title-text"><span class="window-title-user">{TERMINAL_IDENTITY}</span>: {displayPath}</span>
 		</span>
 		<span class="window-title window-title-mobile">
-			<span class="window-title-text"><span class="window-title-user">suiyan@suiyan</span>: {displayPathMobile}</span>
+			<span class="window-title-text"><span class="window-title-user">{TERMINAL_IDENTITY}</span>: {displayPathMobile}</span>
 		</span>
 		<nav class="titlebar-nav" aria-label="主导航">
 			{MENU_ITEMS.map((item) => (

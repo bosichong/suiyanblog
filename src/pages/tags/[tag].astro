@@ -62,39 +62,7 @@ const { posts, tagName } = Astro.props;
 				width: var(--content-width);
 			}
 			.tag-badge {
-				display: inline-flex;
-				align-items: center;
-				gap: 0.35rem;
-				box-sizing: border-box;
-				min-height: 2rem;
-				padding: 0 0.9rem 0 0.55rem;
-				background: transparent;
-				color: var(--text-soft);
-				border: 1px solid var(--border);
-				border-radius: 6px;
-				font-size: var(--text-small);
-				font-weight: 500;
-				line-height: 1;
 				margin: var(--space-4) 0;
-			}
-			.tag-badge::before {
-				content: "#";
-				display: inline-flex;
-				align-items: center;
-				justify-content: center;
-				width: 1rem;
-				height: 1rem;
-				flex: 0 0 1rem;
-				box-sizing: border-box;
-				margin-top: -1px;
-				background: transparent;
-				border: 1px solid var(--border);
-				border-radius: 2px;
-				color: var(--text-soft);
-				font-family: var(--font-mono);
-				font-size: 0.6875rem;
-				font-weight: 600;
-				line-height: 1;
 			}
 
 			.post-item {
@@ -107,7 +75,7 @@ const { posts, tagName } = Astro.props;
 				transition: color var(--duration-fast) ease;
 			}
 			.post-item:hover {
-				color: var(--hover-accent);
+				color: var(--terminal-signal);
 			}
 			.post-line {
 				position: relative;
@@ -119,7 +87,7 @@ const { posts, tagName } = Astro.props;
 				overflow: hidden;
 			}
 			.post-item:hover .post-line {
-				background: var(--hover-accent);
+				background: var(--terminal-signal-line);
 			}
 			.post-line::after {
 				content: "";
@@ -129,7 +97,7 @@ const { posts, tagName } = Astro.props;
 					90deg,
 					transparent,
 					var(--color-paper) 46%,
-					var(--glitch-cyan) 50%,
+					var(--terminal-signal) 50%,
 					var(--color-paper) 54%,
 					transparent
 				);
@@ -155,8 +123,9 @@ const { posts, tagName } = Astro.props;
 				flex-shrink: 1;
 			}
 			.post-date {
-				color: var(--text-muted);
-				font-size: var(--text-small);
+				color: var(--color-ink-muted);
+				font-family: var(--font-mono);
+				font-size: var(--text-caption);
 				font-weight: 500;
 				font-variant-numeric: tabular-nums;
 				letter-spacing: var(--tracking-label);
@@ -165,7 +134,7 @@ const { posts, tagName } = Astro.props;
 				transition: color var(--duration-fast) ease;
 			}
 			.post-item:hover .post-date {
-				color: var(--hover-accent);
+				color: var(--terminal-signal);
 			}
 			.posts-separator {
 				border: none;
@@ -176,25 +145,20 @@ const { posts, tagName } = Astro.props;
 				display: block;
 				margin-top: var(--space-6);
 				text-align: center;
-				color: var(--accent);
+				color: var(--terminal-signal);
 				text-decoration-color: transparent;
-				font-size: var(--text-small);
-				letter-spacing: var(--tracking-label);
+				font-family: var(--font-mono);
+				font-size: var(--text-caption);
 				transition:
 					color var(--duration-fast) ease,
 					text-decoration-color var(--duration-fast) ease;
 			}
 			.more-tags:hover {
-				color: var(--hover-accent);
+				color: var(--color-ink);
 				text-decoration-color: currentColor;
 			}
 
 			@media (max-width: 720px) {
-				.tag-badge {
-					min-height: 2rem;
-					padding: 0 0.65rem 0 0.45rem;
-					font-size: var(--text-caption);
-				}
 				.post-title {
 					font-size: var(--text-base);
 					line-height: 1.5;
@@ -246,7 +210,7 @@ const { posts, tagName } = Astro.props;
 						<span class="sr-only">标签</span>
 						<span aria-hidden="true" data-typewriter>标签</span>
 					</h1>
-					<div class="tag-badge">{tagName}</div>
+					<div class="tag-badge terminal-tag terminal-tag--static">{tagName}</div>
 					<p class="subtitle page-heading__description">
 						<span class="sr-only">找到 {posts.length} 篇文章</span>
 						<span aria-hidden="true" data-typewriter>找到 {posts.length} 篇文章</span>

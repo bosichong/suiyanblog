@@ -30,21 +30,25 @@ const { runningDays, postCount, totalCharacters } = calculateBlogStats(
 				align-items: baseline;
 				gap: var(--space-2) var(--space-4);
 				margin-bottom: var(--space-8);
-				padding-bottom: var(--space-4);
-				border-bottom: 1px solid var(--border-soft);
-				color: var(--color-ink-muted);
-				font-size: var(--text-small);
+				padding: var(--space-3) var(--space-4);
+				border: 1px solid var(--color-rule);
+				border-left: 3px solid var(--terminal-signal);
+				border-radius: var(--radius-control);
+				background: var(--color-paper-muted);
+				color: var(--color-ink-soft);
+				font-family: var(--font-mono);
+				font-size: var(--text-caption);
 				font-variant-numeric: tabular-nums;
-				line-height: var(--leading-ui);
+				line-height: 1.7;
 				text-align: left;
 				text-indent: 0;
 			}
 
 			.sponsor-summary-name {
-				color: var(--color-ink);
-				font-family: var(--font-display);
-				font-size: var(--text-lead);
-				letter-spacing: var(--tracking-label);
+				color: var(--terminal-signal);
+				font-family: var(--font-mono);
+				font-size: var(--text-small);
+				letter-spacing: 0.02em;
 			}
 
 			.sponsor-summary strong {
@@ -54,9 +58,10 @@ const { runningDays, postCount, totalCharacters } = calculateBlogStats(
 			
 			.sponsor-intro {
 				background: var(--color-paper-muted);
-				border: 1px solid var(--border);
+				border: 1px solid var(--color-rule);
+				border-left: 3px solid var(--terminal-signal);
 				padding: var(--space-8);
-				border-radius: var(--radius-square);
+				border-radius: var(--radius-control);
 				margin: var(--space-8) 0;
 				white-space: pre-line;
 				line-height: var(--leading-body);
@@ -64,8 +69,8 @@ const { runningDays, postCount, totalCharacters } = calculateBlogStats(
 			
 			.sponsor-code {
 				margin: var(--space-8) 0;
-				border: 1px solid var(--border);
-				border-radius: var(--radius-square);
+				border: 1px solid var(--color-rule);
+				border-radius: var(--radius-control);
 				background: var(--color-paper-muted);
 				overflow: hidden;
 				transition:
@@ -74,12 +79,12 @@ const { runningDays, postCount, totalCharacters } = calculateBlogStats(
 			}
 
 			.sponsor-code:hover {
-				border-color: var(--hover-accent);
+				border-color: var(--terminal-signal-line);
 				background: var(--color-paper);
 			}
 
 			.sponsor-code[open] {
-				border-color: var(--color-accent);
+				border-color: var(--terminal-signal);
 				background: var(--color-paper);
 			}
 
@@ -88,11 +93,12 @@ const { runningDays, postCount, totalCharacters } = calculateBlogStats(
 				align-items: center;
 				justify-content: space-between;
 				gap: var(--space-4);
-				padding: var(--space-5) var(--space-6);
+				padding: var(--space-4) var(--space-5);
 				color: var(--color-ink);
 				cursor: pointer;
 				list-style: none;
 				user-select: none;
+				background: var(--color-paper-muted);
 			}
 
 			.sponsor-code summary::-webkit-details-marker {
@@ -105,18 +111,16 @@ const { runningDays, postCount, totalCharacters } = calculateBlogStats(
 			}
 
 			.sponsor-code summary::after {
-				content: "+";
+				content: "[+]";
 				flex: none;
-				color: var(--color-accent);
+				color: var(--terminal-signal);
 				font-family: var(--font-mono);
-				font-size: var(--text-lead);
+				font-size: var(--text-caption);
 				line-height: 1;
-				transition: transform var(--duration-base) var(--ease-standard);
 			}
 
 			.sponsor-code[open] summary::after {
-				content: "−";
-				transform: rotate(180deg);
+				content: "[-]";
 			}
 
 			.sponsor-code-copy {
@@ -127,15 +131,15 @@ const { runningDays, postCount, totalCharacters } = calculateBlogStats(
 			}
 
 			.sponsor-code-title {
-				font-family: var(--font-display);
-				font-size: var(--text-h3);
+				font-family: var(--font-mono);
+				font-size: var(--text-small);
 				font-weight: 600;
 				line-height: var(--leading-heading);
 			}
 
 			.sponsor-code-hint {
 				color: var(--color-ink-muted);
-				font-size: var(--text-small);
+				font-size: var(--text-caption);
 				line-height: var(--leading-ui);
 			}
 
@@ -144,7 +148,7 @@ const { runningDays, postCount, totalCharacters } = calculateBlogStats(
 				justify-items: center;
 				gap: var(--space-4);
 				padding: var(--space-6) var(--space-6) var(--space-8);
-				border-top: 1px solid var(--border-soft);
+				border-top: 1px solid var(--color-rule-soft);
 				text-align: center;
 			}
 
@@ -169,6 +173,8 @@ const { runningDays, postCount, totalCharacters } = calculateBlogStats(
 				color: var(--color-ink-muted);
 				font-size: var(--text-small);
 				line-height: var(--leading-body);
+				text-align: center;
+				text-indent: 0;
 			}
 
 			@keyframes sponsor-code-reveal {
@@ -214,7 +220,22 @@ const { runningDays, postCount, totalCharacters } = calculateBlogStats(
 			
 			.sponsor-records th {
 				background: var(--color-paper-muted);
+				color: var(--color-ink-soft);
+				font-family: var(--font-mono);
+				font-size: var(--text-caption);
 				font-weight: 600;
+			}
+
+			.sponsor-records td:nth-child(2) {
+				color: var(--terminal-signal);
+				font-family: var(--font-mono);
+				font-weight: 600;
+			}
+
+			.sponsor-records td:nth-child(3) {
+				color: var(--color-ink-muted);
+				font-family: var(--font-mono);
+				white-space: nowrap;
 			}
 			
 			.sponsor-records tr:hover {
@@ -225,6 +246,8 @@ const { runningDays, postCount, totalCharacters } = calculateBlogStats(
 				text-align: center;
 				padding: var(--space-8);
 				color: var(--color-ink-muted);
+				font-family: var(--font-mono);
+				font-size: var(--text-caption);
 			}
 
 			@media (max-width: 640px) {
@@ -340,14 +363,12 @@ const { runningDays, postCount, totalCharacters } = calculateBlogStats(
 			}
 
 			const CONFETTI_COLORS = [
-				'#e3e6e8',
-				'#c6ccd1',
-				'#a2a9ae',
-				'#6b7278',
-				'#282d31',
+				'#30d158',
 				'#3ecf8e',
-				'#ff5f56',
-				'#e8b339',
+				'#cfd5d9',
+				'#98a0a6',
+				'#767d83',
+				'#3a3a3c',
 			];
 			const CONFETTI_DURATION = 3300;
 			const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');

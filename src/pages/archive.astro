@@ -75,13 +75,35 @@ const lastUpdated = stats.latestPostDate ?? new Date();
 				text-indent: 0;
 			}
 
-			.archive-summary {
-				margin: 0;
+			.archive-header .archive-summary {
+				margin: var(--space-4) 0 0;
+				padding: var(--space-3) var(--space-4);
+				border: 1px solid var(--color-rule);
+				border-left: 3px solid var(--terminal-signal);
+				border-radius: var(--radius-control);
+				background: var(--color-paper-muted);
+				color: var(--color-ink-soft);
+				font-family: var(--font-mono);
+				font-size: var(--text-caption);
+				line-height: 1.7;
 			}
 
-			.archive-dates {
+			.archive-summary::before {
+				content: "# ";
+				color: var(--terminal-signal);
+			}
+
+			.archive-summary strong {
+				color: var(--terminal-signal);
+				font-weight: 600;
+			}
+
+			.archive-header .archive-dates {
 				margin-top: var(--space-4);
 				margin-bottom: var(--space-6);
+				color: var(--color-ink-muted);
+				font-family: var(--font-mono);
+				font-size: var(--text-caption);
 			}
 
 			.archive-years {
@@ -101,10 +123,10 @@ const lastUpdated = stats.latestPostDate ?? new Date();
 				border: none;
 				border-bottom: 2px solid transparent;
 				background: transparent;
-				color: var(--text-muted);
-				font-family: var(--font-display);
-				font-size: var(--text-h4);
-				font-weight: 600;
+				color: var(--color-ink-muted);
+				font-family: var(--font-mono);
+				font-size: var(--text-small);
+				font-weight: 500;
 				cursor: pointer;
 				white-space: nowrap;
 				transition:
@@ -113,12 +135,12 @@ const lastUpdated = stats.latestPostDate ?? new Date();
 			}
 
 			.archive-year-tab:hover {
-				color: var(--hover-accent);
+				color: var(--color-ink);
 			}
 
 			.archive-year-tab[aria-selected='true'] {
-				color: var(--accent-dark);
-				border-bottom-color: var(--accent);
+				color: var(--terminal-signal);
+				border-bottom-color: var(--terminal-signal);
 			}
 
 			.archive-year-tab:focus-visible {
@@ -130,20 +152,21 @@ const lastUpdated = stats.latestPostDate ?? new Date();
 				font-family: var(--font-mono);
 				font-size: var(--text-caption);
 				font-weight: 500;
-				color: var(--footer-text);
+				color: var(--color-ink-muted);
 				transition: color var(--duration-fast) ease;
 			}
 
 			.archive-year-tab[aria-selected='true'] .archive-year-count {
-				color: var(--accent);
+				color: var(--terminal-signal);
 			}
 
 			.archive-empty {
 				margin: 0;
 				padding: var(--space-10) var(--space-6);
 				border: 1px dashed var(--border);
-				color: var(--text-muted);
-				font-size: var(--text-body);
+				color: var(--color-ink-muted);
+				font-family: var(--font-mono);
+				font-size: var(--text-small);
 				text-align: center;
 			}
 
@@ -155,23 +178,27 @@ const lastUpdated = stats.latestPostDate ?? new Date();
 			}
 
 			.archive-metric {
-				padding: var(--space-3);
-				background: var(--color-paper);
-				border: 1px solid var(--border-soft);
+				padding: var(--space-3) var(--space-4);
+				background: var(--color-paper-muted);
+				border: 1px solid var(--color-rule);
+				border-left: 2px solid var(--terminal-signal-line);
+				border-radius: var(--radius-control);
 			}
 
 			.archive-metric dt {
 				margin-bottom: var(--space-1);
 				color: var(--color-ink-muted);
-				font-size: var(--text-caption);
+				font-family: var(--font-mono);
+				font-size: 0.6875rem;
+				letter-spacing: 0.03em;
 				line-height: var(--leading-ui);
 			}
 
 			.archive-metric dd {
 				margin: 0;
 				color: var(--color-ink);
-				font-family: var(--font-display);
-				font-size: var(--text-lead);
+				font-family: var(--font-mono);
+				font-size: var(--text-base);
 				font-variant-numeric: tabular-nums;
 				line-height: var(--leading-tight);
 			}
@@ -179,32 +206,40 @@ const lastUpdated = stats.latestPostDate ?? new Date();
 			details {
 				margin-bottom: var(--space-8);
 				background: transparent;
-				border: 1px solid var(--border);
-				border-radius: var(--radius-square);
+				border: 1px solid var(--color-rule);
+				border-radius: var(--radius-control);
 				overflow: hidden;
 				transition: border-color var(--duration-fast) ease;
 			}
 
 			details:hover {
-				border-color: var(--hover-accent);
+				border-color: var(--terminal-signal-line);
 			}
 
 			details[open] {
-				border-color: var(--accent);
+				border-color: var(--terminal-signal);
 			}
 
 			summary {
-				padding: var(--space-5) var(--space-8);
+				padding: var(--space-4) var(--space-5);
 				cursor: pointer;
-				font-family: var(--font-display);
-				font-size: var(--text-h3);
-				font-weight: 600;
-				color: var(--heading-color);
+				background: var(--color-paper-muted);
+				font-family: var(--font-mono);
+				font-size: var(--text-small);
+				font-weight: 500;
+				color: var(--color-ink-soft);
 				user-select: none;
-				transition: background-color var(--duration-fast) ease;
+				transition:
+					background-color var(--duration-fast) ease,
+					color var(--duration-fast) ease;
 				display: flex;
 				justify-content: space-between;
 				align-items: center;
+			}
+
+			summary:hover {
+				background: color-mix(in srgb, var(--color-paper-muted) 65%, var(--color-paper));
+				color: var(--color-ink);
 			}
 
 			summary:focus-visible {
@@ -217,16 +252,14 @@ const lastUpdated = stats.latestPostDate ?? new Date();
 			}
 			
 			summary::after {
-				content: '+';
-				color: var(--accent);
+				content: '[+]';
+				color: var(--terminal-signal);
 				font-family: var(--font-mono);
-				font-size: var(--text-base);
-				transition: transform var(--duration-base) var(--ease-standard);
+				font-size: var(--text-caption);
 			}
 			
 			details[open] summary::after {
-				content: '-';
-				transform: rotate(180deg);
+				content: '[-]';
 				animation: suiyan-archive-toggle 140ms steps(2, end);
 			}
 			
@@ -234,13 +267,13 @@ const lastUpdated = stats.latestPostDate ?? new Date();
 				display: flex;
 				align-items: center;
 				gap: var(--space-3);
-				padding: var(--space-3) var(--space-8);
+				padding: var(--space-3) var(--space-5);
 				text-decoration: none;
 				color: var(--text-color);
 				transition: color var(--duration-fast) ease;
 			}
 			.post-item:hover {
-				color: var(--hover-accent);
+				color: var(--terminal-signal);
 			}
 			.post-line {
 				position: relative;
@@ -252,7 +285,7 @@ const lastUpdated = stats.latestPostDate ?? new Date();
 				overflow: hidden;
 			}
 			.post-item:hover .post-line {
-				background: var(--hover-accent);
+				background: var(--terminal-signal-line);
 			}
 			.post-line::after {
 				content: "";
@@ -262,7 +295,7 @@ const lastUpdated = stats.latestPostDate ?? new Date();
 					90deg,
 					transparent,
 					var(--color-paper) 46%,
-					var(--glitch-cyan) 50%,
+					var(--terminal-signal) 50%,
 					var(--color-paper) 54%,
 					transparent
 				);
@@ -288,8 +321,9 @@ const lastUpdated = stats.latestPostDate ?? new Date();
 				flex-shrink: 1;
 			}
 			.post-date {
-				color: var(--text-muted);
-				font-size: var(--text-small);
+				color: var(--color-ink-muted);
+				font-family: var(--font-mono);
+				font-size: var(--text-caption);
 				font-weight: 500;
 				font-variant-numeric: tabular-nums;
 				letter-spacing: var(--tracking-label);
@@ -298,7 +332,7 @@ const lastUpdated = stats.latestPostDate ?? new Date();
 				transition: color var(--duration-fast) ease;
 			}
 			.post-item:hover .post-date {
-				color: var(--hover-accent);
+				color: var(--terminal-signal);
 			}
 			
 			.month-badge {
@@ -306,9 +340,9 @@ const lastUpdated = stats.latestPostDate ?? new Date();
 				align-items: center;
 				justify-content: center;
 				padding: var(--space-1) var(--space-2);
-				background: transparent;
-				color: var(--accent-dark);
-				border: 1px solid var(--border);
+				background: var(--terminal-signal-soft);
+				color: var(--terminal-signal);
+				border: 1px solid var(--terminal-signal-line);
 				border-radius: var(--radius-control);
 				font-family: var(--font-mono);
 				font-size: var(--text-small);
@@ -320,8 +354,9 @@ const lastUpdated = stats.latestPostDate ?? new Date();
 
 
 			.post-count {
-				color: var(--footer-text);
-				font-size: var(--text-small);
+				color: var(--color-ink-muted);
+				font-family: var(--font-mono);
+				font-size: var(--text-caption);
 				font-weight: 500;
 			}
 
@@ -342,11 +377,9 @@ const lastUpdated = stats.latestPostDate ?? new Date();
 			@keyframes suiyan-archive-toggle {
 				0% {
 					opacity: 0.35;
-					transform: translate3d(-1px, -2px, 0) rotate(150deg);
 				}
 				100% {
 					opacity: 1;
-					transform: translate3d(0, 0, 0) rotate(180deg);
 				}
 			}
 
@@ -370,16 +403,15 @@ const lastUpdated = stats.latestPostDate ?? new Date();
 
 				.archive-year-tab {
 					padding: var(--space-2) var(--space-3);
-					font-size: var(--text-base);
+					font-size: var(--text-caption);
 				}
 				
 				summary {
-					font-size: var(--text-lead);
-					padding: var(--space-4) var(--space-5);
+					padding: var(--space-3) var(--space-4);
 				}
 				
 				.post-item {
-					padding: var(--space-3) var(--space-5);
+					padding: var(--space-3) var(--space-4);
 				}
 				.post-title {
 					font-size: var(--text-base);

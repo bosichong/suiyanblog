@@ -32,6 +32,7 @@ export const ABOUT_CONFIG = {
 		links: [
 			{ href: '/draw', label: '画板' },
 			{ href: '/console', label: '控制台' },
+			{ href: '/projects', label: '源代码' },
 			{ href: '/matrix/index.html', label: 'Matrix' },
 			{ href: '/archive', label: '文章归档' },
 			{ href: '/tags', label: '标签' },

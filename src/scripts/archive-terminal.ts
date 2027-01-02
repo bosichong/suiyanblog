@@ -5,6 +5,7 @@ import {
 	type ArchiveTerminalStats,
 	type TerminalSiteConfig,
 } from '../utils/archiveTerminal';
+import { TERMINAL_IDENTITY } from '../consts';
 
 const root = document.querySelector<HTMLElement>('[data-archive-terminal]');
 const scroll = document.querySelector<HTMLElement>('[data-term-scroll]');
@@ -967,7 +968,7 @@ if (
 		const header = document.createElement('div');
 		const user = document.createElement('span');
 		user.className = 'term-neofetch-key';
-		user.textContent = 'suiyan@archive';
+		user.textContent = TERMINAL_IDENTITY;
 		header.append(user);
 		info.append(header);
 		const sep = document.createElement('div');

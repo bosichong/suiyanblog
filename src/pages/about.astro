@@ -8,6 +8,7 @@ import {
 	SITE_AUTHOR,
 	SPONSOR_CONFIG,
 	ABOUT_CONFIG,
+	TERMINAL_PROMPT,
 } from '../consts';
 
 const { aboutMe, now, more } = ABOUT_CONFIG;
@@ -40,7 +41,7 @@ const { aboutMe, now, more } = ABOUT_CONFIG;
 			}
 
 			/* 正文段落样式，不影响 .page-heading 的标题区 */
-			article p:not(.page-heading__eyebrow):not(.page-heading__description) {
+			article p:not(.page-heading__eyebrow):not(.page-heading__description):not(.system-info__command) {
 				line-height: var(--leading-body);
 				margin-bottom: var(--space-4);
 				color: var(--text-color);
@@ -63,10 +64,11 @@ const { aboutMe, now, more } = ABOUT_CONFIG;
 				margin: var(--space-6) 0 var(--space-3);
 				padding-left: var(--space-3);
 				border-left: 2px solid var(--terminal-signal);
-				color: var(--color-accent-strong);
-				font-family: var(--font-display);
-				font-size: var(--text-lead);
+				color: var(--color-ink);
+				font-family: var(--font-mono);
+				font-size: var(--text-small);
 				font-weight: 600;
+				letter-spacing: 0.02em;
 				line-height: var(--leading-heading);
 			}
 
@@ -111,6 +113,44 @@ const { aboutMe, now, more } = ABOUT_CONFIG;
 				border-radius: var(--radius-control);
 				font-family: var(--font-mono);
 				font-size: 0.9em;
+			}
+
+			.system-info__command {
+				margin: 0 0 var(--space-3);
+				color: var(--color-ink);
+				font-family: var(--font-mono);
+				font-size: var(--text-caption);
+				line-height: 1.7;
+				text-align: left;
+				text-indent: 0;
+			}
+
+			.system-info__command span {
+				color: var(--terminal-signal);
+			}
+
+			.system-info {
+				display: grid;
+				gap: var(--space-1);
+				margin: 0;
+				padding: 0;
+				list-style: none;
+				font-family: var(--font-mono);
+				font-size: var(--text-caption);
+				line-height: 1.7;
+			}
+
+			.system-info li {
+				display: grid;
+				grid-template-columns: 5rem minmax(0, 1fr);
+				gap: var(--space-3);
+				margin: 0;
+				color: var(--color-ink-soft);
+			}
+
+			.system-info strong {
+				color: var(--terminal-signal);
+				font-weight: 500;
 			}
 
 			@media (max-width: 720px) {
@@ -256,12 +296,13 @@ const { aboutMe, now, more } = ABOUT_CONFIG;
 						<li><a href="https://www.clashverge.dev/" target="_blank" rel="noopener noreferrer">Clash Verge</a> — 基于 Clash 内核的跨平台代理客户端。</li>
 					</ul>
 					<h3 class="tool-group__title">设备</h3>
-					<ul>
-						<li><strong>系统</strong>：Ubuntu 24.04.5 LTS</li>
-						<li><strong>CPU</strong>：Intel Xeon E5-2670 v2 @ 2.50GHz × 2（共 40 线程）</li>
-						<li><strong>内存</strong>：62 GiB</li>
-						<li><strong>磁盘</strong>：468 GB（已用 61%）</li>
-						<li><strong>Docker</strong>：运行中（当前容器：dpanel）</li>
+					<p class="system-info__command"><span>{TERMINAL_PROMPT}</span> neofetch</p>
+					<ul class="system-info">
+						<li><strong>系统</strong><span>Ubuntu 24.04.5 LTS</span></li>
+						<li><strong>CPU</strong><span>Intel Xeon E5-2670 v2 @ 2.50GHz × 2（共 40 线程）</span></li>
+						<li><strong>内存</strong><span>62 GiB</span></li>
+						<li><strong>磁盘</strong><span>468 GB（已用 61%）</span></li>
+						<li><strong>Docker</strong><span>运行中（当前容器：dpanel）</span></li>
 					</ul>
 				</section>
 

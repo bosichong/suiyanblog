@@ -11,6 +11,15 @@ import { getPublishedBlogPosts } from '../../utils/posts';
 const posts = (await getPublishedBlogPosts()).sort(
 	(a, b) => new Date(b.data.time).valueOf() - new Date(a.data.time).valueOf(),
 );
+
+const formatPostPath = (time: Date | string) => {
+	const date = new Date(time);
+	return [
+		date.getFullYear(),
+		String(date.getMonth() + 1).padStart(2, '0'),
+		String(date.getDate()).padStart(2, '0'),
+	].join('/');
+};
 ---
 
 <!doctype html>
@@ -27,17 +36,17 @@ const posts = (await getPublishedBlogPosts()).sort(
 			.tags-link {
 				display: inline-block;
 				margin-top: var(--space-4);
-				color: var(--accent);
+				color: var(--terminal-signal);
 				text-decoration-color: transparent;
-				font-size: var(--text-small);
+				font-family: var(--font-mono);
+				font-size: var(--text-caption);
 				font-weight: 500;
-				letter-spacing: var(--tracking-label);
 				transition:
 					color var(--duration-fast) ease,
 					text-decoration-color var(--duration-fast) ease;
 			}
 			.tags-link:hover {
-				color: var(--hover-accent);
+				color: var(--color-ink);
 				text-decoration-color: currentColor;
 			}
 			ul {
@@ -51,13 +60,13 @@ const posts = (await getPublishedBlogPosts()).sort(
 			ul li {
 				width: 100%;
 				background: var(--color-paper-muted);
-				border: 1px solid var(--border);
-				border-radius: var(--radius-square);
+				border: 1px solid var(--color-rule);
+				border-radius: var(--radius-control);
 				overflow: hidden;
 				transition: border-color var(--duration-fast) ease;
 			}
 			ul li:hover {
-				border-color: var(--hover-accent);
+				border-color: var(--terminal-signal-line);
 			}
 			ul li * {
 				text-decoration: none;
@@ -74,45 +83,41 @@ const posts = (await getPublishedBlogPosts()).sort(
 				color: inherit;
 				position: relative;
 				overflow: hidden;
-			}
-			.card-image-link::after {
-				content: "";
-				position: absolute;
-				top: 0;
-				bottom: 0;
-				left: -28%;
-				width: 24%;
-				background: linear-gradient(
-					90deg,
-					transparent,
-					color-mix(in srgb, var(--color-paper) 72%, transparent),
-					transparent
-				);
-				opacity: 0;
-				transform: skewX(-12deg);
-				pointer-events: none;
+				background: var(--color-paper);
+				border-bottom: 1px solid var(--color-rule);
 			}
 			.card-text-link {
 				display: block;
 				color: inherit;
 			}
 			.card-text-link:hover .title {
-				color: var(--hover-accent);
+				color: var(--terminal-signal);
 			}
 			.card-text-link:hover .description {
-				opacity: 1;
+				color: var(--color-ink);
 			}
 			.post-content {
-				padding: var(--space-8);
+				padding: var(--space-6);
+			}
+			.post-path {
+				margin-bottom: var(--space-2);
+				color: var(--color-ink-muted);
+				font-family: var(--font-mono);
+				font-size: 0.6875rem;
+				line-height: 1.4;
+			}
+			.post-path__prompt {
+				color: var(--terminal-signal);
 			}
 			.post-meta {
 				display: flex;
 				align-items: center;
-				gap: var(--space-5);
-				margin-bottom: var(--space-3);
-				font-size: var(--text-small);
+				gap: var(--space-4);
+				margin-bottom: var(--space-2);
+				font-family: var(--font-mono);
+				font-size: var(--text-caption);
 				line-height: var(--leading-ui);
-				color: var(--footer-text);
+				color: var(--color-ink-muted);
 				font-weight: 500;
 			}
 			.meta-item {
@@ -122,7 +127,7 @@ const posts = (await getPublishedBlogPosts()).sort(
 				font-variant-numeric: tabular-nums;
 			}
 			.meta-item svg {
-				color: var(--accent);
+				color: var(--color-ink-muted);
 				flex-shrink: 0;
 			}
 			.title {
@@ -131,21 +136,22 @@ const posts = (await getPublishedBlogPosts()).sort(
 				line-height: var(--leading-heading);
 				font-size: var(--text-h2);
 				font-weight: 600;
-				margin-bottom: var(--space-3);
+				margin-bottom: var(--space-2);
 				overflow: hidden;
 				text-overflow: ellipsis;
 				white-space: nowrap;
 			}
 			.description {
 				margin: 0;
-				color: var(--text-color);
-				line-height: var(--leading-ui);
-				font-size: 1.0625rem;
-				opacity: 0.9;
+				color: var(--color-ink-soft);
+				font-size: var(--text-base);
+				line-height: 1.75;
+				text-align: left;
+				text-indent: 0;
 			}
 			.post-content hr {
 				height: 1px;
-				margin: var(--space-5) 0;
+				margin: var(--space-4) 0;
 				background: var(--border-soft);
 			}
 			.post-content hr::before {
@@ -157,7 +163,7 @@ const posts = (await getPublishedBlogPosts()).sort(
 					gap: var(--space-6);
 				}
 				.post-content {
-					padding: var(--space-6);
+					padding: var(--space-5);
 				}
 				.title {
 					font-size: var(--text-h3);
@@ -186,42 +192,6 @@ const posts = (await getPublishedBlogPosts()).sort(
 				}
 			}
 
-			@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-				ul li:hover .card-image-link::after,
-				.card-image-link:focus-visible::after {
-					animation: suiyan-blog-image-scan 420ms ease-out both;
-				}
-				ul li:hover .card-image-link img,
-				.card-image-link:focus-visible img {
-					transform: scale(1.008);
-				}
-				.card-image-link img {
-					transition: transform 420ms var(--ease-standard);
-				}
-			}
-
-			@keyframes suiyan-blog-image-scan {
-				0% {
-					opacity: 0;
-					transform: translate3d(0, 0, 0) skewX(-12deg);
-				}
-				18% {
-					opacity: 0.82;
-				}
-				100% {
-					opacity: 0;
-					transform: translate3d(560%, 0, 0) skewX(-12deg);
-				}
-			}
-
-			@media (prefers-reduced-motion: reduce) {
-				.card-image-link::after {
-					display: none;
-				}
-				.card-image-link img {
-					transition: none;
-				}
-			}
 		</style>
 	</head>
 	<body data-motion-page="static">
@@ -259,6 +229,7 @@ const posts = (await getPublishedBlogPosts()).sort(
 								   )}
 								   <div class="post-content">
 									   <a href={`/blog/${post.id}`} class="card-text-link">
+										<div class="post-path" aria-hidden="true"><span class="post-path__prompt">~/blog/</span>{formatPostPath(post.data.time)}</div>
 										<div class="post-meta">
 											<div class="meta-item">
 												<Icon name="mdi:calendar" width={16} height={16} aria-hidden="true" />

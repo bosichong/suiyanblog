@@ -92,9 +92,9 @@ const latestYear = yearGroups[0]?.year ?? '';
 			}
 
 			.year-jump a:hover {
-				border-color: var(--hover-accent);
+				border-color: var(--terminal-signal-line);
 				background: var(--accent-soft);
-				color: var(--hover-accent);
+				color: var(--terminal-signal);
 			}
 
 			.year-jump a:focus-visible {
@@ -113,7 +113,7 @@ const latestYear = yearGroups[0]?.year ?? '';
 			}
 
 			.year-jump a:hover .year-jump__count {
-				color: var(--hover-accent);
+				color: var(--terminal-signal);
 				opacity: 0.9;
 			}
 
@@ -165,11 +165,11 @@ const latestYear = yearGroups[0]?.year ?? '';
 			.timeline-year__label {
 				grid-column: 1;
 				margin: 0;
-				color: var(--color-accent-strong);
-				font-family: var(--font-display);
-				font-size: var(--text-h3);
+				color: var(--terminal-signal);
+				font-family: var(--font-mono);
+				font-size: var(--text-h4);
 				font-variant-numeric: tabular-nums;
-				letter-spacing: -0.02em;
+				letter-spacing: 0.02em;
 				line-height: 1;
 				text-align: right;
 			}
@@ -179,14 +179,19 @@ const latestYear = yearGroups[0]?.year ?? '';
 				z-index: 1;
 				grid-column: 2;
 				justify-self: center;
-				width: 9px;
-				height: 9px;
-				border: 1px solid var(--terminal-signal);
-				background: var(--color-paper);
-				box-shadow:
-					0 0 0 4px var(--color-paper),
-					0 0 0 5px var(--terminal-signal-line);
-				transform: rotate(45deg);
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: 1em;
+				height: 1em;
+				color: var(--terminal-signal);
+				font-family: var(--font-mono);
+				font-size: 16px;
+				line-height: 1;
+			}
+
+			.timeline-year__marker::before {
+				content: "*";
 			}
 
 			.timeline-year__meta {
@@ -234,16 +239,21 @@ const latestYear = yearGroups[0]?.year ?? '';
 				grid-column: 2;
 				align-self: start;
 				justify-self: center;
-				width: 9px;
-				height: 9px;
-				margin-top: 0.62rem;
-				border: 1px solid var(--border);
-				border-radius: var(--radius-pill);
-				background: var(--color-paper);
-				transition:
-					border-color var(--duration-fast) ease,
-					background-color var(--duration-fast) ease,
-					box-shadow var(--duration-fast) ease;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: 1em;
+				height: 1em;
+				margin-top: 0.38rem;
+				color: var(--color-ink-muted);
+				font-family: var(--font-mono);
+				font-size: 16px;
+				line-height: 1;
+				transition: color var(--duration-fast) ease;
+			}
+
+			.timeline-entry__marker::before {
+				content: "*";
 			}
 
 			.timeline-entry__body {
@@ -291,17 +301,15 @@ const latestYear = yearGroups[0]?.year ?? '';
 			}
 
 			.timeline-entry.is-latest .timeline-entry__marker {
-				border-color: var(--terminal-signal);
-				background: var(--terminal-signal);
-				box-shadow: 0 0 0 4px var(--terminal-signal-soft);
+				color: var(--terminal-signal);
 			}
 
 			.timeline-entry.is-latest .timeline-entry__marker::after {
 				content: '';
 				position: absolute;
-				inset: -4px;
+				inset: -2px;
 				border: 1px solid var(--terminal-signal-line);
-				border-radius: inherit;
+				border-radius: 50%;
 				animation: suiyan-timeline-pulse 2.8s ease-out infinite;
 			}
 
@@ -323,9 +331,7 @@ const latestYear = yearGroups[0]?.year ?? '';
 				}
 
 				.timeline-entry:hover .timeline-entry__marker {
-					border-color: var(--terminal-signal);
-					background: var(--terminal-signal);
-					box-shadow: 0 0 0 4px var(--terminal-signal-soft);
+					color: var(--terminal-signal);
 				}
 
 				.timeline-entry:hover .timeline-entry__text {
@@ -547,7 +553,7 @@ const latestYear = yearGroups[0]?.year ?? '';
 											<div class="timeline-entry__body">
 												<p class="timeline-entry__text">
 													{isLatest && (
-														<span class="timeline-entry__latest">LATEST</span>
+														<span class="timeline-entry__latest">HEAD -&gt;</span>
 													)}
 													{entry.content}
 												</p>

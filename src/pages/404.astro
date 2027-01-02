@@ -1,7 +1,7 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
 import SiteShell from '../components/SiteShell.astro';
-import { SITE_TITLE } from '../consts';
+import { SITE_TITLE, TERMINAL_PROMPT } from '../consts';
 ---
 
 <!doctype html>
@@ -81,7 +81,12 @@ import { SITE_TITLE } from '../consts';
 	<body data-motion-page="static">
 		<SiteShell>
 			<div class="not-found">
-				<div class="not-found__body" role="region" aria-label="404 终端">
+				<div
+					class="not-found__body"
+					role="region"
+					aria-label="404 终端"
+					data-terminal-prompt={TERMINAL_PROMPT}
+				>
 					<div class="not-found__output" data-not-found-output aria-hidden="true"></div>
 					<p class="not-found__hint" data-not-found-hint hidden>
 						页面不存在。
@@ -105,7 +110,9 @@ import { SITE_TITLE } from '../consts';
 				const output = document.querySelector('[data-not-found-output]');
 				const hint = document.querySelector('[data-not-found-hint]');
 				const announcer = document.querySelector('[data-not-found-announcer]');
+				const promptHost = document.querySelector('[data-terminal-prompt]');
 				if (!output || !hint) return;
+				const terminalPrompt = promptHost?.dataset.terminalPrompt || 'suiyan@J.sky:~$';
 
 				const reduceMotion = window.matchMedia(
 					'(prefers-reduced-motion: reduce)',
@@ -127,7 +134,7 @@ import { SITE_TITLE } from '../consts';
 					const line = addLine();
 					const prompt = document.createElement('span');
 					prompt.className = 'terminal-prompt';
-					prompt.textContent = 'suiyan@suiyan:~$ ';
+					prompt.textContent = `${terminalPrompt} `;
 					line.append(prompt);
 					return line;
 				};

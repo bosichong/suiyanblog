@@ -1,3 +1,5 @@
+import { TERMINAL_PROMPT } from '../consts';
+
 const root = document.documentElement;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const TYPE_DURATION = 1000;
@@ -78,7 +80,7 @@ async function playPageTransition(destination: URL) {
 
 	const prompt = document.createElement('span');
 	prompt.className = 'page-transition-prompt';
-	prompt.textContent = 'suiyan@suiyan:~$';
+	prompt.textContent = TERMINAL_PROMPT;
 
 	const command = document.createElement('span');
 	command.className = 'page-transition-command';
@@ -86,7 +88,7 @@ async function playPageTransition(destination: URL) {
 	const caret = document.createElement('span');
 	caret.className = 'terminal-caret';
 
-	line.append(prompt, document.createTextNode(' '), command, caret);
+	line.append(prompt, command, caret);
 	screen.append(line);
 	if (main) main.append(screen);
 	else document.body.append(screen);

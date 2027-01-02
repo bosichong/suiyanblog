@@ -1,3 +1,5 @@
+import { TERMINAL_PROMPT } from '../consts';
+
 const root = document.documentElement;
 const loader = document.querySelector<HTMLElement>('[data-page-loader]');
 const screen = loader?.querySelector<HTMLElement>('[data-preloader-screen]');
@@ -36,7 +38,7 @@ if (loader && screen && !window.matchMedia('(prefers-reduced-motion: reduce)').m
 
 		const prompt = document.createElement('span');
 		prompt.className = 'page-transition-prompt';
-		prompt.textContent = 'suiyan@suiyan:~$';
+		prompt.textContent = TERMINAL_PROMPT;
 
 		const command = document.createElement('span');
 		command.className = 'page-transition-command';
@@ -44,7 +46,7 @@ if (loader && screen && !window.matchMedia('(prefers-reduced-motion: reduce)').m
 		const caret = document.createElement('span');
 		caret.className = 'terminal-caret';
 
-		line.append(prompt, document.createTextNode(' '), command, caret);
+		line.append(prompt, command, caret);
 		screen.append(line);
 
 		const text = `cd ${window.location.host}/home`;

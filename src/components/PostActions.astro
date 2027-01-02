@@ -1,5 +1,5 @@
 ---
-import { COMMENTS_CONFIG } from '../consts';
+import { COMMENTS_CONFIG, TERMINAL_IDENTITY, TERMINAL_PROMPT } from '../consts';
 import { Icon } from 'astro-icon/components';
 
 interface Props {
@@ -45,11 +45,11 @@ const closedNoticeConfig = COMMENTS_CONFIG.disabled
 		>
 			<div class="comment-loader__titlebar">
 				<span class="terminal-plus" aria-hidden="true"></span>
-				<span class="comment-loader__title">suiyan@suiyan: ~/comments</span>
+				<span class="comment-loader__title">{TERMINAL_IDENTITY}: ~/comments</span>
 			</div>
 			<div class="comment-loader__body">
 				<div class="comment-loader__line comment-loader__line--command" aria-hidden="true">
-					<span class="terminal-prompt">suiyan@suiyan:~$ </span><span class="comment-loader__typed">link ./comments</span>
+					<span class="terminal-prompt">{TERMINAL_PROMPT} </span><span class="comment-loader__typed">link ./comments</span>
 				</div>
 				<div class="comment-loader__line">
 					<span class="comment-loader__tag">[wait]</span>

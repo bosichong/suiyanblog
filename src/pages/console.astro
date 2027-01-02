@@ -19,6 +19,7 @@ import {
 	SITE_TITLE_EN,
 	SNS_LINKS,
 	SPONSOR_CONFIG,
+	TERMINAL_IDENTITY,
 } from '../consts';
 import {
 	TERMINAL_HELP_TEXT,
@@ -849,7 +850,7 @@ const terminalStats: ArchiveTerminalStats = {
 					</div>
 					<form class="terminal-prompt" data-term-form>
 						<label class="prompt-label" for="terminal-input">
-							<span class="prompt-user">suiyan@archive</span><span class="prompt-sep">:</span><span class="prompt-path">~</span><span class="prompt-sign">$</span>{' '}<span class="prompt-mode" data-term-prompt-mode hidden></span>
+							<span class="prompt-user">{TERMINAL_IDENTITY}</span><span class="prompt-sep">:</span><span class="prompt-path">~</span><span class="prompt-sign">$</span>{' '}<span class="prompt-mode" data-term-prompt-mode hidden></span>
 						</label>
 						<span class="prompt-line" aria-hidden="true">
 							<span data-term-before></span><span class="prompt-cursor" data-term-cursor></span><span data-term-after></span><span class="prompt-ghost" data-term-ghost></span>
