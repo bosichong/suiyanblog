@@ -10,24 +10,22 @@
   原始骨架参考 Bear Blog default.css (MIT)。
 */
 
-/* iOS Safari 中文宋体映射：通过 @font-face local() 别名命中系统宋体 */
+/* 中文宋体映射：优先命中本机真思源宋体，没有才用系统宋体 */
 @font-face {
   font-family: "Source Han Serif CN";
-  src: local("Songti SC"), local("STSong"), local("SimSun"),
-       local("Noto Serif CJK SC"), local("Source Han Serif SC"),
-       local("Source Han Serif CN");
+  src: local("Source Han Serif CN"), local("Source Han Serif SC"),
+       local("Noto Serif CJK SC"), local("Songti SC"), local("STSong"),
+       local("SimSun");
   font-weight: 100 900;
   font-style: normal;
-  font-display: swap;
 }
 @font-face {
   font-family: "Source Han Serif JP";
-  src: local("Hiragino Mincho ProN"), local("Yu Mincho"),
-       local("Noto Serif CJK JP"), local("Source Han Serif JP"),
-       local("Source Han Serif");
+  src: local("Source Han Serif JP"), local("Source Han Serif"),
+       local("Noto Serif CJK JP"), local("Hiragino Mincho ProN"),
+       local("Yu Mincho");
   font-weight: 100 900;
   font-style: normal;
-  font-display: swap;
 }
 
 /*
