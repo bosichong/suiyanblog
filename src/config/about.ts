@@ -25,10 +25,10 @@ export const ABOUT_CONFIG = {
 			'🚀 想开发很多应用，<span class="flow">消耗很多的token</span>。',
 		],
 	},
-	// MORE / 更多
+	// MORE / 页面索引
 	more: {
-		eyebrow: 'MORE / 更多',
-		title: '更多',
+		eyebrow: 'PAGE INDEX / 页面索引',
+		title: '页面索引',
 		links: [
 			{ href: '/draw', label: '画板' },
 			{ href: '/console', label: '控制台' },
